@@ -58,7 +58,7 @@ body.ion-palette-dark {
   background:
     radial-gradient(circle at 8% -12%, rgba(45, 212, 191, 0.08), transparent 40%),
     radial-gradient(circle at 96% 10%, rgba(167, 139, 250, 0.1), transparent 40%),
-    linear-gradient(180deg, #030208 0%, #08060e 52%, #030208 100%);
+    linear-gradient(180deg, var(--ion-background-color-deep) 0%, var(--ion-color-step-100) 52%, var(--ion-background-color-deep) 100%);
 }
 
 ion-content::part(background) {
@@ -73,7 +73,7 @@ ion-button {
   &.button-has-icon-only {
     --ripple-color: transparent;
     transition: transform 0.2s ease;
-    
+
     &.ion-activated {
       opacity: 0.4;
       transform: scale(1.15);
