@@ -341,7 +341,15 @@ export class DatabaseService {
       await this.sqlite.initWebStore();
     }
 
-    this.db = await this.sqlite.createConnection('weight_tracker', false, 'no-encryption', 1, false);
+    const consistent = (await this.sqlite.checkConnectionsConsistency()).result;
+    const isConn = (await this.sqlite.isConnection('weight_tracker', false)).result;
+
+    if (consistent && isConn) {
+      this.db = await this.sqlite.retrieveConnection('weight_tracker', false);
+    } else {
+      this.db = await this.sqlite.createConnection('weight_tracker', false, 'no-encryption', 1, false);
+    }
+
     await this.db.open();
 
     if (!environment.production) {
