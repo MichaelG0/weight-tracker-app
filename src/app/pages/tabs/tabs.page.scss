@@ -61,9 +61,13 @@ ion-tabs {
 }
 
 ion-tab-bar {
-  --background: var(--ion-color-step-150);
+  --background: var(--ion-color-step-200);
+  --background: linear-gradient(180deg, rgba(var(--ion-color-step-200-rgb), 1) 0%, rgba(var(--ion-color-step-150-rgb), 1) 100%);
   --border: 0;
   padding: var(--navbar-padding);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 8px 24px rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(20px);
   border: none;
   position: fixed;
@@ -72,7 +76,7 @@ ion-tab-bar {
   right: 16px;
   height: calc(var(--navbar-height) - var(--navbar-padding) * 2);
   width: auto;
-  border-radius: 18px;
+  border-radius: 99px;
   z-index: 2;
 
   &::before {
@@ -82,8 +86,9 @@ ion-tab-bar {
     bottom: var(--navbar-padding);
     left: var(--navbar-padding);
     width: calc((100% - var(--navbar-padding) * 2) / 4);
-    border-radius: 18px;
-    background: rgba(var(--ion-color-primary-rgb), 0.12);
+    border-radius: 99px;
+    background: rgba(var(--ion-text-color-rgb), 0.15);
+    background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
     transform: translateX(calc(var(--indicator-index, 0) * 100%));
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
@@ -103,6 +108,7 @@ ion-tab-bar {
 }
 
 ion-tab-button {
+  --background: transparent;
   --color: var(--ion-color-medium);
   --color-selected: var(--ion-color-primary);
   --ripple-color: transparent;
@@ -117,7 +123,7 @@ ion-tab-button {
   ion-icon {
     margin-top: 4px;
     margin-bottom: 0;
-    font-size: calc(var(--navbar-height) / 2.7);
+    font-size: calc(var(--navbar-height) / 2.3);
     transition: transform 0.2s ease;
   }
 
