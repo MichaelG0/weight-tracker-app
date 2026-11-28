@@ -212,6 +212,10 @@ npm run build
 
 The project is configured for Capacitor and can be adapted for native Android or iOS builds using the standard Capacitor workflow.
 
+## Android Release
+
+Release steps for building a signed APK or App Bundle, including versioning and signing setup, are in the [Android Release Guide](docs/android-release.md).
+
 ## Design Goals
 
 The project focuses on four areas:
