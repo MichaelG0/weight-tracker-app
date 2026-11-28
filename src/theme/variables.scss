@@ -121,6 +121,7 @@
 
   --navbar-height: 48px;
   --navbar-padding: 2px;
+  --navbar-total-height: calc(var(--navbar-height) + var(--ion-safe-area-bottom, 0px));
   --content-padding-top: 12px;
 }
 

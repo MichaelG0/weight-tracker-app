@@ -108,7 +108,8 @@ ion-header.header-ios {
 }
 
 ion-header.header-md ion-toolbar {
-  padding: 0 16px;
+  padding-left: 16px;
+  padding-right: 16px;
 
   ion-title {
     font-size: 1.35rem;
@@ -156,7 +157,7 @@ ion-header.app-glass-header-host {
 ion-content.tab-content {
   --padding-top: 0px;
   // --padding-top: var(--content-padding-top);
-  --padding-bottom: calc(var(--navbar-height) + 40px);
+  --padding-bottom: calc(var(--navbar-total-height) + 40px);
 }
 
 // ── Ion Card ────────────────────────────────────────────────────────
