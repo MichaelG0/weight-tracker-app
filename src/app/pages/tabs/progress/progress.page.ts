@@ -21,7 +21,7 @@ import {
   IonItemOption,
   ModalController,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline } from 'ionicons/icons';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';

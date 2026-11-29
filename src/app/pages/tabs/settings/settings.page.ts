@@ -17,7 +17,7 @@ import {
   AlertController,
   ModalController,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { CssThemeService } from '../../../services/css-theme.service';
 import { DatabaseService, UserSettingsDB, WeightUnit, HeightUnit, ActivityLevel, Experience } from '../../../services/database.service';
 import { addIcons } from 'ionicons';

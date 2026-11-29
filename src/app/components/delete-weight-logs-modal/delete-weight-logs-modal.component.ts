@@ -12,7 +12,7 @@ import {
   IonTitle,
   IonToolbar,
   ModalController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { take } from 'rxjs';
 import { DatabaseService } from 'src/app/services/database.service';
 import { toDateKey } from 'src/app/utils/date-converter.util';

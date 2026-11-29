@@ -1,5 +1,5 @@
 import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
-import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
+import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { CssThemeService } from './services/css-theme.service';
 import { OverscrollStretchService } from './services/overscroll-stretch.service';
 

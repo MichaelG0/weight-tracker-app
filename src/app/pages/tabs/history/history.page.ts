@@ -17,7 +17,7 @@ import {
   IonToolbar,
   ModalController,
   ToastController,
-} from '@ionic/angular/standalone';
+} from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { analyticsOutline, create, trashOutline, documentTextOutline } from 'ionicons/icons';
 import { take } from 'rxjs';

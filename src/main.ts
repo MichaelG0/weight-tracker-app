@@ -1,6 +1,6 @@
 import { bootstrapApplication } from '@angular/platform-browser';
 import { RouteReuseStrategy, provideRouter, withPreloading, PreloadAllModules } from '@angular/router';
-import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular/standalone';
+import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { defineCustomElements as jeepSqlite } from 'jeep-sqlite/loader';
 import * as Sentry from '@sentry/capacitor';
 import * as SentryAngular from '@sentry/angular';
