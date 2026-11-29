@@ -1,6 +1,7 @@
 import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular/standalone';
 import { CssThemeService } from './services/css-theme.service';
+import { OverscrollStretchService } from './services/overscroll-stretch.service';
 
 @Component({
   selector: 'app-root',
@@ -10,9 +11,11 @@ import { CssThemeService } from './services/css-theme.service';
 })
 export class AppComponent {
   private readonly cssThemeService = inject(CssThemeService);
+  private readonly overscrollStretchService = inject(OverscrollStretchService);
 
   constructor() {
     this.initializeTheme();
+    this.overscrollStretchService.init();
 
     effect(() => {
       const isDark = this.cssThemeService.isDarkMode();
