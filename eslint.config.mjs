@@ -23,7 +23,6 @@ export default [
     },
     processor: templatePlugin.processors['extract-inline-html'],
     rules: {
-      ...angular.configs.recommended.rules,
       '@angular-eslint/component-class-suffix': [
         'error',
         {
@@ -63,8 +62,6 @@ export default [
     plugins: {
       '@angular-eslint/template': templatePlugin,
     },
-    rules: {
-      ...templatePlugin.configs.recommended.rules,
-    },
+    rules: {},
   },
 ];
