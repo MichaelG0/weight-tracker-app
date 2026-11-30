@@ -67,6 +67,11 @@ ion-content::part(background) {
   background: transparent;
 }
 
+// lock scroll for content behind modals
+ion-router-outlet[aria-hidden='true'] ion-content::part(scroll) {
+  overflow: hidden;
+}
+
 // ── Ion Button ────────────────────────────────────────────────────────
 
 ion-button {
