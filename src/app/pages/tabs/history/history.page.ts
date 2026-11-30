@@ -25,6 +25,7 @@ import { DatabaseService, WeightEntry } from 'src/app/services/database.service'
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { GlassHeaderBackdropDirective } from 'src/app/directives/glass-header-backdrop.directive';
 import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
+import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
 import { FormatDatePipe } from "../../../pipes/format-date.pipe";
 import { FormatWeightPipe } from "../../../pipes/format-weight.pipe";
 import { FormatWeightPartsPipe } from "../../../pipes/format-weight-parts.pipe";
@@ -62,6 +63,7 @@ interface HistoryMonthSection {
     IonInfiniteScrollContent,
     GlassHeaderBackdropDirective,
     DeckCardOptionsDirective,
+    SwipeExpandHapticDirective,
     FormatDatePipe,
     FormatWeightPipe,
     FormatWeightPartsPipe,

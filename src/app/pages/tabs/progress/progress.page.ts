@@ -37,6 +37,7 @@ import { FormatDatePipe } from '../../../pipes/format-date.pipe';
 
 import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
 import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
+import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
 Chart.register(zoomPlugin);
 
 type RangeMode = 'journey' | 'month' | 'to-goal' | 'history';
@@ -95,6 +96,7 @@ interface ChartColors {
     FormatDatePipe,
     FormatWeightPartsPipe,
     DeckCardOptionsDirective,
+    SwipeExpandHapticDirective,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

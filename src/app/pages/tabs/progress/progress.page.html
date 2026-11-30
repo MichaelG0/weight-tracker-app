@@ -144,7 +144,7 @@
                 <p>{{ goal.goalDate | formatDate }}{{ goal.type ? ' · ' + goal.type : '' }}</p>
               </ion-label>
             </ion-item>
-            <ion-item-options side="end" (ionSwipe)="deleteGoal(goal)">
+            <ion-item-options side="end" appSwipeExpandHaptic (ionSwipe)="deleteGoal(goal)">
               <ion-item-option color="danger" expandable (click)="deleteGoal(goal)">
                 <ion-icon slot="top" name="trash-outline"></ion-icon>
                 <span>Delete</span>
