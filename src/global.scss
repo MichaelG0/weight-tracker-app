@@ -213,8 +213,8 @@ ion-datetime {
 // ── Ion List ────────────────────────────────────────────────────────
 
 ion-list,
-.list-md,
-.list-ios {
+ion-list.list-md,
+ion-list.list-ios {
   padding: 3px 0;
   gap: 3px;
 
@@ -297,8 +297,8 @@ ion-list,
 // ── Item Sliding ─────────────────────────────────────────────────────────────
 
 ion-list,
-.list-md,
-.list-ios {
+ion-list.list-md,
+ion-list.list-ios {
   ion-item-sliding {
     &.item-sliding-active-slide ion-item {
       --background: var(--ion-color-step-100) !important;
