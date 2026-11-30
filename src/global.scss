@@ -1,3 +1,5 @@
+@use 'sass:math';
+
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap');
 
 /*
@@ -386,7 +388,7 @@ ion-item-sliding[appDeckCardOptions].item-sliding-active-swipe-end ion-item-opti
 
 // Strips the unit so a length can be used as a plain number in calc()
 @function strip-unit($n) {
-  @return $n / ($n * 0 + 1);
+  @return math.div($n, 1px);
 }
 ion-item-sliding[appDeckCardOptions] ion-item-options ion-item-option {
   // prettier-ignore
