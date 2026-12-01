@@ -1,9 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, Signal } from '@angular/core';
 import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
   IonContent,
   IonIcon,
   IonCard,
@@ -46,7 +43,7 @@ import {
   WeightUnit,
   UserSettingsExtended,
 } from 'src/app/services/database.service';
-import { GlassHeaderBackdropDirective } from 'src/app/directives/glass-header-backdrop.directive';
+import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal/profile-info-modal.component';
@@ -111,16 +108,13 @@ interface MaintenanceStreaks {
   styleUrls: ['dashboard.page.scss'],
   imports: [
     CommonModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
     IonIcon,
     IonCard,
     IonCardContent,
     IonBadge,
     IonButton,
-    GlassHeaderBackdropDirective,
+    AppHeaderComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

@@ -1,9 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, viewChild } from '@angular/core';
 import {
-  IonHeader,
-  IonToolbar,
-  IonTitle,
   IonContent,
   IonIcon,
   IonPopover,
@@ -14,11 +11,6 @@ import {
   IonChip,
   IonLabel,
   IonButton,
-  IonList,
-  IonItem,
-  IonItemSliding,
-  IonItemOptions,
-  IonItemOption,
   ModalController,
   ToastController,
 } from '@ionic/angular';
@@ -30,14 +22,11 @@ import Chart from 'chart.js/auto';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { CssThemeService } from 'src/app/services/css-theme.service';
 import { DatabaseService, Goal, WeightEntry, WeightUnit } from 'src/app/services/database.service';
-import { GlassHeaderBackdropDirective } from 'src/app/directives/glass-header-backdrop.directive';
 import { kgToUnit, formatWeightDecimal } from 'src/app/utils/unit-conversion.util';
 import { todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { FormatDatePipe } from '../../../pipes/format-date.pipe';
-
 import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
-import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
-import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
+import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
 Chart.register(zoomPlugin);
 
 type RangeMode = 'journey' | 'month' | 'to-goal' | 'history';
@@ -74,9 +63,6 @@ interface ChartColors {
   styleUrls: ['progress.page.scss'],
   imports: [
     CommonModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
     IonIcon,
     IonPopover,
@@ -87,16 +73,9 @@ interface ChartColors {
     IonChip,
     IonLabel,
     IonButton,
-    IonList,
-    IonItem,
-    IonItemSliding,
-    IonItemOptions,
-    IonItemOption,
-    GlassHeaderBackdropDirective,
     FormatDatePipe,
     FormatWeightPartsPipe,
-    DeckCardOptionsDirective,
-    SwipeExpandHapticDirective,
+    AppHeaderComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
@@ -114,7 +93,6 @@ export class ProgressPage {
 
   readonly allEntries = this.db.entries;
   readonly goals = this.db.goals;
-  readonly goalsReversed = computed(() => [...this.goals()].reverse());
   readonly weightUnit = this.db.weightUnit;
   readonly activeGoal = this.db.activeGoal;
   readonly selectedDateMs = signal<number | null>(null);

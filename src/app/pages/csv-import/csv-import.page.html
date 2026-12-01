@@ -1,7 +1,7 @@
 <ion-header class="ion-no-border">
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/tabs/settings"></ion-back-button>
+      <ion-back-button defaultHref="/settings"></ion-back-button>
     </ion-buttons>
     <ion-title>Import weight logs</ion-title>
   </ion-toolbar>
@@ -15,7 +15,10 @@
       <h3>Using your own file?</h3>
       <p>Include a header row with at least a date and a weight column, in any order.</p>
       <ul class="info-stats">
-        <li><strong>date</strong>: most common formats work, e.g. <code>2024-05-01</code>, <code>2024/05/01</code>, or <code>01/05/2024</code>. A time is ignored.</li>
+        <li>
+          <strong>date</strong>: most common formats work, e.g. <code>2024-05-01</code>, <code>2024/05/01</code>, or <code>01/05/2024</code>.
+          A time is ignored.
+        </li>
         <li><strong>weight</strong>: a number, e.g. <code>82.4</code> or <code>82,4</code>.</li>
         <li><strong>unit</strong> (optional): <code>kg</code>, <code>lbs</code> or <code>st</code>. Blank uses your current unit.</li>
         <li><strong>notes</strong> (optional): free text.</li>
@@ -28,8 +31,7 @@
 date,weight,unit,notes
 2024-05-01,82.4,kg,Morning
 2024-05-02,181.2,lbs,
-2024-05-03,82.1,,</pre
-      >
+2024-05-03,82.1,,</pre>
     </div>
 
     <div class="info-card">

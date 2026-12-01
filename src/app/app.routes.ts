@@ -6,6 +6,10 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/csv-import/csv-import.page').then((m) => m.CsvImportPage),
   },
   {
+    path: 'settings',
+    loadComponent: () => import('./pages/tabs/settings/settings.page').then((m) => m.SettingsPage),
+  },
+  {
     path: '',
     loadChildren: () => import('./pages/tabs/tabs.routes').then((m) => m.routes),
   },

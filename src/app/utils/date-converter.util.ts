@@ -1,3 +1,5 @@
+export const MS_PER_DAY = 86_400_000;
+
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /** "YYYY-MM-DD" for the calendar day as written (strings) or as seen locally (Date objects). */
@@ -38,5 +40,5 @@ export function todayLocalMidnightMs(): number {
 /** Whole days since epoch for a calendar date. DST-proof, for date arithmetic. */
 export function dateKeyToDayNumber(date: string): number {
   const [y, m, d] = date.substring(0, 10).split('-').map(Number);
-  return Date.UTC(y, m - 1, d) / 86_400_000;
+  return Date.UTC(y, m - 1, d) / MS_PER_DAY;
 }

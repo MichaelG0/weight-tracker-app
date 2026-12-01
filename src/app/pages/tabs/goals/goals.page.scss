@@ -1,0 +1,350 @@
+// ── Goals Layout ─────────────────────────────────────────────────────────────
+
+$goals-fab-bottom: calc(var(--navbar-total-height) + 30px);
+
+.goals-page {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 16px 0 calc($goals-fab-bottom - 16px);
+}
+
+.section-heading,
+.goals-history-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding: 0 4px;
+
+  h2 {
+    margin: 3px 0 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    color: var(--ion-text-color);
+  }
+}
+
+.section-eyebrow {
+  display: block;
+  color: var(--ion-text-color-step-500);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+}
+
+// ── Active Goal ──────────────────────────────────────────────────────────────
+
+.goals-summary-section {
+  padding: 0 16px;
+}
+
+.active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: rgba(var(--ion-color-primary-rgb), 0.1);
+  color: var(--ion-color-primary);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.active-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ion-color-primary);
+  box-shadow: 0 0 0 3px rgba(var(--ion-color-primary-rgb), 0.12);
+}
+
+.goal-hero-card {
+  padding: 20px;
+  border-radius: 24px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.13);
+  background:
+    linear-gradient(
+      145deg,
+      rgba(var(--ion-color-primary-rgb), 0.11),
+      rgba(var(--ion-color-primary-rgb), 0.025) 75%
+    ),
+    var(--list-item-background);
+}
+
+.goal-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.hero-caption {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ion-text-color-step-500);
+}
+
+.hero-description {
+  margin: 4px 0 0;
+  font-size: 0.82rem;
+  color: var(--ion-text-color-step-600);
+}
+
+.hero-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 15px;
+  background: rgba(var(--ion-color-primary-rgb), 0.12);
+  color: var(--ion-color-primary);
+
+  ion-icon {
+    font-size: 1.3rem;
+  }
+}
+
+// ── Weight Values ────────────────────────────────────────────────────────────
+
+.summary-weights {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .summary-target {
+    align-items: flex-end;
+
+    .summary-value {
+      color: var(--ion-color-primary);
+    }
+  }
+
+  .summary-label {
+    color: var(--ion-text-color-step-500);
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .summary-value {
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+
+    .weight-part + .weight-part {
+      margin-left: 5px;
+    }
+
+    small {
+      margin-left: 3px;
+      color: var(--ion-text-color-step-500);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+  }
+}
+
+// ── Progress ─────────────────────────────────────────────────────────────────
+
+.goal-progress {
+  margin-bottom: 18px;
+
+  .progress-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+
+    span {
+      color: var(--ion-text-color-step-600);
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    strong {
+      color: var(--ion-color-primary);
+      font-size: 0.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  ion-progress-bar {
+    height: 9px;
+    border-radius: 999px;
+    --background: rgba(var(--ion-color-primary-rgb), 0.12);
+  }
+}
+
+// ── Hero Footer ──────────────────────────────────────────────────────────────
+
+.goal-hero-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 15px;
+  border-top: 1px solid rgba(var(--ion-text-color-rgb), 0.08);
+
+  > div:first-child {
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+
+    strong {
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    span {
+      font-size: 0.76rem;
+      color: var(--ion-text-color-step-500);
+    }
+  }
+
+  .days-remaining {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ion-text-color-step-600);
+    font-size: 0.76rem;
+    font-weight: 600;
+
+    ion-icon {
+      font-size: 0.95rem;
+    }
+  }
+}
+
+// ── Goals History ────────────────────────────────────────────────────────────
+
+.goals-history-section {
+  padding: 0 16px;
+}
+
+.goals-history-heading {
+  margin-bottom: 12px;
+
+  .goal-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 8px;
+    border-radius: 10px;
+    background: var(--ion-color-step-100);
+    color: var(--ion-text-color-step-600);
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+}
+
+ion-list.goals-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  border-radius: 0;
+
+  ion-item-sliding {
+    border-radius: 18px;
+  }
+}
+
+.goal-item {
+  --background: var(--list-item-background);
+  --border-radius: 18px;
+  --min-height: 76px;
+  --padding-start: 13px;
+  --inner-padding-end: 13px;
+  margin: 0;
+
+  .goal-item-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 43px;
+    margin-right: 12px;
+    border-radius: 14px;
+    background: rgba(var(--ion-color-primary-rgb), 0.09);
+    color: var(--ion-color-primary);
+
+    ion-icon {
+      font-size: 1.2rem;
+    }
+  }
+
+  ion-label {
+    h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+
+      .weight-part + .weight-part {
+        margin-left: 4px;
+      }
+
+      small {
+        margin-left: 2px;
+        color: var(--ion-text-color-step-500);
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+    }
+
+    p {
+      margin: 5px 0 0;
+      color: var(--ion-text-color-step-500);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+  }
+
+  .weight-arrow {
+    margin: 0 5px;
+    color: var(--ion-text-color-step-400);
+  }
+
+  .goal-status {
+    padding: 6px 9px;
+    border-radius: 999px;
+    background: var(--ion-color-step-100);
+    color: var(--ion-text-color-step-600);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: capitalize;
+    white-space: nowrap;
+
+    &.is-active {
+      background: rgba(var(--ion-color-primary-rgb), 0.11);
+      color: var(--ion-color-primary);
+    }
+  }
+}
+
+// ── Floating Action Button ───────────────────────────────────────────────────
+
+.goals-fab {
+  padding: 0;
+  right: 16px;
+  bottom: $goals-fab-bottom;
+}

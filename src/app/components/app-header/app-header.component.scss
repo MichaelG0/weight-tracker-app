@@ -1,0 +1,10 @@
+ion-header {
+  &.header-md ion-toolbar {
+    padding-right: 4px;
+  }
+
+  &.header-ios ion-toolbar {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}

@@ -4,8 +4,6 @@ import {
   InfiniteScrollCustomEvent,
   IonButton,
   IonContent,
-  IonHeader,
-  IonTitle,
   IonIcon,
   IonInfiniteScroll,
   IonInfiniteScrollContent,
@@ -14,7 +12,6 @@ import {
   IonItemOptions,
   IonItemSliding,
   IonList,
-  IonToolbar,
   ModalController,
   ToastController,
 } from '@ionic/angular';
@@ -23,7 +20,7 @@ import { analyticsOutline, create, trashOutline, documentTextOutline } from 'ion
 import { take } from 'rxjs';
 import { DatabaseService, WeightEntry } from 'src/app/services/database.service';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
-import { GlassHeaderBackdropDirective } from 'src/app/directives/glass-header-backdrop.directive';
+import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
 import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
 import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
 import { FormatDatePipe } from "../../../pipes/format-date.pipe";
@@ -48,9 +45,6 @@ interface HistoryMonthSection {
   styleUrls: ['history.page.scss'],
   imports: [
     CommonModule,
-    IonHeader,
-    IonToolbar,
-    IonTitle,
     IonContent,
     IonButton,
     IonList,
@@ -61,7 +55,7 @@ interface HistoryMonthSection {
     IonIcon,
     IonInfiniteScroll,
     IonInfiniteScrollContent,
-    GlassHeaderBackdropDirective,
+    AppHeaderComponent,
     DeckCardOptionsDirective,
     SwipeExpandHapticDirective,
     FormatDatePipe,

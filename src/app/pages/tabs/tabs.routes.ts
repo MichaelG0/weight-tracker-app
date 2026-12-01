@@ -17,9 +17,9 @@ export const routes: Routes = [
           import('./progress/progress.page').then((m) => m.ProgressPage),
       },
       {
-        path: 'settings',
+        path: 'goals',
         loadComponent: () =>
-          import('./settings/settings.page').then((m) => m.SettingsPage),
+          import('./goals/goals.page').then((m) => m.GoalsPage),
       },
       {
         path: 'history',

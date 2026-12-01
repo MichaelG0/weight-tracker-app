@@ -1,0 +1,158 @@
+<app-header title="Goals"></app-header>
+
+<ion-content fullscreen class="tab-content">
+  @if (goalsReversed().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon-wrap">
+        <ion-icon name="flag-outline"></ion-icon>
+      </div>
+      <h2>No goals yet</h2>
+      <p>Set a target weight and date to start tracking your progress.</p>
+      <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openSetGoal()"> Set Goal </ion-button>
+    </div>
+  } @else {
+    <div class="goals-page">
+      @if (activeSummary(); as s) {
+        <section class="goals-summary-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">YOUR FOCUS</span>
+              <h2>Active goal</h2>
+            </div>
+
+            <span class="active-pill">
+              <span class="active-dot"></span>
+              Active
+            </span>
+          </div>
+
+          <div class="goal-hero-card">
+            <div class="goal-hero-top">
+              <div>
+                <span class="hero-caption">WEIGHT TARGET</span>
+                <p class="hero-description">Your progress so far</p>
+              </div>
+
+              <div class="hero-icon">
+                <ion-icon name="flag-outline"></ion-icon>
+              </div>
+            </div>
+
+            <div class="summary-weights">
+              <div>
+                <span class="summary-label">Current</span>
+                <span class="summary-value">
+                  @for (part of s.currentView.parts; track part.unit) {
+                    <span class="weight-part">
+                      {{ part.value }}<small>{{ part.unit }}</small>
+                    </span>
+                  }
+                </span>
+              </div>
+
+              <div class="summary-target">
+                <span class="summary-label">Target</span>
+                <span class="summary-value">
+                  @for (part of s.goalWeightView.parts; track part.unit) {
+                    <span class="weight-part">
+                      {{ part.value }}<small>{{ part.unit }}</small>
+                    </span>
+                  }
+                </span>
+              </div>
+            </div>
+
+            @if (s.pct !== null) {
+              <div class="goal-progress">
+                <div class="progress-heading">
+                  <span>Progress</span>
+                  <strong>{{ s.pct }}%</strong>
+                </div>
+                <ion-progress-bar [value]="s.pct / 100" color="primary"> </ion-progress-bar>
+              </div>
+            }
+
+            <div class="goal-hero-footer">
+              <div>
+                <strong>{{ s.toGo.text }}</strong>
+                <span>to go</span>
+              </div>
+
+              <div class="days-remaining">
+                <ion-icon name="calendar-outline"></ion-icon>
+                <span>
+                  {{ s.daysLeft }}
+                  {{ s.daysLeft === 1 ? 'day' : 'days' }} left
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+      }
+
+      <section class="goals-history-section">
+        <div class="goals-history-heading">
+          <div>
+            <span class="section-eyebrow">YOUR JOURNEY</span>
+            <h2>All goals</h2>
+          </div>
+
+          <span class="goal-count">{{ goalsReversed().length }}</span>
+        </div>
+
+        <ion-list lines="none" class="goals-history-list">
+          @for (goal of goalsReversed(); track goal.id) {
+            <ion-item-sliding #slidingItem appDeckCardOptions>
+              <ion-item class="list-group-item goal-item" button (click)="openSetGoal(goal)">
+                <div slot="start" class="goal-item-icon">
+                  <ion-icon name="flag-outline"></ion-icon>
+                </div>
+
+                <ion-label>
+                  <h3>
+                    @for (part of goal.startWeight | formatWeightParts: weightUnit(); track part.unit) {
+                      <span class="weight-part">
+                        {{ part.value }}<small>{{ part.unit }}</small>
+                      </span>
+                    }
+
+                    <span class="weight-arrow">→</span>
+
+                    @for (part of goal.goalWeight | formatWeightParts: weightUnit(); track part.unit) {
+                      <span class="weight-part">
+                        {{ part.value }}<small>{{ part.unit }}</small>
+                      </span>
+                    }
+                  </h3>
+
+                  <p>
+                    {{ goal.startDate | formatDate }}
+                    – {{ goal.goalDate | formatDate }}
+                    {{ goal.type ? ' · ' + goal.type : '' }}
+                  </p>
+                </ion-label>
+
+                <span slot="end" class="goal-status" [class.is-active]="goalStatus(goal) === 'active'">
+                  {{ goalStatus(goal) }}
+                </span>
+              </ion-item>
+
+              <ion-item-options side="end" appSwipeExpandHaptic (ionSwipe)="deleteGoal(goal)">
+                <ion-item-option color="danger" expandable (click)="deleteGoal(goal)">
+                  <ion-icon slot="top" name="trash-outline"></ion-icon>
+                  <span>Delete</span>
+                </ion-item-option>
+              </ion-item-options>
+            </ion-item-sliding>
+          }
+        </ion-list>
+      </section>
+    </div>
+
+    <ion-fab mode="ios" slot="fixed" vertical="bottom" horizontal="end" class="goals-fab">
+      <ion-fab-button (click)="openSetGoal()" aria-label="Add a goal">
+        <ion-icon name="add-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab>
+  }
+</ion-content>

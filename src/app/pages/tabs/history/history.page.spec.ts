@@ -1,5 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ModalController } from '@ionic/angular';
+import { provideRouter } from '@angular/router';
 
 import { HistoryPage } from './history.page';
 
@@ -10,7 +11,7 @@ describe('HistoryPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [HistoryPage],
-      providers: [{ provide: ModalController, useValue: {} }],
+      providers: [provideRouter([]), { provide: ModalController, useValue: {} }],
     }).compileComponents();
     fixture = TestBed.createComponent(HistoryPage);
     component = fixture.componentInstance;

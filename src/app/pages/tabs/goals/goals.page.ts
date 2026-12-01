@@ -1,0 +1,140 @@
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import {
+  IonContent,
+  IonIcon,
+  IonButton,
+  IonFab,
+  IonFabButton,
+  IonList,
+  IonItem,
+  IonLabel,
+  IonItemSliding,
+  IonItemOptions,
+  IonItemOption,
+  IonProgressBar,
+  ModalController,
+  ToastController,
+} from '@ionic/angular';
+import { addIcons } from 'ionicons';
+import { addOutline, flagOutline, trashOutline } from 'ionicons/icons';
+import { take } from 'rxjs/operators';
+import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
+import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
+import { DatabaseService, Goal } from 'src/app/services/database.service';
+import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
+import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
+import { FormatDatePipe } from '../../../pipes/format-date.pipe';
+import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
+import { MS_PER_DAY, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
+import { formatWeight } from 'src/app/utils/unit-conversion.util';
+
+@Component({
+  selector: 'app-goals',
+  templateUrl: 'goals.page.html',
+  styleUrls: ['goals.page.scss'],
+  imports: [
+    IonContent,
+    IonIcon,
+    IonButton,
+    IonFab,
+    IonFabButton,
+    IonList,
+    IonItem,
+    IonLabel,
+    IonItemSliding,
+    IonItemOptions,
+    IonItemOption,
+    IonProgressBar,
+    DecimalPipe,
+    DeckCardOptionsDirective,
+    SwipeExpandHapticDirective,
+    FormatDatePipe,
+    FormatWeightPartsPipe,
+    AppHeaderComponent,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class GoalsPage {
+  private readonly db = inject(DatabaseService);
+  private readonly modalCtrl = inject(ModalController);
+  private readonly toastCtrl = inject(ToastController);
+
+  readonly goals = this.db.goals;
+  readonly goalsReversed = computed(() => [...this.goals()].reverse());
+  readonly weightUnit = this.db.weightUnit;
+
+  readonly activeSummary = computed(() => {
+    const goal = this.db.activeGoal();
+    const latest = this.db.latestEntry();
+    const weightUnit = this.db.weightUnit();
+
+    if (!goal || !latest) return null;
+
+    const current = latest.trend;
+    const span = goal.startWeight - goal.goalWeight;
+    const pct = span === 0 ? null : Math.round(Math.min(100, Math.max(0, ((goal.startWeight - current) / span) * 100)));
+    const toGoRaw = current - goal.goalWeight;
+
+    return {
+      currentView: formatWeight(current, weightUnit),
+      goalWeightView: formatWeight(goal.goalWeight, weightUnit),
+      toGo: formatWeight(toGoRaw, weightUnit),
+      pct,
+      daysLeft: Math.max(0, Math.ceil((goal.goalDateMs - todayLocalMidnightDate().getTime()) / MS_PER_DAY)),
+    };
+  });
+
+  goalStatus(goal: Goal): 'upcoming' | 'active' | 'completed' {
+    const today = todayLocalMidnightDate().getTime();
+    if (goal.startDateMs > today) return 'upcoming';
+    if (goal.goalDateMs < today) return 'completed';
+    return 'active';
+  }
+
+  constructor() {
+    addIcons({ addOutline, flagOutline, trashOutline });
+  }
+
+  async openSetGoal(goal?: Goal): Promise<void> {
+    const modal = await this.modalCtrl.create({
+      component: SetGoalModalComponent,
+      componentProps: { goal },
+      breakpoints: [0, 0.85, 1],
+      initialBreakpoint: 0.85,
+      handleBehavior: 'cycle',
+    });
+    await modal.present();
+  }
+
+  async deleteGoal(goal: Goal): Promise<void> {
+    this.db.deleteGoal(goal.id).pipe(take(1)).subscribe();
+
+    const toast = await this.toastCtrl.create({
+      message: 'Goal deleted',
+      duration: 5000,
+      swipeGesture: 'vertical',
+      position: 'bottom',
+      buttons: [
+        {
+          text: 'Undo',
+          role: 'cancel',
+          handler: () => {
+            this.db
+              .addGoal({
+                start_weight_kg: goal.startWeight,
+                goal_weight_kg: goal.goalWeight,
+                start_date: goal.startDate,
+                goal_date: goal.goalDate,
+                type: goal.type,
+              })
+              .pipe(take(1))
+              .subscribe();
+          },
+        },
+      ],
+    });
+
+    await toast.present();
+  }
+}

@@ -8,8 +8,7 @@ import {
   RATE_MAX_SE_PCT,
   RATE_MIN_MEANINGFUL_PCT,
 } from '../constants/trend.constants';
-
-const MS_PER_DAY = 86_400_000;
+import { MS_PER_DAY } from './date-converter.util';
 
 export interface RateSample {
   dateMs: number;
