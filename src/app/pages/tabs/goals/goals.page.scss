@@ -1,12 +1,10 @@
 // ── Goals Layout ─────────────────────────────────────────────────────────────
 
-$goals-fab-bottom: calc(var(--navbar-total-height) + 30px);
-
 .goals-page {
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  padding: 16px 0 calc($goals-fab-bottom - 16px);
+  gap: 20px;
+  padding: 16px 0 24px;
 }
 
 .section-heading,
@@ -185,7 +183,7 @@ $goals-fab-bottom: calc(var(--navbar-total-height) + 30px);
 // ── Goals History ────────────────────────────────────────────────────────────
 
 .goals-history-section {
-  padding: 0 16px;
+  padding: 10px 16px 0;
 }
 
 .goals-history-heading {
@@ -292,10 +290,9 @@ ion-list.goals-history-list {
   }
 }
 
-// ── Floating Action Button ───────────────────────────────────────────────────
+// ── Quick Actions ────────────────────────────────────────────────────────────
 
-.goals-fab {
-  padding: 0;
-  right: 16px;
-  bottom: $goals-fab-bottom;
+.quick-actions {
+  padding: 0 16px;
 }
+
