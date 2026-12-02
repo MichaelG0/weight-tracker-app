@@ -56,10 +56,11 @@ ion-list {
     --padding-bottom: 8px;
     --border-radius: 99px;
     margin: 0;
-    margin-right: -2px;
+    margin-right: -8px;
 
     ion-icon {
       font-size: 1.35rem;
+      color: var(--ion-text-color-step-500);
     }
   }
 
