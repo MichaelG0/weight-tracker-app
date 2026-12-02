@@ -67,7 +67,7 @@ ion-tabs {
 :host {
   --tab-height: calc(var(--navbar-height) - var(--navbar-padding) * 2);
   --tab-add-size: var(--tab-height);
-  --tab-add-gap: 8px;
+  --tab-add-gap: 6px;
   --icon-size: calc(var(--navbar-height) / 2.3);
 }
 
@@ -166,9 +166,6 @@ ion-tab-button {
 ion-button.tab-add-button {
   --padding-start: 0;
   --padding-end: 0;
-  --background: rgba(var(--ion-text-color-rgb), 0.15);
-  --background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
-  --color: var(--ion-text-color);
   --box-shadow: none;
   width: var(--tab-add-size);
   height: var(--tab-add-size);
