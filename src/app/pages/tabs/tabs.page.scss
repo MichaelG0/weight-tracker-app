@@ -1,3 +1,5 @@
+// ── Navbar Backdrop ────────────────────────────────────────────────────────
+
 ion-tabs {
   .tabs-footer-backdrop {
     position: fixed;
@@ -60,6 +62,15 @@ ion-tabs {
   -webkit-backdrop-filter: blur(1px) saturate(103%) brightness(0.9) !important;
 }
 
+// ── Navbar ────────────────────────────────────────────────────────
+
+:host {
+  --tab-height: calc(var(--navbar-height) - var(--navbar-padding) * 2);
+  --tab-add-size: var(--tab-height);
+  --tab-add-gap: 8px;
+  --icon-size: calc(var(--navbar-height) / 2.3);
+}
+
 ion-tab-bar {
   --background: var(--ion-color-step-200);
   --background: linear-gradient(180deg, rgba(var(--ion-color-step-200-rgb), 1) 0%, rgba(var(--ion-color-step-150-rgb), 1) 100%);
@@ -74,10 +85,11 @@ ion-tab-bar {
   bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
   left: 16px;
   right: 16px;
-  height: calc(var(--navbar-height) - var(--navbar-padding) * 2);
+  height: var(--tab-height);
   width: auto;
   border-radius: 99px;
   z-index: 2;
+  touch-action: none;
 
   &::before {
     content: '';
@@ -85,7 +97,7 @@ ion-tab-bar {
     top: var(--navbar-padding);
     bottom: var(--navbar-padding);
     left: var(--navbar-padding);
-    width: calc((100% - var(--navbar-padding) * 2) / 4);
+    width: calc((100% - var(--navbar-padding) * 2 - var(--tab-add-size) - var(--tab-add-gap)) / 4);
     border-radius: 99px;
     background: rgba(var(--ion-text-color-rgb), 0.15);
     background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
@@ -123,7 +135,7 @@ ion-tab-button {
   ion-icon {
     margin-top: 4px;
     margin-bottom: 0;
-    font-size: calc(var(--navbar-height) / 2.3);
+    font-size: var(--icon-size);
     transition: transform 0.2s ease;
   }
 
@@ -146,5 +158,27 @@ ion-tab-button {
     ion-icon {
       transform: translateY(-1px);
     }
+  }
+}
+
+// ── Add Button ────────────────────────────────────────────────────────
+
+ion-button.tab-add-button {
+  --padding-start: 0;
+  --padding-end: 0;
+  --background: rgba(var(--ion-text-color-rgb), 0.15);
+  --background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
+  --color: var(--ion-text-color);
+  --box-shadow: none;
+  width: var(--tab-add-size);
+  height: var(--tab-add-size);
+  margin: 0 0 0 var(--tab-add-gap);
+
+  &.ion-activated {
+    transform: scale(1.04);
+  }
+
+  ion-icon {
+    font-size: var(--icon-size);
   }
 }
