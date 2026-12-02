@@ -124,13 +124,13 @@ ion-tab-button {
   --color: var(--ion-color-medium);
   --color-selected: var(--ion-color-primary);
   --ripple-color: transparent;
-  --background-hover: transparent;
-  --background-hover-opacity: 0;
-  --background-focused: transparent;
-  --background-focused-opacity: 0;
+  --background-hover: var(--ion-text-color);
+  --background-hover-opacity: 0.08;
+  --background-focused: var(--ion-text-color);
+  --background-focused-opacity: 0.08;
   --background-activated: transparent;
   --background-activated-opacity: 0;
-  border-radius: 18px;
+  border-radius: 99px;
 
   ion-icon {
     margin-top: 4px;
