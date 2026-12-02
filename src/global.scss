@@ -171,10 +171,60 @@ ion-content.tab-content {
 
 ion-card {
   --background: var(--list-item-background);
+  border: 1px solid rgba(var(--ion-text-color-rgb), 0.035);
   margin: 0;
   border-radius: 18px;
   color: var(--ion-text-color);
   box-shadow: none;
+}
+
+// ── Hero Card ────────────────────────────────────────────────────────
+
+ion-card.hero-card {
+  --background:
+    linear-gradient(145deg, rgba(var(--ion-color-primary-rgb), 0.11), rgba(var(--ion-color-primary-rgb), 0.025) 75%),
+    var(--list-item-background);
+  border-radius: 24px;
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.13);
+
+  .hero-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+
+    .hero-caption {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--ion-text-color-step-500);
+    }
+
+    .hero-description {
+      color: var(--ion-text-color-step-600);
+      font-size: 0.78rem;
+      font-weight: 500;
+    }
+
+    .hero-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: rgba(var(--ion-color-primary-rgb), 0.12);
+      color: var(--ion-color-primary);
+
+      ion-icon {
+        font-size: 1.4rem;
+      }
+    }
+  }
+
+  ion-card-content {
+    padding: 20px;
+  }
 }
 
 // ── Ion Input ────────────────────────────────────────────────────────
@@ -223,9 +273,11 @@ ion-list.list-ios {
     --background: transparent;
     --padding-start: 13px;
     --inner-padding-end: 13px;
-    --border-radius: 18px;
     --background-focused-opacity: 0.08;
     --background-activated-opacity: 0.08;
+    --border-radius: 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(var(--ion-text-color-rgb), 0.035);
     transition: transform 0.2s ease;
 
     &[button] {
@@ -274,6 +326,11 @@ ion-list.list-ios {
       overflow: hidden;
       margin: 0;
       border-radius: 18px;
+      border: 1px solid rgba(var(--ion-text-color-rgb), 0.035);
+
+      ion-item {
+        border: none;
+      }
     }
 
     .list-group-item {

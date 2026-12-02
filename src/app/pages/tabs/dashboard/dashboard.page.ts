@@ -11,6 +11,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
+  addOutline,
   calendarOutline,
   flagOutline,
   flameOutline,
@@ -236,6 +237,7 @@ export class DashboardPage {
 
   constructor() {
     addIcons({
+      addOutline,
       calendarOutline,
       flagOutline,
       flameOutline,

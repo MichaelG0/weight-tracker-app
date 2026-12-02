@@ -1,4 +1,3 @@
-import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import {
   IonContent,
@@ -13,6 +12,8 @@ import {
   IonItemOptions,
   IonItemOption,
   IonProgressBar,
+  IonCard,
+  IonCardContent,
   ModalController,
   ToastController,
 } from '@ionic/angular';
@@ -46,7 +47,8 @@ import { formatWeight } from 'src/app/utils/unit-conversion.util';
     IonItemOptions,
     IonItemOption,
     IonProgressBar,
-    DecimalPipe,
+    IonCard,
+    IonCardContent,
     DeckCardOptionsDirective,
     SwipeExpandHapticDirective,
     FormatDatePipe,

@@ -10,7 +10,7 @@ export class MockDataService {
       `UPDATE user_settings
           SET name = ?, birth_date = ?, experience = ?, weight_unit = ?, height_cm = ?
         WHERE user_id = 1`,
-      ['Michael', '1994-08-19', 'Advanced', 'st', 178],
+      ['Michael', '1994-08-19', 'Advanced', 'kg', 178],
     );
 
     const mockGoals: Omit<GoalDB, 'id'>[] = [
@@ -18,7 +18,8 @@ export class MockDataService {
       { start_weight_kg: 80, goal_weight_kg: 80, start_date: '2026-07-01', goal_date: '2026-08-09', type: 'Maintenance' },
       // { start_weight_kg: 80, goal_weight_kg: 76, start_date: '2026-08-09', goal_date: '2026-12-27', type: 'Weight Loss' },
       { start_weight_kg: 80, goal_weight_kg: 77.4, start_date: '2026-08-09', goal_date: '2026-11-07', type: 'Weight Loss' },
-      { start_weight_kg: 79.33, goal_weight_kg: 75.66, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Weight Loss' },
+      { start_weight_kg: 77.33, goal_weight_kg: 77.33, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Maintenance' },
+      // { start_weight_kg: 79.33, goal_weight_kg: 75.66, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Weight Loss' },
       { start_weight_kg: 76, goal_weight_kg: 80, start_date: '2027-09-05', goal_date: '2028-07-01', type: 'Weight Gain' },
     ];
 
@@ -107,6 +108,7 @@ export class MockDataService {
       ['2026-11-12', 77.5], ['2026-11-13', 77.6], ['2026-11-14', 77.6], ['2026-11-15', 77.1], ['2026-11-16', 77.5],
       ['2026-11-17', 77.8], ['2026-11-18', 77.7], ['2026-11-19', 77.6], ['2026-11-20', 77.2], ['2026-11-21', 77.4],
       ['2026-11-22', 77.8], ['2026-11-23', 77.6], ['2026-11-25', 78.3], ['2026-11-26', 77.5], ['2026-11-27', 77.2],
+      ['2026-11-28', 77.3], ['2026-11-29', 77.4], ['2026-11-30', 77.5], ['2026-12-01', 77.7], ['2026-12-02', 77.5],
     ];
 
     // Increase iterations to generate additional randomized mock data.

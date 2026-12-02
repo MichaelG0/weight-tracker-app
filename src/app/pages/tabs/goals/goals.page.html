@@ -26,67 +26,69 @@
             </span>
           </div>
 
-          <div class="goal-hero-card">
-            <div class="goal-hero-top">
-              <div>
-                <span class="hero-caption">WEIGHT TARGET</span>
-                <p class="hero-description">Your progress so far</p>
-              </div>
-
-              <div class="hero-icon">
-                <ion-icon name="flag-outline"></ion-icon>
-              </div>
-            </div>
-
-            <div class="summary-weights">
-              <div>
-                <span class="summary-label">Current</span>
-                <span class="summary-value">
-                  @for (part of s.currentView.parts; track part.unit) {
-                    <span class="weight-part">
-                      {{ part.value }}<small>{{ part.unit }}</small>
-                    </span>
-                  }
-                </span>
-              </div>
-
-              <div class="summary-target">
-                <span class="summary-label">Target</span>
-                <span class="summary-value">
-                  @for (part of s.goalWeightView.parts; track part.unit) {
-                    <span class="weight-part">
-                      {{ part.value }}<small>{{ part.unit }}</small>
-                    </span>
-                  }
-                </span>
-              </div>
-            </div>
-
-            @if (s.pct !== null) {
-              <div class="goal-progress">
-                <div class="progress-heading">
-                  <span>Progress</span>
-                  <strong>{{ s.pct }}%</strong>
+          <ion-card class="hero-card goal-hero-card">
+            <ion-card-content>
+              <div class="hero-header">
+                <div>
+                  <span class="hero-caption">WEIGHT TARGET</span>
+                  <p class="hero-description">Your progress so far</p>
                 </div>
-                <ion-progress-bar [value]="s.pct / 100" color="primary"> </ion-progress-bar>
-              </div>
-            }
 
-            <div class="goal-hero-footer">
-              <div>
-                <strong>{{ s.toGo.text }}</strong>
-                <span>to go</span>
+                <div class="hero-icon">
+                  <ion-icon name="flag-outline"></ion-icon>
+                </div>
               </div>
 
-              <div class="days-remaining">
-                <ion-icon name="calendar-outline"></ion-icon>
-                <span>
-                  {{ s.daysLeft }}
-                  {{ s.daysLeft === 1 ? 'day' : 'days' }} left
-                </span>
+              <div class="summary-weights">
+                <div>
+                  <span class="summary-label">Current</span>
+                  <span class="summary-value">
+                    @for (part of s.currentView.parts; track part.unit) {
+                      <span class="weight-part">
+                        {{ part.value }}<small>{{ part.unit }}</small>
+                      </span>
+                    }
+                  </span>
+                </div>
+
+                <div class="summary-target">
+                  <span class="summary-label">Target</span>
+                  <span class="summary-value">
+                    @for (part of s.goalWeightView.parts; track part.unit) {
+                      <span class="weight-part">
+                        {{ part.value }}<small>{{ part.unit }}</small>
+                      </span>
+                    }
+                  </span>
+                </div>
               </div>
-            </div>
-          </div>
+
+              @if (s.pct !== null) {
+                <div class="goal-progress">
+                  <div class="progress-heading">
+                    <span>Progress</span>
+                    <strong>{{ s.pct }}%</strong>
+                  </div>
+                  <ion-progress-bar [value]="s.pct / 100" color="primary"> </ion-progress-bar>
+                </div>
+              }
+
+              <div class="goal-hero-footer">
+                <div>
+                  <strong>{{ s.toGo.text }}</strong>
+                  <span>to go</span>
+                </div>
+
+                <div class="days-remaining">
+                  <ion-icon name="calendar-outline"></ion-icon>
+                  <span>
+                    {{ s.daysLeft }}
+                    {{ s.daysLeft === 1 ? 'day' : 'days' }} left
+                  </span>
+                </div>
+              </div>
+            </ion-card-content>
+          </ion-card>
         </section>
       }
 

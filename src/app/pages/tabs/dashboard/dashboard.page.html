@@ -13,8 +13,18 @@
   } @else if (vm(); as vm) {
     <div class="list-group-wrp dashboard-wrp">
       <section class="list-group">
-        <ion-card class="balance-card">
+        <ion-card class="hero-card balance-card">
           <ion-card-content>
+            <div class="hero-header">
+              <div>
+                <p class="hero-caption">CURRENT WEIGHT</p>
+                <span class="hero-description">Your latest trend</span>
+              </div>
+  
+              <div class="hero-icon">
+                <ion-icon name="scale-outline"></ion-icon>
+              </div>
+            </div>
             <h2>
               <!-- prettier-ignore -->
               @if (vm.trendDisplay; as parts) {
@@ -87,6 +97,13 @@
         </ion-card>
       </section>
 
+      <section class="quick-actions">
+        <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openLogWeight()">
+          <ion-icon slot="start" name="add-outline"></ion-icon>
+          Log Weight
+        </ion-button>
+      </section>
+
       <section class="list-group">
         <div class="list-group-label stats-label-row">
           <span>Recommendation</span>
@@ -97,10 +114,6 @@
             <p>{{ vm.recommendation }}</p>
           </ion-card-content>
         </ion-card>
-      </section>
-
-      <section class="quick-actions">
-        <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openLogWeight()">Log Weight</ion-button>
       </section>
 
       <section class="list-group">

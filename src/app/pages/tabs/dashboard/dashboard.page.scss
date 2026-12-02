@@ -1,6 +1,12 @@
+// ── Dashboard Layout ─────────────────────────────────────────────────────────
+
 .dashboard-wrp {
-  padding-top: 8px;
+  padding-top: 12px;
+  padding-bottom: 24px;
+  gap: 20px;
 }
+
+// ── Weight Note ──────────────────────────────────────────────────────────────
 
 .weight-note {
   display: flex;
@@ -12,14 +18,15 @@
     color: var(--ion-text-color);
     font-size: 1rem;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
   .entry-delta {
     color: var(--ion-text-color-step-600);
     font-size: 0.7rem;
     font-weight: 700;
-    margin-top: 2px;
+    margin-top: 3px;
 
     &.up {
       color: var(--ion-color-tertiary);
@@ -31,107 +38,81 @@
   }
 }
 
+// ── Weight Hero ──────────────────────────────────────────────────────────────
+
 .balance-card {
-  overflow: hidden;
-  position: relative;
-  border-radius: 24px;
-
-  &:active {
-    transform: none;
-  }
-
-  &::after {
-    background: radial-gradient(circle, rgba(var(--ion-color-primary-rgb), 0.15), transparent 70%);
-    content: '';
-    height: 180px;
-    position: absolute;
-    right: -40px;
-    top: -75px;
-    width: 180px;
-  }
-
-  ion-card-content {
-    padding: 20px;
-  }
-
-  .label {
-    color: var(--ion-text-color-step-600);
-    font-size: 0.8rem;
-    font-weight: 600;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
   h2 {
-    font-size: 2.2rem;
+    font-size: 2.6rem;
     font-weight: 800;
-    letter-spacing: -0.03em;
-    margin: 0 0 8px;
+    letter-spacing: -0.055em;
+    margin: 0 0 12px;
     position: relative;
     z-index: 1;
     color: var(--ion-text-color);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
 
     .weight-part + .weight-part {
-      margin-left: 8px;
+      margin-left: 7px;
     }
 
     .unit {
+      color: var(--ion-text-color-step-500);
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0;
       margin-left: 3px;
     }
   }
 
   .delta {
-    background: rgba(var(--ion-color-tertiary-rgb), 0.15);
+    background: rgba(var(--ion-color-tertiary-rgb), 0.11);
     color: var(--ion-color-tertiary);
-    font-size: 0.75rem;
+    font-size: 0.73rem;
     font-weight: 800;
-    margin-bottom: 18px;
-    padding: 6px 12px;
-    border-radius: 10px;
-    position: relative;
-    z-index: 1;
+    margin-bottom: 16px;
+    padding: 6px 10px;
+    letter-spacing: 0;
+    border-radius: 9px;
   }
 
+  // ── Goal / Maintenance Track ─────────────────────────────────────────────
+
   .progress-track {
-    margin-bottom: 12px;
     position: relative;
-    z-index: 1;
+    margin: 6px 0 14px;
 
     .maint-track {
-      background: var(--ion-color-step-200);
-      border-radius: 4px;
-      height: 8px;
+      background: var(--ion-background-color-shallow);
+      border-radius: 999px;
+      height: 7px;
       position: relative;
       width: 100%;
-      margin: 14px 0 8px;
+      margin: 20px 0 9px;
 
       .maint-center-mark {
-        background: var(--ion-color-step-400);
-        height: 14px;
-        left: 50%;
         position: absolute;
-        top: -3px;
-        transform: translateX(-50%);
+        top: -4px;
+        left: 50%;
         width: 2px;
+        height: 15px;
         border-radius: 2px;
+        background: var(--ion-text-color-step-350);
+        transform: translateX(-50%);
       }
 
       .maint-indicator {
-        background: var(--ion-color-primary);
-        border-radius: 50%;
-        height: 16px;
         position: absolute;
-        top: -4px;
+        top: -5px;
+        width: 17px;
+        height: 17px;
+        border-radius: 50%;
+        background: var(--ion-color-primary);
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
         transform: translateX(-50%);
         transition:
           left 0.3s ease,
           background 0.3s ease;
-        width: 16px;
-        z-index: 2;
 
         &.warn {
           background: var(--ion-color-warning);
@@ -143,37 +124,44 @@
       }
 
       .maint-bounds {
+        position: absolute;
+        top: -19px;
         display: flex;
         justify-content: space-between;
-        position: absolute;
-        top: -16px;
         width: 100%;
 
         span {
           color: var(--ion-text-color-step-500);
-          font-size: 0.6rem;
+          font-size: 0.63rem;
           font-weight: 700;
         }
       }
     }
   }
 
+  // ── Hero Footer ──────────────────────────────────────────────────────────
+
   .meta-row {
-    color: var(--ion-text-color-step-600);
     display: flex;
-    font-size: 0.75rem;
-    font-weight: 600;
     justify-content: space-between;
-    position: relative;
-    z-index: 1;
+    align-items: center;
+    gap: 10px;
+    color: var(--ion-text-color-step-600);
+    font-size: 0.74rem;
+    font-weight: 600;
+
+    > span {
+      display: inline-flex;
+      align-items: center;
+    }
 
     .progress-ring {
-      background: conic-gradient(var(--ion-color-primary) var(--pct, 0%), var(--ion-color-step-200) 0);
-      border-radius: 50%;
       display: inline-block;
-      height: 10px;
-      width: 10px;
-      margin-left: 4px;
+      width: 11px;
+      height: 11px;
+      margin-left: 6px;
+      border-radius: 50%;
+      background: conic-gradient(var(--ion-color-primary) var(--pct, 0%), var(--ion-color-step-200) 0);
     }
   }
 
@@ -181,18 +169,22 @@
     font-size: 0.8rem;
     font-weight: 600;
     margin: 4px 0 0;
-    position: relative;
-    z-index: 1;
+    line-height: 1.5;
   }
 
   .set-goal-link {
     color: var(--ion-color-primary);
+    font-weight: 800;
   }
 }
 
+// ── Primary Action ───────────────────────────────────────────────────────────
+
 .quick-actions {
-  padding: 8px 16px;
+  padding: 0 16px;
 }
+
+// ── Section Headings ─────────────────────────────────────────────────────────
 
 .stats-label-row {
   display: flex;
@@ -204,26 +196,47 @@
 
     .bmi-info-btn {
       --border-radius: 100%;
-      margin: -12px 0;
+      margin: -12px -6px -12px 0;
 
       ion-icon {
-        font-size: 1.35rem;
+        font-size: 1.3rem;
+        color: var(--ion-text-color-step-500);
       }
     }
   }
 }
 
+// ── AI Recommendation ────────────────────────────────────────────────────────
+
 .ai-icon {
   color: var(--ion-color-secondary);
-  font-size: 0.9rem;
+  font-size: 1rem;
 }
 
+.recommendation-card {
+  border: 1px solid rgba(var(--ion-color-primary-rgb), 0.1);
+  border-left: 3px solid var(--ion-color-primary);
+
+  ion-card-content {
+    padding: 17px;
+  }
+
+  p {
+    color: var(--ion-text-color-step-800);
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+}
+
+// ── Data Quality ────────────────────────────────────────────────────────────
+
 .data-quality-badge {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  padding: 3px 8px;
-  border-radius: 6px;
+  font-size: 0.67rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  padding: 5px 9px;
+  border-radius: 8px;
   background: rgba(var(--ion-color-warning-rgb), 0.12);
   color: var(--ion-color-warning);
   text-transform: none;
@@ -234,6 +247,8 @@
   }
 }
 
+// ── Statistics ──────────────────────────────────────────────────────────────
+
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -243,116 +258,112 @@
 .stat-tile {
   display: grid;
   grid-template-columns: auto 1fr;
-  column-gap: 10px;
+  column-gap: 11px;
   align-items: center;
+  min-height: 88px;
   margin: 0;
   padding: 14px;
-  box-shadow: none;
 
   ion-icon {
     grid-row: 1 / span 2;
+    padding: 10px;
+    border-radius: 13px;
+    background: rgba(var(--ion-color-primary-rgb), 0.1);
     color: var(--ion-color-primary);
     font-size: 1.2rem;
   }
 
   .label {
     grid-column: 2;
-    color: var(--ion-text-color-step-600);
-    font-size: 0.65rem;
-    font-weight: 700;
+    align-self: end;
+    color: var(--ion-text-color-step-500);
+    font-size: 0.63rem;
+    font-weight: 800;
+    letter-spacing: 0.035em;
+    line-height: 1.3;
     margin: 0;
     text-transform: uppercase;
   }
 
   h4 {
     grid-column: 2;
+    align-self: start;
     color: var(--ion-text-color);
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
     margin: 4px 0 0;
+    overflow-wrap: anywhere;
   }
 }
 
-.recommendation-card {
-  border-left: 4px solid var(--ion-color-primary);
-  margin: 0;
-  box-shadow: none;
-
-  ion-card-content {
-    padding: 16px;
-  }
-
-  p {
-    color: var(--ion-text-color-step-800);
-    font-size: 0.9rem;
-    font-weight: 500;
-    line-height: 1.5;
-    margin: 0;
-  }
-}
-
-// ── BMI ────────────────────────────────────────────────────────
+// ── BMI ──────────────────────────────────────────────────────────────────────
 
 .bmi-card {
   margin: 0;
-  box-shadow: none;
+  border-radius: 20px;
 
   ion-card-content {
-    padding: 16px;
+    padding: 18px;
   }
 
   .bmi-head {
-    align-items: center;
     display: flex;
-    gap: 10px;
-    margin-bottom: 14px;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 20px;
 
     h2 {
       color: var(--ion-text-color);
-      font-size: 1.6rem;
+      font-size: 1.8rem;
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.045em;
+      font-variant-numeric: tabular-nums;
       margin: 0;
     }
   }
 
   .bmi-badge {
-    font-size: 0.7rem;
+    font-size: 0.69rem;
     font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 8px;
+    padding: 6px 10px;
+    border-radius: 9px;
     text-transform: none;
-    background: rgba(var(--ion-color-medium-rgb), 0.15);
+    background: rgba(var(--ion-color-medium-rgb), 0.13);
     color: var(--ion-color-medium);
 
     &.under {
-      background: rgba(var(--ion-color-secondary-rgb), 0.15);
+      background: rgba(var(--ion-color-secondary-rgb), 0.13);
       color: var(--ion-color-secondary);
     }
 
     &.healthy {
-      background: rgba(var(--ion-color-success-rgb), 0.15);
+      background: rgba(var(--ion-color-success-rgb), 0.13);
       color: var(--ion-color-success);
     }
 
     &.over {
-      background: rgba(var(--ion-color-warning-rgb), 0.15);
+      background: rgba(var(--ion-color-warning-rgb), 0.13);
       color: var(--ion-color-warning);
     }
 
     &.obese {
-      background: rgba(var(--ion-color-danger-rgb), 0.15);
+      background: rgba(var(--ion-color-danger-rgb), 0.13);
       color: var(--ion-color-danger);
     }
   }
 
+  // BMI Gauge
+
   .bmi-gauge {
-    border-radius: 4px;
+    border-radius: 99px;
     display: flex;
-    height: 6px;
+    height: 8px;
     position: relative;
     overflow: visible;
-    gap: 5px;
+    gap: 4px;
 
     .bmi-seg {
       height: 100%;
@@ -381,15 +392,17 @@
     }
 
     .bmi-marker {
-      background: var(--ion-background-color, #fff);
-      border: 3px solid var(--ion-color-step-100);
-      border-radius: 99px;
-      height: 18px;
-      width: 18px;
+      --marker-size: 22px;
+      background: white;
+      border-radius: 50%;
+      height: var(--marker-size);
+      width: var(--marker-size);
       position: absolute;
-      top: -6px;
-      transform: translateX(-50%);
+      top: 50%;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
+      transform: translate(-50%, -50%);
       transition: left 0.3s ease;
+      filter: brightness(1.8);
 
       &.under {
         background: var(--ion-color-secondary);
@@ -411,10 +424,10 @@
 
   .bmi-scale {
     color: var(--ion-text-color-step-500);
-    font-size: 0.6rem;
+    font-size: 0.61rem;
     font-weight: 700;
-    height: 14px;
-    margin-top: 6px;
+    height: 17px;
+    margin-top: 9px;
     position: relative;
 
     span {
@@ -432,9 +445,10 @@
   }
 
   .bmi-caption {
-    color: var(--ion-text-color-step-600);
-    font-size: 0.75rem;
-    font-weight: 600;
-    margin: 12px 0 0;
+    color: var(--ion-text-color-step-500);
+    font-size: 0.73rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 10px 0 0;
   }
 }
