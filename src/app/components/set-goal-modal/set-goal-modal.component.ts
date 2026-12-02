@@ -61,6 +61,7 @@ export class SetGoalModalComponent implements OnInit {
   @Input() goal?: Goal;
 
   isEditing = false;
+  readonly maxDate = this.yearsFromToday(100);
   useCustomEndDate = false;
   weeklyRate = 0.5;
   readonly weightUnit: Signal<WeightUnit> = this.db.weightUnit;
@@ -254,6 +255,12 @@ export class SetGoalModalComponent implements OnInit {
   }
 
   // ── Private helpers ───────────────────────────────────────────────────────
+
+  private yearsFromToday(years: number): string {
+    const date = new Date();
+    date.setFullYear(date.getFullYear() + years);
+    return toLocalMidnightString(date);
+  }
 
   private minimumRecommendedRate(goalType: GoalType): number {
     const coaching = this.db.extendedSettings()?.coaching;
