@@ -118,6 +118,7 @@
   // Custom
   --list-item-background: rgba(var(--ion-color-step-500-rgb), 0.08);
   --alert-background: var(--ion-color-step-150);
+  --alert-background-rgb: var(--ion-color-step-150-rgb);
 
   --navbar-height: 52px;
   --navbar-padding: 3px;
@@ -228,4 +229,5 @@ body.ion-palette-dark {
   // Custom
   --list-item-background: rgba(var(--ion-color-step-500-rgb), 0.08);
   --alert-background: var(--ion-color-step-150);
+  --alert-background-rgb: var(--ion-color-step-150-rgb);
 }

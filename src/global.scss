@@ -253,6 +253,7 @@ ion-toggle {
 ion-datetime {
   --wheel-highlight-background: rgba(var(--ion-color-primary-rgb), 0.12);
   --background: var(--alert-background);
+  --wheel-fade-background-rgb: var(--alert-background-rgb);
 
   &::part(month-year-button),
   &::part(navigation-button) {
