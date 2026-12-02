@@ -2,7 +2,6 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import {
   InfiniteScrollCustomEvent,
-  IonButton,
   IonContent,
   IonIcon,
   IonInfiniteScroll,
@@ -16,16 +15,17 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { analyticsOutline, create, trashOutline, documentTextOutline } from 'ionicons/icons';
+import { addOutline, analyticsOutline, create, trashOutline, documentTextOutline } from 'ionicons/icons';
 import { take } from 'rxjs';
 import { DatabaseService, WeightEntry } from 'src/app/services/database.service';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
+import { EmptyStateComponent } from 'src/app/components/empty-state/empty-state.component';
 import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
 import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
-import { FormatDatePipe } from "../../../pipes/format-date.pipe";
-import { FormatWeightPipe } from "../../../pipes/format-weight.pipe";
-import { FormatWeightPartsPipe } from "../../../pipes/format-weight-parts.pipe";
+import { FormatDatePipe } from '../../../pipes/format-date.pipe';
+import { FormatWeightPipe } from '../../../pipes/format-weight.pipe';
+import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
 
 const LIST_PAGE_SIZE = 50;
 
@@ -46,7 +46,6 @@ interface HistoryMonthSection {
   imports: [
     CommonModule,
     IonContent,
-    IonButton,
     IonList,
     IonItem,
     IonItemSliding,
@@ -56,12 +55,13 @@ interface HistoryMonthSection {
     IonInfiniteScroll,
     IonInfiniteScrollContent,
     AppHeaderComponent,
+    EmptyStateComponent,
     DeckCardOptionsDirective,
     SwipeExpandHapticDirective,
     FormatDatePipe,
     FormatWeightPipe,
     FormatWeightPartsPipe,
-],
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HistoryPage {
@@ -106,7 +106,7 @@ export class HistoryPage {
   });
 
   constructor() {
-    addIcons({ analyticsOutline, create, trashOutline, documentTextOutline });
+    addIcons({ addOutline, analyticsOutline, create, trashOutline, documentTextOutline });
   }
 
   onInfiniteScroll(event: InfiniteScrollCustomEvent): void {

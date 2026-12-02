@@ -2,14 +2,14 @@
 
 <ion-content fullscreen class="tab-content">
   @if (listEntries().length === 0) {
-    <div class="empty-state">
-      <div class="empty-icon-wrap">
-        <ion-icon name="analytics-outline"></ion-icon>
-      </div>
-      <h2>No data points yet</h2>
-      <p>Log your weight to start tracking your progress and see your entries here.</p>
-      <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openLogWeight()">Log Weight</ion-button>
-    </div>
+    <app-empty-state
+      icon="analytics-outline"
+      title="No data points yet"
+      message="Log your weight to start tracking your progress and see your entries here."
+      actionLabel="Log Weight"
+      actionIcon="add-outline"
+      (action)="openLogWeight()"
+    ></app-empty-state>
   } @else {
     <div class="list-group-wrp">
       @for (section of visibleMonthSections(); track section.key) {

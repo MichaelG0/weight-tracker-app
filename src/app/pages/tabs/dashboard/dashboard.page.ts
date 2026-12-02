@@ -1,14 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, Signal } from '@angular/core';
-import {
-  IonContent,
-  IonIcon,
-  IonCard,
-  IonCardContent,
-  IonBadge,
-  IonButton,
-  ModalController,
-} from '@ionic/angular';
+import { IonContent, IonIcon, IonCard, IonCardContent, IonBadge, IonButton, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
   addOutline,
@@ -45,6 +37,7 @@ import {
   UserSettingsExtended,
 } from 'src/app/services/database.service';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
+import { EmptyStateComponent } from 'src/app/components/empty-state/empty-state.component';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal/profile-info-modal.component';
@@ -107,16 +100,7 @@ interface MaintenanceStreaks {
   selector: 'app-dashboard',
   templateUrl: 'dashboard.page.html',
   styleUrls: ['dashboard.page.scss'],
-  imports: [
-    CommonModule,
-    IonContent,
-    IonIcon,
-    IonCard,
-    IonCardContent,
-    IonBadge,
-    IonButton,
-    AppHeaderComponent,
-  ],
+  imports: [CommonModule, IonContent, IonIcon, IonCard, IonCardContent, IonBadge, IonButton, AppHeaderComponent, EmptyStateComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class DashboardPage {

@@ -20,6 +20,7 @@ import { addOutline, flagOutline, trashOutline } from 'ionicons/icons';
 import { take } from 'rxjs/operators';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
+import { EmptyStateComponent } from 'src/app/components/empty-state/empty-state.component';
 import { DatabaseService, Goal } from 'src/app/services/database.service';
 import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.directive';
 import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
@@ -50,6 +51,7 @@ import { formatWeight } from 'src/app/utils/unit-conversion.util';
     FormatDatePipe,
     FormatWeightPartsPipe,
     AppHeaderComponent,
+    EmptyStateComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
