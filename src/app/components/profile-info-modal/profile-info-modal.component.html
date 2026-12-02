@@ -22,14 +22,14 @@
       </p>
 
       @for (level of activityLevels; track level.name) {
-        <div class="info-card">
+        <ion-card class="info-card">
           <h3>{{ level.name }}</h3>
           <p class="info-subtitle">{{ level.subtitle }}</p>
           <p>{{ level.body }}</p>
-        </div>
+        </ion-card>
       }
 
-      <div class="info-card info-card-highlight">
+      <ion-card class="info-card info-card-highlight">
         <h3>How we adjust for you</h3>
         <ul class="info-stats">
           <li>Sedentary or Lightly Active: calorie steps are capped at {{ lowActivityCap }} kcal.</li>
@@ -45,7 +45,7 @@
             maximum loss rate.
           </li>
         </ul>
-      </div>
+      </ion-card>
     </div>
   }
 
@@ -57,7 +57,7 @@
       </p>
 
       @for (level of experienceLevels; track level.key) {
-        <div class="info-card">
+        <ion-card class="info-card">
           <h3>{{ level.key }}</h3>
           <p class="info-subtitle">{{ level.subtitle }}</p>
           <p>{{ level.body }}</p>
@@ -69,7 +69,7 @@
               <li>Surplus step: men {{ level.surplusMen }} kcal · women {{ level.surplusWomen }} kcal</li>
             </ul>
           </div>
-        </div>
+        </ion-card>
       }
 
       <p class="info-footnote">
@@ -83,23 +83,23 @@
     <div class="info-section">
       <p class="info-intro">Your body weight naturally fluctuates daily due to water retention, sodium, and digestion.</p>
 
-      <div class="info-card">
+      <ion-card class="info-card">
         <h3>Daily</h3>
         <p>Shows your raw daily weight, including all of that short-term noise.</p>
-      </div>
+      </ion-card>
 
-      <div class="info-card">
+      <ion-card class="info-card">
         <h3>Trend</h3>
         <p>Filters out the daily noise to show your true physical progress.</p>
-      </div>
+      </ion-card>
 
-      <div class="info-card info-card-highlight">
+      <ion-card class="info-card info-card-highlight">
         <h3>How it works</h3>
         <p>
           We use an exponential smoothing algorithm famously detailed in <em>The Hacker's Diet</em>. It dampens sudden daily spikes so you
           can focus on long-term body tissue changes, not temporary water weight.
         </p>
-      </div>
+      </ion-card>
     </div>
   }
 
@@ -110,23 +110,23 @@
         who carry a lot of muscle.
       </p>
 
-      <div class="info-card">
+      <ion-card class="info-card">
         <h3>Why it can mislead</h3>
         <p>
           Muscle is denser than fat. A muscular or well-trained person can weigh more than the BMI categories expect while carrying a low
           body-fat percentage. Such a person may be labelled "Overweight" or even "Obese" despite being lean.
         </p>
-      </div>
+      </ion-card>
 
-      <div class="info-card">
+      <ion-card class="info-card">
         <h3>Where it is most useful</h3>
         <p>
           For people with little muscle mass, weight mostly reflects body fat, so BMI is a reasonable rough guide. It is also useful for
           spotting trends over time, since the same measure is applied each day.
         </p>
-      </div>
+      </ion-card>
 
-      <div class="info-card info-card-highlight">
+      <ion-card class="info-card info-card-highlight">
         <h3>Better measures for trained people</h3>
         <ul class="info-stats">
           <li>Waist-to-height ratio: keep your waist under half your height.</li>
@@ -134,7 +134,7 @@
           <li>Waist circumference and regular progress photos or measurements.</li>
           <li>Strength and performance over time, which show whether you are gaining muscle or fat.</li>
         </ul>
-      </div>
+      </ion-card>
 
       <p class="info-footnote">
         Treat this card as one rough signal, not a diagnosis. For health concerns, talk to a doctor or other qualified professional.

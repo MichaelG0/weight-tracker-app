@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular';
+import { IonHeader, IonToolbar, IonTitle, IonContent, IonCard } from '@ionic/angular';
 import {
   FEMALE_THRESHOLDS,
   HIGH_ACTIVITY_DEFICIT_STEP_MIN,
@@ -91,7 +91,7 @@ const EXPERIENCE_COPY: readonly ExperienceCopy[] = [
   selector: 'app-profile-info-modal',
   templateUrl: 'profile-info-modal.component.html',
   styleUrls: ['profile-info-modal.component.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProfileInfoModalComponent {
