@@ -1,6 +1,15 @@
 ion-header {
   &.header-md ion-toolbar {
     padding-right: 4px;
+
+    ion-button {
+      width: auto;
+      height: 52px;
+    }
+
+    ion-icon {
+      font-size: 1.7rem;
+    }
   }
 
   &.header-ios ion-toolbar {
