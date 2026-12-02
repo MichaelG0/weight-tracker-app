@@ -4,7 +4,9 @@
       <ion-title>Activity Level</ion-title>
     } @else if (topic === 'experience') {
       <ion-title>Training Experience</ion-title>
-    } @else {
+    } @else if (topic === 'trend') {
+      <ion-title>What is Weight Trend?</ion-title>
+    } @else if (topic === 'bmi') {
       <ion-title>Body Mass Index</ion-title>
     }
   </ion-toolbar>
@@ -74,6 +76,30 @@
         These are base values. Your activity level, age and body weight can adjust the calorie steps and loss rate, so the numbers you see in
         your plan may differ slightly.
       </p>
+    </div>
+  }
+
+  @if (topic === 'trend') {
+    <div class="info-section">
+      <p class="info-intro">Your body weight naturally fluctuates daily due to water retention, sodium, and digestion.</p>
+
+      <div class="info-card">
+        <h3>Daily</h3>
+        <p>Shows your raw daily weight, including all of that short-term noise.</p>
+      </div>
+
+      <div class="info-card">
+        <h3>Trend</h3>
+        <p>Filters out the daily noise to show your true physical progress.</p>
+      </div>
+
+      <div class="info-card info-card-highlight">
+        <h3>How it works</h3>
+        <p>
+          We use an exponential smoothing algorithm famously detailed in <em>The Hacker's Diet</em>. It dampens sudden daily spikes so you
+          can focus on long-term body tissue changes, not temporary water weight.
+        </p>
+      </div>
     </div>
   }
 

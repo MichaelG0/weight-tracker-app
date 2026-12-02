@@ -92,29 +92,8 @@
       </svg>
       <ion-label>Trend</ion-label>
     </ion-chip>
-    <ion-button fill="clear" id="trend-info-trigger" class="info-btn" aria-label="What is weight trend?" title="What is weight trend?">
+    <ion-button fill="clear" class="info-btn" aria-label="What is weight trend?" title="What is weight trend?" (click)="openTrendInfo()">
       <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
     </ion-button>
-
-    <ion-popover trigger="trend-info-trigger" triggerAction="click" alignment="start">
-      <ng-template>
-        <ion-content class="ion-padding popover-explanation">
-          <h3>📉 What is "Weight Trend"?</h3>
-          <p>Your body weight naturally fluctuates daily due to water retention, sodium, and digestion.</p>
-
-          <p>
-            <strong>Daily</strong> shows your raw daily weight. <strong>Trend</strong> filters out this daily noise to show your true physical
-            progress.
-          </p>
-
-          <div class="tech-note">
-            <p>
-              <strong>How it works:</strong> We use an exponential smoothing algorithm famously detailed in <em>The Hacker's Diet</em>. It dampens
-              sudden daily spikes so you can focus on long-term body tissue changes, not temporary water weight.
-            </p>
-          </div>
-        </ion-content>
-      </ng-template>
-    </ion-popover>
   </section>
 </ion-content>

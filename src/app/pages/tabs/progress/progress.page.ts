@@ -3,7 +3,6 @@ import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, injec
 import {
   IonContent,
   IonIcon,
-  IonPopover,
   IonSegment,
   IonSegmentButton,
   IonCard,
@@ -17,6 +16,7 @@ import {
 import { addIcons } from 'ionicons';
 import { analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline } from 'ionicons/icons';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
+import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal/profile-info-modal.component';
 import { take } from 'rxjs/operators';
 import Chart from 'chart.js/auto';
 import zoomPlugin from 'chartjs-plugin-zoom';
@@ -65,7 +65,6 @@ interface ChartColors {
     CommonModule,
     IonContent,
     IonIcon,
-    IonPopover,
     IonSegment,
     IonSegmentButton,
     IonCard,
@@ -180,6 +179,17 @@ export class ProgressPage {
       componentProps: { goal },
       breakpoints: [0, 0.85, 1],
       initialBreakpoint: 0.85,
+      handleBehavior: 'cycle',
+    });
+    await modal.present();
+  }
+
+  async openTrendInfo(): Promise<void> {
+    const modal = await this.modalCtrl.create({
+      component: ProfileInfoModalComponent,
+      componentProps: { topic: 'trend' },
+      breakpoints: [0, 0.70, 1],
+      initialBreakpoint: 0.70,
       handleBehavior: 'cycle',
     });
     await modal.present();
