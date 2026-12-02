@@ -95,6 +95,10 @@ ion-button {
     margin: 0;
     transition: transform 0.2s ease;
 
+    &::part(native) {
+      word-spacing: 0.2em;
+    }
+
     &.ion-activated {
       transform: scale(1.03);
     }
