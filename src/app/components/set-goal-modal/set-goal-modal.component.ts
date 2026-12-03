@@ -308,8 +308,7 @@ export class SetGoalModalComponent implements OnInit {
       return null;
     }
 
-    const fmt = (n: number) => parseFloat(n.toFixed(2));
-    return `Based on your profile, we recommend a rate of ${fmt(low)}% to ${fmt(high)}% of your body weight per week.`;
+    return `Based on your profile, we recommend a rate of ${low.toFixed(2)}% to ${high.toFixed(2)}% of your body weight per week.`;
   };
 
   getWeightDirectionError = (weight: number | null, startWeight: number | null, label: GoalType): string => {
