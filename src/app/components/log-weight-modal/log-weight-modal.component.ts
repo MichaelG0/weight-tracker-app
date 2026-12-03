@@ -141,23 +141,25 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
   private dotObserver?: MutationObserver;
 
   onDateModalPresented(): void {
-    const shadowRoot = this.datetimeEl?.nativeElement.shadowRoot;
-    if (!shadowRoot) return;
+    requestAnimationFrame(() => {
+      const shadowRoot = this.datetimeEl?.nativeElement.shadowRoot;
+      if (!shadowRoot) return;
 
-    this.dotObserver?.disconnect();
-    this.injectDotStyles(shadowRoot);
-    this.syncEntryDots(shadowRoot);
+      this.dotObserver?.disconnect();
+      this.injectDotStyles(shadowRoot);
+      this.syncEntryDots(shadowRoot);
 
-    // ion-datetime only emits ionChange on Done, but re-renders its day buttons on every tap,
-    // so the dots are kept in sync from DOM mutations instead.
-    // Created outside the Angular zone so DOM-only updates don't trigger app-wide change detection.
-    this.zone.runOutsideAngular(() => {
-      this.dotObserver = new MutationObserver(() => this.syncEntryDots(shadowRoot));
-      this.dotObserver.observe(shadowRoot, {
-        subtree: true,
-        childList: true,
-        attributes: true,
-        attributeFilter: ['data-day', 'data-month', 'data-year'],
+      // ion-datetime only emits ionChange on Done, but re-renders its day buttons on every tap,
+      // so the dots are kept in sync from DOM mutations instead.
+      // Created outside the Angular zone so DOM-only updates don't trigger app-wide change detection.
+      this.zone.runOutsideAngular(() => {
+        this.dotObserver = new MutationObserver(() => this.syncEntryDots(shadowRoot));
+        this.dotObserver.observe(shadowRoot, {
+          subtree: true,
+          childList: true,
+          attributes: true,
+          attributeFilter: ['data-day', 'data-month', 'data-year'],
+        });
       });
     });
   }
