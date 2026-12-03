@@ -142,11 +142,13 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
 
   onDateModalPresented(): void {
     requestAnimationFrame(() => {
-      const shadowRoot = this.datetimeEl?.nativeElement.shadowRoot;
+      const datetimeNative = this.datetimeEl?.nativeElement;
+      const shadowRoot = datetimeNative?.shadowRoot;
       if (!shadowRoot) return;
 
       this.dotObserver?.disconnect();
-      this.injectDotStyles(shadowRoot);
+      const iosMode = datetimeNative.classList.contains('ios');
+      this.injectDotStyles(shadowRoot, iosMode);
       this.syncEntryDots(shadowRoot);
 
       // ion-datetime only emits ionChange on Done, but re-renders its day buttons on every tap,
@@ -168,7 +170,19 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
     this.dotObserver?.disconnect();
   }
 
-  private injectDotStyles(shadowRoot: ShadowRoot): void {
+  private injectDotStyles(shadowRoot: ShadowRoot, iosMode = false): void {
+    let topRule = '4px';
+    let activeDotColorRule = `
+      .calendar-day[data-day].has-entry-dot.calendar-day-active::after {
+        background: var(--alert-background);
+      }
+    `;
+
+    if (iosMode) {
+      topRule = '3px';
+      activeDotColorRule = '';
+    }
+
     // The day buttons live in ion-datetime's shadow root, so the dot styles are injected there.
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(`
@@ -178,7 +192,7 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
       .calendar-day[data-day].has-entry-dot::after {
         content: '';
         position: absolute;
-        top: 4px;
+        top: ${topRule};
         left: 50%;
         transform: translateX(-50%);
         width: 4px;
@@ -186,9 +200,7 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
         border-radius: 50%;
         background: var(--ion-color-primary);
       }
-      .calendar-day[data-day].has-entry-dot.calendar-day-active::after {
-        background: var(--ion-color-primary-contrast);
-      }
+      ${activeDotColorRule} 
     `);
 
     shadowRoot.adoptedStyleSheets = [...shadowRoot.adoptedStyleSheets, sheet];
