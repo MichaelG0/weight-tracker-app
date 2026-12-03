@@ -9,7 +9,9 @@
             <span class="stat-label">Scale</span>
             <span class="stat-value stat-scale-value">
               @for (part of entry.weight | formatWeightParts: weightUnit(); track part.unit) {
-                <span class="weight-part">{{ part.value }}<small>{{ part.unit }}</small></span>
+                <span class="weight-part"
+                  >{{ part.value }}<small>{{ part.unit }}</small></span
+                >
               }
             </span>
             <span class="stat-date">{{ entry.date | formatDate }}</span>
@@ -18,7 +20,9 @@
             <span class="stat-label">Average</span>
             <span class="stat-value stat-trend-value">
               @for (part of entry.trend | formatWeightParts: weightUnit(); track part.unit) {
-                <span class="weight-part">{{ part.value }}<small>{{ part.unit }}</small></span>
+                <span class="weight-part"
+                  >{{ part.value }}<small>{{ part.unit }}</small></span
+                >
               }
             </span>
             <span class="stat-date">{{ entry.date | formatDate }}</span>
@@ -40,7 +44,9 @@
             <span class="stat-label">Goal</span>
             <span class="stat-value stat-goal-value">
               @for (part of goal.goalWeight | formatWeightParts: weightUnit(); track part.unit) {
-                <span class="weight-part">{{ part.value }}<small>{{ part.unit }}</small></span>
+                <span class="weight-part"
+                  >{{ part.value }}<small>{{ part.unit }}</small></span
+                >
               }
             </span>
             <span class="stat-date">{{ goal.goalDate | formatDate }}</span>
@@ -79,16 +85,22 @@
   </ion-card>
 
   <section class="trend-chips">
-    <ion-chip class="daily-chip" [class.active]="showDaily()" (click)="toggleShowDaily()">
+    <ion-chip class="daily-chip" [class.active]="showDaily()" [attr.aria-pressed]="showDaily()" (click)="toggleShowDaily()">
       <svg class="chip-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M2 12H5.5M18.5 12H22" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
         <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="3" fill="none" />
       </svg>
       <ion-label>Daily</ion-label>
     </ion-chip>
-    <ion-chip class="trend-chip" [class.active]="showTrend()" (click)="toggleShowTrend()">
+    <ion-chip class="trend-chip" [class.active]="showTrend()" [attr.aria-pressed]="showTrend()" (click)="toggleShowTrend()">
       <svg class="chip-icon trend" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 16C2 16 5 7 10 12C15 17 19 8 22 8" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M2 16C2 16 5 7 10 12C15 17 19 8 22 8"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
       <ion-label>Trend</ion-label>
     </ion-chip>
