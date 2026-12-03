@@ -12,10 +12,12 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService, WeightUnit } from 'src/app/services/database.service';
 
 const ITEM_HEIGHT = 44;
 const LBS_PER_STONE = 14;
+// Expressed in the picker's own unit, matching the emitted value.
+const DEFAULT_WEIGHT: Record<WeightUnit, number> = { kg: 70, lbs: 154, st: 11 };
 
 @Component({
   selector: 'app-weight-picker',
@@ -35,6 +37,7 @@ export class WeightPickerComponent implements OnChanges {
 
   readonly unit = this.db.weightUnit;
   readonly isStone = this.db.weightUnit() === 'st';
+  private readonly defaultWeight = DEFAULT_WEIGHT[this.db.weightUnit()];
   // Stones are picked as stones + pounds (whole and tenths); the emitted value is still decimal stones.
   private readonly fractionDigits = 1;
   private readonly fractionScale = 10 ** this.fractionDigits;
@@ -52,7 +55,7 @@ export class WeightPickerComponent implements OnChanges {
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!changes['value']) return;
-    const next = Math.round((this.value ?? 0) * this.totalScale);
+    const next = Math.round((this.value || this.defaultWeight) * this.totalScale);
     if (next === this.scaled()) return;
     if (this.isStone) {
       const tenthsOfPound = next % this.totalScale;
