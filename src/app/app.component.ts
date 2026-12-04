@@ -1,5 +1,7 @@
 import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/core';
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
+import { Capacitor } from '@capacitor/core';
+import { StatusBar, Style } from '@capacitor/status-bar';
 import { CssThemeService } from './services/css-theme.service';
 import { OverscrollStretchService } from './services/overscroll-stretch.service';
 
@@ -26,7 +28,16 @@ export class AppComponent {
         document.body.classList.remove('ion-palette-dark');
         localStorage.setItem(this.cssThemeService.getThemeKey(), 'light');
       }
+      this.updateStatusBarStyle(isDark);
     });
+  }
+
+  private updateStatusBarStyle(isDark: boolean) {
+    if (!Capacitor.isNativePlatform()) {
+      return;
+    }
+    // Style.Dark = light icons/text for dark backgrounds
+    void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
   }
 
   private initializeTheme() {
