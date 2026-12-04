@@ -130,6 +130,7 @@ ion-card.chart-card {
   padding-top: calc(var(--ion-safe-area-top) + 56px);
   margin-top: calc(-56px - var(--ion-safe-area-top));
   border-radius: 0;
+  border: none;
   height: calc(100% - 26px + var(--ion-safe-area-top));
 
   ion-card-content {
