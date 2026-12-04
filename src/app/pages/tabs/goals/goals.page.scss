@@ -197,7 +197,7 @@
     height: 29px;
     padding: 0 8px;
     border-radius: 10px;
-    background: var(--ion-color-step-100);
+    background: var(--list-item-background-deep);
     color: var(--ion-text-color-step-600);
     font-size: 0.76rem;
     font-weight: 800;
@@ -276,7 +276,7 @@ ion-list.goals-history-list {
   .goal-status {
     padding: 6px 9px;
     border-radius: 999px;
-    background: var(--ion-color-step-100);
+    background: var(--list-item-background-deep);
     color: var(--ion-text-color-step-600);
     font-size: 0.68rem;
     font-weight: 800;
