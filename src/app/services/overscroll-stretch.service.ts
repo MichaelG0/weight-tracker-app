@@ -4,6 +4,7 @@ import { Capacitor } from '@capacitor/core';
 const MAX_EXTRA_SCALE = 0.06;
 const STRETCH_DISTANCE_PX = 300;
 const EDGE_TOLERANCE_PX = 1;
+const AXIS_LOCK_PX = 8;
 
 /**
  * Recreates the Android overscroll stretch on ion-content only (pages and modals).
@@ -18,6 +19,9 @@ export class OverscrollStretchService {
   private scrollEl: HTMLElement | null = null;
   private lastY = 0;
   private pull = 0;
+  private startX = 0;
+  private startY = 0;
+  private axis: 'pending' | 'horizontal' | 'vertical' = 'vertical';
 
   init(): void {
     if (this.initialized || Capacitor.getPlatform() !== 'android') {
@@ -34,10 +38,13 @@ export class OverscrollStretchService {
   }
 
   private readonly onTouchStart = (event: TouchEvent): void => {
-    const content = (event.target as Element | null)?.closest('ion-content');
+    const content = (event.target as Element | null)?.closest('ion-content:not(.chart-content)');
     this.scrollEl = content?.shadowRoot?.querySelector<HTMLElement>('.inner-scroll') ?? null;
     this.lastY = event.touches[0].clientY;
+    this.startX = event.touches[0].clientX;
+    this.startY = this.lastY;
     this.pull = 0;
+    this.axis = (event.target as Element | null)?.closest('ion-item-sliding') ? 'pending' : 'vertical';
 
     if (this.scrollEl) {
       this.scrollEl.style.transition = 'none';
@@ -50,9 +57,24 @@ export class OverscrollStretchService {
       return;
     }
 
-    const y = event.touches[0].clientY;
+    const { clientX: x, clientY: y } = event.touches[0];
     const dy = y - this.lastY;
     this.lastY = y;
+
+    // Gestures starting on a sliding item are locked to an axis so that swiping
+    // the item options never stretches the content.
+    if (this.axis === 'pending') {
+      const totalX = Math.abs(x - this.startX);
+      const totalY = Math.abs(y - this.startY);
+      if (Math.max(totalX, totalY) < AXIS_LOCK_PX) {
+        return;
+      }
+      this.axis = totalX > totalY ? 'horizontal' : 'vertical';
+    }
+
+    if (this.axis === 'horizontal') {
+      return;
+    }
 
     if (this.pull !== 0) {
       const next = this.pull + dy;

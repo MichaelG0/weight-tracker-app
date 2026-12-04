@@ -117,10 +117,7 @@ section.stats-row {
 // ── Full-Bleed Chart ─────────────────────────────────────────────────────────
 
 ion-content.chart-content::part(scroll) {
-  padding-bottom: calc(var(--navbar-total-height) + 3px);
-}
-
-ion-content.ios.chart-content::part(scroll) {
+  --overflow: hidden; // Lock page scroll and overscroll
   padding-bottom: calc(var(--navbar-total-height) + 3px);
 }
 
