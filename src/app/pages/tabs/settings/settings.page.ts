@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, ChangeDetectorRef, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import {
   IonHeader,
   IonToolbar,
@@ -21,7 +21,7 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { CssThemeService } from '../../../services/css-theme.service';
-import { DatabaseService, UserSettingsDB, WeightUnit, HeightUnit, ActivityLevel, Experience } from '../../../services/database.service';
+import { DatabaseService, UserSettings, WeightUnit, HeightUnit, ActivityLevel, Experience } from '../../../services/database.service';
 import { addIcons } from 'ionicons';
 import {
   personOutline,
@@ -87,17 +87,9 @@ export class SettingsPage {
   private db = inject(DatabaseService);
   private modalCtrl = inject(ModalController);
   private alertCtrl = inject(AlertController);
-  private cdr = inject(ChangeDetectorRef);
   private toastCtrl = inject(ToastController);
 
-  name = this.db.settings()?.name ?? '';
-  birthDate = this.db.settings()?.birthDate ?? '';
-  gender = this.db.settings()?.gender ?? '';
-  heightCm: number | null = this.db.settings()?.heightCm ?? null;
-  weightUnit: WeightUnit = this.db.settings()?.weightUnit ?? 'kg';
-  heightUnit: HeightUnit = this.db.settings()?.heightUnit ?? 'cm';
-  activityLevel: ActivityLevel | '' = this.db.settings()?.activityLevel ?? '';
-  experience: Experience | '' = this.db.settings()?.experience ?? '';
+  readonly settings = this.db.settings;
 
   readonly activityLevels: ActivityLevel[] = ['Sedentary', 'Lightly Active', 'Moderately Active', 'Very Active', 'Extra Active'];
   readonly experienceLevels: Experience[] = ['Beginner', 'Intermediate', 'Advanced'];
@@ -131,42 +123,38 @@ export class SettingsPage {
     return this.themeService.isDarkMode();
   }
 
-  saveSettings(): void {
-    const settings: Omit<UserSettingsDB, 'user_id'> = {
-      name: this.name || undefined,
-      birth_date: this.birthDate || undefined,
-      gender: this.gender || undefined,
-      weight_unit: this.weightUnit,
-      height_unit: this.heightUnit,
-      activity_level: this.activityLevel || undefined,
-      experience: this.experience || undefined,
-    };
-
-    if (this.heightCm) {
-      settings.height_cm = this.heightCm;
-    }
-
-    this.db.saveSettings(settings).pipe(take(1)).subscribe();
+  private saveSettings(patch: Partial<UserSettings>): void {
+    const s = { ...this.settings(), ...patch };
+    this.db
+      .saveSettings({
+        name: s.name || undefined,
+        birth_date: s.birthDate || undefined,
+        gender: s.gender || undefined,
+        height_cm: s.heightCm || undefined,
+        weight_unit: s.weightUnit,
+        height_unit: s.heightUnit,
+        activity_level: s.activityLevel || undefined,
+        experience: s.experience || undefined,
+      })
+      .pipe(take(1))
+      .subscribe();
   }
 
   onBirthDateChange(event: CustomEvent): void {
     const value = event.detail.value;
-    this.birthDate = typeof value === 'string' ? value.substring(0, 10) : '';
-    this.saveSettings();
+    this.saveSettings({ birthDate: typeof value === 'string' ? value.substring(0, 10) : '' });
   }
 
   async editName(): Promise<void> {
     const alert = await this.alertCtrl.create({
       header: 'Name',
-      inputs: [{ name: 'name', type: 'text', placeholder: 'Enter your name', value: this.name }],
+      inputs: [{ name: 'name', type: 'text', placeholder: 'Enter your name', value: this.settings()?.name ?? '' }],
       buttons: [
         { text: 'Cancel', role: 'cancel' },
         {
           text: 'Done',
           handler: (data: { name?: string }) => {
-            this.name = (data.name ?? '').trim();
-            this.saveSettings();
-            this.cdr.markForCheck();
+            this.saveSettings({ name: (data.name ?? '').trim() });
           },
         },
       ],
@@ -177,7 +165,7 @@ export class SettingsPage {
   async openHeightPicker(): Promise<void> {
     const modal = await this.modalCtrl.create({
       component: HeightPickerModalComponent,
-      componentProps: { value: this.heightCm, unit: this.heightUnit },
+      componentProps: { value: this.settings()?.heightCm ?? null, unit: this.settings()?.heightUnit ?? 'cm' },
       cssClass: 'height-picker-modal',
     });
     await modal.present();
@@ -185,34 +173,27 @@ export class SettingsPage {
     const { data, role } = await modal.onDidDismiss<number | null>();
     if (role !== 'confirm' || data == null) return;
 
-    this.heightCm = data;
-    this.saveSettings();
-    this.cdr.markForCheck();
+    this.saveSettings({ heightCm: data });
   }
 
   setGender(value: string): void {
-    this.gender = value;
-    this.saveSettings();
+    this.saveSettings({ gender: value });
   }
 
   setWeightUnit(value: WeightUnit): void {
-    this.weightUnit = value;
-    this.saveSettings();
+    this.saveSettings({ weightUnit: value });
   }
 
   setHeightUnit(value: HeightUnit): void {
-    this.heightUnit = value;
-    this.saveSettings();
+    this.saveSettings({ heightUnit: value });
   }
 
   setActivityLevel(value: ActivityLevel): void {
-    this.activityLevel = this.activityLevel === value ? '' : value;
-    this.saveSettings();
+    this.saveSettings({ activityLevel: this.settings()?.activityLevel === value ? undefined : value });
   }
 
   setExperience(value: Experience): void {
-    this.experience = this.experience === value ? '' : value;
-    this.saveSettings();
+    this.saveSettings({ experience: this.settings()?.experience === value ? undefined : value });
   }
 
   async showInfo(topic: ProfileInfoTopic): Promise<void> {

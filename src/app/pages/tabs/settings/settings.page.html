@@ -30,8 +30,8 @@
           </div>
           <ion-label>Name</ion-label>
           <span class="detail-value" slot="end">
-            @if (name) {
-              {{ name }}
+            @if (settings()?.name) {
+              {{ settings()?.name }}
             } @else {
               <span class="detail-value__not-set">Not set</span>
             }
@@ -43,8 +43,8 @@
           </div>
           <ion-label>Sex</ion-label>
           <div class="chip-group" slot="end">
-            <ion-chip [class.selected]="gender === 'Male'" (click)="setGender('Male')">Male</ion-chip>
-            <ion-chip [class.selected]="gender === 'Female'" (click)="setGender('Female')">Female</ion-chip>
+            <ion-chip [class.selected]="settings()?.gender === 'Male'" (click)="setGender('Male')">Male</ion-chip>
+            <ion-chip [class.selected]="settings()?.gender === 'Female'" (click)="setGender('Female')">Female</ion-chip>
           </div>
         </ion-item>
         <ion-item id="birth-date-trigger" class="list-group-item" button>
@@ -53,7 +53,7 @@
           </div>
           <ion-label>Birth date</ion-label>
           <span class="detail-value" slot="end">
-            @if (birthDate) {
+            @if (settings()?.birthDate; as birthDate) {
               {{ birthDate | formatDate: { month: 'short', day: 'numeric', year: 'numeric' } }}
             } @else {
               <span class="detail-value__not-set">Not set</span>
@@ -65,7 +65,7 @@
                 presentation="date"
                 min="1900-01-01"
                 [max]="maxBirthDate"
-                [value]="birthDate"
+                [value]="settings()?.birthDate ?? ''"
                 [showDefaultButtons]="true"
                 (ionChange)="onBirthDateChange($event)"
               ></ion-datetime>
@@ -78,8 +78,8 @@
           </div>
           <ion-label>Height</ion-label>
           <span class="detail-value" slot="end">
-            @if (heightCm) {
-              {{ heightCm | formatHeight: heightUnit }}
+            @if (settings()?.heightCm; as heightCm) {
+              {{ heightCm | formatHeight: settings()?.heightUnit }}
             } @else {
               <span class="detail-value__not-set">Not set</span>
             }
@@ -97,9 +97,9 @@
           </div>
           <ion-label>Weight</ion-label>
           <div class="chip-group" slot="end">
-            <ion-chip [class.selected]="weightUnit === 'kg'" (click)="setWeightUnit('kg')">kg</ion-chip>
-            <ion-chip [class.selected]="weightUnit === 'lbs'" (click)="setWeightUnit('lbs')">lbs</ion-chip>
-            <ion-chip [class.selected]="weightUnit === 'st'" (click)="setWeightUnit('st')">st</ion-chip>
+            <ion-chip [class.selected]="settings()?.weightUnit === 'kg'" (click)="setWeightUnit('kg')">kg</ion-chip>
+            <ion-chip [class.selected]="settings()?.weightUnit === 'lbs'" (click)="setWeightUnit('lbs')">lbs</ion-chip>
+            <ion-chip [class.selected]="settings()?.weightUnit === 'st'" (click)="setWeightUnit('st')">st</ion-chip>
           </div>
         </ion-item>
         <ion-item class="list-group-item">
@@ -108,8 +108,8 @@
           </div>
           <ion-label>Height</ion-label>
           <div class="chip-group" slot="end">
-            <ion-chip [class.selected]="heightUnit === 'cm'" (click)="setHeightUnit('cm')">cm</ion-chip>
-            <ion-chip [class.selected]="heightUnit === 'ft/in'" (click)="setHeightUnit('ft/in')">ft/in</ion-chip>
+            <ion-chip [class.selected]="settings()?.heightUnit === 'cm'" (click)="setHeightUnit('cm')">cm</ion-chip>
+            <ion-chip [class.selected]="settings()?.heightUnit === 'ft/in'" (click)="setHeightUnit('ft/in')">ft/in</ion-chip>
           </div>
         </ion-item>
       </ion-list>
@@ -129,7 +129,7 @@
         </ion-item>
         <div class="chip-group-row">
           @for (level of activityLevels; track level) {
-            <ion-chip [class.selected]="activityLevel === level" (click)="setActivityLevel(level)">{{ level }}</ion-chip>
+            <ion-chip [class.selected]="settings()?.activityLevel === level" (click)="setActivityLevel(level)">{{ level }}</ion-chip>
           }
         </div>
         <ion-item class="list-group-item">
@@ -143,7 +143,7 @@
         </ion-item>
         <div class="chip-group-row">
           @for (level of experienceLevels; track level) {
-            <ion-chip [class.selected]="experience === level" (click)="setExperience(level)">{{ level }}</ion-chip>
+            <ion-chip [class.selected]="settings()?.experience === level" (click)="setExperience(level)">{{ level }}</ion-chip>
           }
         </div>
       </ion-list>
