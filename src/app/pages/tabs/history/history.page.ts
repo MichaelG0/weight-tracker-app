@@ -15,7 +15,7 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline, analyticsOutline, create, trashOutline, documentTextOutline } from 'ionicons/icons';
+import { addOutline, analyticsOutline, create, trashOutline, documentTextOutline, arrowUndoOutline } from 'ionicons/icons';
 import { take } from 'rxjs';
 import { DatabaseService, WeightEntry } from 'src/app/services/database.service';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
@@ -106,7 +106,7 @@ export class HistoryPage {
   });
 
   constructor() {
-    addIcons({ addOutline, analyticsOutline, create, trashOutline, documentTextOutline });
+    addIcons({ addOutline, analyticsOutline, create, trashOutline, documentTextOutline, arrowUndoOutline });
   }
 
   onInfiniteScroll(event: InfiniteScrollCustomEvent): void {
@@ -156,7 +156,8 @@ export class HistoryPage {
       position: 'bottom',
       buttons: [
         {
-          text: 'Undo',
+          text: '\u00A0Undo',
+          icon: 'arrow-undo-outline',
           role: 'cancel',
           handler: () => {
             this.db

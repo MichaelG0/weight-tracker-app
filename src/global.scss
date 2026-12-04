@@ -482,9 +482,11 @@ ion-toast {
   --color: var(--ion-text-color-step-50);
   --button-color: var(--ion-color-primary);
   --border-radius: 16px;
-  --margin: 16px;
   --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-  --ion-safe-area-bottom: calc(var(--navbar-height) + 12px);
+
+  &::part(wrapper) {
+    margin-bottom: calc(var(--navbar-height) + 16px);
+  }
 
   &::part(message) {
     font-weight: 600;
@@ -496,6 +498,7 @@ ion-toast {
     text-transform: uppercase;
     font-size: 0.85rem;
     letter-spacing: 0.03em;
+    border-radius: 12px;
   }
 }
 

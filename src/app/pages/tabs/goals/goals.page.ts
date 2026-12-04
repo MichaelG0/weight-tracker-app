@@ -16,7 +16,7 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { addOutline, flagOutline, trashOutline } from 'ionicons/icons';
+import { addOutline, arrowUndoOutline, flagOutline, trashOutline } from 'ionicons/icons';
 import { take } from 'rxjs/operators';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
@@ -93,7 +93,7 @@ export class GoalsPage {
   }
 
   constructor() {
-    addIcons({ addOutline, flagOutline, trashOutline });
+    addIcons({ addOutline, flagOutline, trashOutline, arrowUndoOutline });
   }
 
   async openSetGoal(goal?: Goal): Promise<void> {
@@ -117,7 +117,8 @@ export class GoalsPage {
       position: 'bottom',
       buttons: [
         {
-          text: 'Undo',
+          text: '\u00A0Undo',
+          icon: 'arrow-undo-outline',
           role: 'cancel',
           handler: () => {
             this.db

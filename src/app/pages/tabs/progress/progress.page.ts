@@ -14,7 +14,7 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline } from 'ionicons/icons';
+import { analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline, arrowUndoOutline } from 'ionicons/icons';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal/profile-info-modal.component';
 import { take } from 'rxjs/operators';
@@ -132,7 +132,7 @@ export class ProgressPage {
   private pendingHoverMs: number | null = null;
 
   constructor() {
-    addIcons({ analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline });
+    addIcons({ analyticsOutline, informationCircleOutline, flagOutline, addOutline, trashOutline, arrowUndoOutline });
 
     effect(() => {
       const allEntries = this.allEntries();
@@ -205,7 +205,8 @@ export class ProgressPage {
       position: 'bottom',
       buttons: [
         {
-          text: 'Undo',
+          text: '\u00A0Undo',
+          icon: 'arrow-undo-outline',
           role: 'cancel',
           handler: () => {
             this.db
