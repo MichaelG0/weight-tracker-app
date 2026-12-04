@@ -91,13 +91,22 @@ ion-tab-bar {
   z-index: 2;
   touch-action: none;
 
+  // Mirrors Ionic's ion-tab-button max-width, so the highlight matches capped buttons.
+  --tab-max-width: 240px;
+
+  &.md {
+    --tab-max-width: 168px;
+  }
+
   &::before {
     content: '';
     position: absolute;
     top: var(--navbar-padding);
     bottom: var(--navbar-padding);
-    left: var(--navbar-padding);
-    width: calc((100% - var(--navbar-padding) * 2 - var(--tab-add-size) - var(--tab-add-gap)) / 4);
+    --tab-span: calc(100% - var(--navbar-padding) * 2 - var(--tab-add-size) - var(--tab-add-gap));
+    --tab-width: min(calc(var(--tab-span) / 4), var(--tab-max-width));
+    left: calc(var(--navbar-padding) + (var(--tab-span) - var(--tab-width) * 4) / 2);
+    width: var(--tab-width);
     border-radius: 99px;
     background: rgba(var(--ion-text-color-rgb), 0.15);
     background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
@@ -130,6 +139,7 @@ ion-tab-button {
   --background-focused-opacity: 0.08;
   --background-activated: transparent;
   --background-activated-opacity: 0;
+  max-width: var(--tab-max-width);
   border-radius: 99px;
 
   ion-icon {
