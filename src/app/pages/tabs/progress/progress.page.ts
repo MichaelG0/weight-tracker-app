@@ -188,8 +188,8 @@ export class ProgressPage {
     const modal = await this.modalCtrl.create({
       component: ProfileInfoModalComponent,
       componentProps: { topic: 'trend' },
-      breakpoints: [0, 0.70, 1],
-      initialBreakpoint: 0.70,
+      breakpoints: [0, 0.7, 1],
+      initialBreakpoint: 0.7,
       handleBehavior: 'cycle',
     });
     await modal.present();
@@ -578,8 +578,8 @@ export class ProgressPage {
       xMax = xMin + 5 * 86400000;
     }
 
-    let yMin = weights.length ? Math.min(...weights) : 70;
-    let yMax = weights.length ? Math.max(...weights) : 90;
+    let yMin = weights.length ? Math.min(...weights) : 60;
+    let yMax = weights.length ? Math.max(...weights) : 80;
 
     // Minimum 2kg range
     const minYrange = kgToUnit(2, unitLbl);
@@ -595,18 +595,26 @@ export class ProgressPage {
   // ── Chart Colors ─────────────────────────────────────────────────────────────
 
   private getChartColors(): ChartColors {
+    const scaleLineColor = this.cssTheme.isDarkMode()
+      ? this.cssTheme.themeVar('--ion-color-tertiary-shade', '6, 182, 212')
+      : this.cssTheme.themeVar('--ion-color-tertiary-tint', '6, 182, 212');
+
+    const trendLineColor = this.cssTheme.isDarkMode()
+      ? this.cssTheme.themeVar('--ion-color-secondary-tint', '99, 102, 241')
+      : this.cssTheme.themeVar('--ion-color-secondary-shade', '99, 102, 241');
+
     return {
       guideLine: this.cssTheme.rgbaVar('--ion-color-primary-rgb', 0.35, '0, 179, 155'),
       guideBand: this.cssTheme.rgbaVar('--ion-color-primary-rgb', 0.1, '0, 179, 155'),
-      scaleLine: this.cssTheme.rgbaVar('--ion-color-tertiary-rgb', 0.4, '6, 182, 212'),
-      scaleDot: this.cssTheme.rgbaVar('--ion-color-step-200-rgb', 1, '203, 213, 225'),
-      scaleDotHover: this.cssTheme.rgbaVar('--ion-color-tertiary-rgb', 1, '203, 213, 225'),
-      scaleDotBorder: this.cssTheme.rgbaVar('--ion-color-tertiary-rgb', 0.85, '6, 182, 212'),
-      scaleDotBorderHover: this.cssTheme.rgbaVar('--ion-color-tertiary-rgb', 1, '6, 182, 212'),
-      trendLine: this.cssTheme.themeVar('--ion-color-secondary', '#6366f1'),
+      scaleLine: scaleLineColor,
+      scaleDot: this.cssTheme.themeVar('--ion-color-step-150', '216, 223, 233'),
+      scaleDotHover: scaleLineColor,
+      scaleDotBorder: scaleLineColor,
+      scaleDotBorderHover: scaleLineColor,
+      trendLine: trendLineColor,
       trendBand: this.cssTheme.rgbaVar('--ion-color-secondary-rgb', 0.075, '99, 102, 241'),
-      trendDotHover: this.cssTheme.themeVar('--ion-color-secondary', '#6366f1'),
-      trendDotBorderHover: this.cssTheme.themeVar('--ion-color-secondary', '#6366f1'),
+      trendDotHover: trendLineColor,
+      trendDotBorderHover: trendLineColor,
       axisGrid: this.cssTheme.rgbaVar('--ion-text-color-rgb', 0.1, '15, 23, 42'),
       axisBorder: this.cssTheme.rgbaVar('--ion-text-color-rgb', 0.2, '15, 23, 42'),
       axisTick: this.cssTheme.rgbaVar('--ion-text-color-rgb', 0.65, '15, 23, 42'),
