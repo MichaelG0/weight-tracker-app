@@ -188,8 +188,8 @@ export class ProgressPage {
     const modal = await this.modalCtrl.create({
       component: ProfileInfoModalComponent,
       componentProps: { topic: 'trend' },
-      breakpoints: [0, 0.7, 1],
-      initialBreakpoint: 0.7,
+      breakpoints: [0, 0.75, 1],
+      initialBreakpoint: 0.75,
       handleBehavior: 'cycle',
     });
     await modal.present();
