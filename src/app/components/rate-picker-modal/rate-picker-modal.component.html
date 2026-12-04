@@ -8,7 +8,7 @@
   <div class="picker">
     <div class="wheel">
       <div class="wheel-highlight"></div>
-      <div #wholeCol class="wheel-column whole" (scroll)="onWholeScroll($event)">
+      <div #wholeCol class="wheel-column whole" (scroll)="onWholeScroll($event)" (pointerdown)="onColumnPointerDown($event)">
         @for (n of wholeOptions; track n) {
           <div class="wheel-item" [class.active]="n === whole()" (click)="selectWhole(n)">{{ n }}</div>
         }
@@ -19,7 +19,7 @@
 
     <div class="wheel">
       <div class="wheel-highlight"></div>
-      <div #hundredthCol class="wheel-column hundredth" (scroll)="onHundredthScroll($event)">
+      <div #hundredthCol class="wheel-column hundredth" (scroll)="onHundredthScroll($event)" (pointerdown)="onColumnPointerDown($event)">
         @for (label of hundredthOptions; track $index) {
           <div class="wheel-item" [class.active]="$index === hundredth()" (click)="selectHundredth($index)">{{ label }}</div>
         }

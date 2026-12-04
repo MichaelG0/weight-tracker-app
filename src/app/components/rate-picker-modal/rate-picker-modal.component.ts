@@ -1,15 +1,6 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  ElementRef,
-  inject,
-  Input,
-  OnInit,
-  signal,
-  ViewChild,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { IonButton, IonButtons, IonHeader, IonTitle, IonToolbar, ModalController } from '@ionic/angular';
+import { playWheelTick, TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 
 const ITEM_HEIGHT = 44;
 const WHOLE_MAX = 9;
@@ -37,6 +28,7 @@ export class RatePickerModalComponent implements OnInit {
   readonly whole = signal(0);
   readonly hundredth = signal(0);
   readonly rate = computed(() => (this.whole() * 100 + this.hundredth()) / 100);
+  private readonly tapScroll = new TapScrollTracker();
 
   ngOnInit(): void {
     const hundredths = Math.round((this.value ?? 0) * 100);
@@ -50,21 +42,44 @@ export class RatePickerModalComponent implements OnInit {
   }
 
   onWholeScroll(event: Event): void {
-    this.whole.set(this.indexFromScroll(event.target as HTMLElement, WHOLE_MAX));
+    const el = event.target as HTMLElement;
+    const index = this.indexFromScroll(el, WHOLE_MAX);
+    if (this.tapScroll.isTapScroll(el, index)) return;
+    this.setWhole(index);
   }
 
   onHundredthScroll(event: Event): void {
-    this.hundredth.set(this.indexFromScroll(event.target as HTMLElement, HUNDREDTHS_MAX));
+    const el = event.target as HTMLElement;
+    const index = this.indexFromScroll(el, HUNDREDTHS_MAX);
+    if (this.tapScroll.isTapScroll(el, index)) return;
+    this.setHundredth(index);
+  }
+
+  onColumnPointerDown(event: Event): void {
+    event.stopPropagation();
+    this.tapScroll.cancel(event.currentTarget as HTMLElement);
   }
 
   selectWhole(index: number): void {
-    this.whole.set(index);
-    this.wholeCol.nativeElement.scrollTo({ top: index * ITEM_HEIGHT, behavior: 'smooth' });
+    this.setWhole(index);
+    this.tapScroll.scrollTo(this.wholeCol.nativeElement, index, ITEM_HEIGHT);
   }
 
   selectHundredth(index: number): void {
+    this.setHundredth(index);
+    this.tapScroll.scrollTo(this.hundredthCol.nativeElement, index, ITEM_HEIGHT);
+  }
+
+  private setWhole(index: number): void {
+    if (index === this.whole()) return;
+    this.whole.set(index);
+    playWheelTick();
+  }
+
+  private setHundredth(index: number): void {
+    if (index === this.hundredth()) return;
     this.hundredth.set(index);
-    this.hundredthCol.nativeElement.scrollTo({ top: index * ITEM_HEIGHT, behavior: 'smooth' });
+    playWheelTick();
   }
 
   confirm(): void {

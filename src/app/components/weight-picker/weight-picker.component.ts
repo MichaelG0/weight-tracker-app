@@ -13,6 +13,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { DatabaseService, WeightUnit } from 'src/app/services/database.service';
+import { playWheelTick, TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 
 const ITEM_HEIGHT = 44;
 const LBS_PER_STONE = 14;
@@ -50,8 +51,11 @@ export class WeightPickerComponent implements OnChanges {
   readonly whole = signal(0);
   readonly pounds = signal(0);
   readonly fraction = signal(0);
-  private readonly scaled = computed(() => (this.whole() * (this.isStone ? LBS_PER_STONE : 1) + this.pounds()) * this.fractionScale + this.fraction());
+  private readonly scaled = computed(
+    () => (this.whole() * (this.isStone ? LBS_PER_STONE : 1) + this.pounds()) * this.fractionScale + this.fraction(),
+  );
   readonly weight = computed(() => this.scaled() / this.totalScale);
+  private readonly tapScroll = new TapScrollTracker();
 
   ngOnChanges(changes: SimpleChanges): void {
     if (!changes['value']) return;
@@ -78,47 +82,64 @@ export class WeightPickerComponent implements OnChanges {
   }
 
   onWholeScroll(event: Event): void {
-    this.setWhole(this.indexFromScroll(event.target as HTMLElement, this.wholeMax));
+    const el = event.target as HTMLElement;
+    const index = this.indexFromScroll(el, this.wholeMax);
+    if (this.tapScroll.isTapScroll(el, index)) return;
+    this.setWhole(index);
   }
 
   onPoundsScroll(event: Event): void {
-    this.setPounds(this.indexFromScroll(event.target as HTMLElement, LBS_PER_STONE - 1));
+    const el = event.target as HTMLElement;
+    const index = this.indexFromScroll(el, LBS_PER_STONE - 1);
+    if (this.tapScroll.isTapScroll(el, index)) return;
+    this.setPounds(index);
   }
 
   onFractionScroll(event: Event): void {
-    this.setFraction(this.indexFromScroll(event.target as HTMLElement, this.fractionScale - 1));
+    const el = event.target as HTMLElement;
+    const index = this.indexFromScroll(el, this.fractionScale - 1);
+    if (this.tapScroll.isTapScroll(el, index)) return;
+    this.setFraction(index);
+  }
+
+  onColumnPointerDown(event: Event): void {
+    event.stopPropagation();
+    this.tapScroll.cancel(event.currentTarget as HTMLElement);
   }
 
   selectWhole(index: number): void {
     this.setWhole(index);
-    this.wholeCol?.nativeElement.scrollTo({ top: index * ITEM_HEIGHT, behavior: 'smooth' });
+    this.tapScroll.scrollTo(this.wholeCol?.nativeElement, index, ITEM_HEIGHT);
   }
 
   selectPounds(index: number): void {
     this.setPounds(index);
-    this.poundsCol?.nativeElement.scrollTo({ top: index * ITEM_HEIGHT, behavior: 'smooth' });
+    this.tapScroll.scrollTo(this.poundsCol?.nativeElement, index, ITEM_HEIGHT);
   }
 
   selectFraction(index: number): void {
     this.setFraction(index);
-    this.fractionCol?.nativeElement.scrollTo({ top: index * ITEM_HEIGHT, behavior: 'smooth' });
+    this.tapScroll.scrollTo(this.fractionCol?.nativeElement, index, ITEM_HEIGHT);
   }
 
   private setWhole(index: number): void {
     if (index === this.whole()) return;
     this.whole.set(index);
+    playWheelTick();
     this.weightChange.emit(this.weight());
   }
 
   private setPounds(index: number): void {
     if (index === this.pounds()) return;
     this.pounds.set(index);
+    playWheelTick();
     this.weightChange.emit(this.weight());
   }
 
   private setFraction(index: number): void {
     if (index === this.fraction()) return;
     this.fraction.set(index);
+    playWheelTick();
     this.weightChange.emit(this.weight());
   }
 

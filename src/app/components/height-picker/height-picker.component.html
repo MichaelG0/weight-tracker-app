@@ -1,7 +1,7 @@
 <div class="picker">
   <div class="wheel">
     <div class="wheel-highlight"></div>
-    <div #primaryCol class="wheel-column whole" (scroll)="onPrimaryScroll($event)">
+    <div #primaryCol class="wheel-column whole" (scroll)="onPrimaryScroll($event)" (pointerdown)="onColumnPointerDown($event)">
       @for (n of primaryOptions; track n) {
         <div class="wheel-item" [class.active]="n === primary()" (click)="selectPrimary(n)">{{ n }}</div>
       }
@@ -13,7 +13,7 @@
   @if (isFtIn) {
     <div class="wheel">
       <div class="wheel-highlight"></div>
-      <div #secondaryCol class="wheel-column whole" (scroll)="onSecondaryScroll($event)">
+      <div #secondaryCol class="wheel-column whole" (scroll)="onSecondaryScroll($event)" (pointerdown)="onColumnPointerDown($event)">
         @for (n of secondaryOptions; track n) {
           <div class="wheel-item" [class.active]="n === secondary()" (click)="selectSecondary(n)">{{ n }}</div>
         }

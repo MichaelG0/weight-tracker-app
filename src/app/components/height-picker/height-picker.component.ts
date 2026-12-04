@@ -12,6 +12,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { HeightUnit } from 'src/app/services/database.service';
+import { playWheelTick, TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 import { cmToFtIn, ftInToCm } from 'src/app/utils/unit-conversion.util';
 
 const ITEM_HEIGHT = 44;
@@ -32,6 +33,7 @@ export class HeightPickerComponent implements OnChanges {
   @Input() value: number | null = null;
   @Input() unit: HeightUnit = 'cm';
   @Output() heightChange = new EventEmitter<number>();
+  private readonly tapScroll = new TapScrollTracker();
 
   @ViewChild('primaryCol') primaryCol?: ElementRef<HTMLElement>;
   @ViewChild('secondaryCol') secondaryCol?: ElementRef<HTMLElement>;
@@ -82,32 +84,45 @@ export class HeightPickerComponent implements OnChanges {
   }
 
   onPrimaryScroll(event: Event): void {
-    this.setPrimary(this.primaryMin + this.indexFromScroll(event.target as HTMLElement, this.primaryMax - this.primaryMin));
+    const el = event.target as HTMLElement;
+    const row = this.indexFromScroll(el, this.primaryMax - this.primaryMin);
+    if (this.tapScroll.isTapScroll(el, row)) return;
+    this.setPrimary(this.primaryMin + row);
   }
 
   onSecondaryScroll(event: Event): void {
-    this.setSecondary(this.indexFromScroll(event.target as HTMLElement, INCHES_PER_FOOT - 1));
+    const el = event.target as HTMLElement;
+    const row = this.indexFromScroll(el, INCHES_PER_FOOT - 1);
+    if (this.tapScroll.isTapScroll(el, row)) return;
+    this.setSecondary(row);
+  }
+
+  onColumnPointerDown(event: Event): void {
+    event.stopPropagation();
+    this.tapScroll.cancel(event.currentTarget as HTMLElement);
   }
 
   selectPrimary(value: number): void {
     this.setPrimary(value);
-    this.primaryCol?.nativeElement.scrollTo({ top: (value - this.primaryMin) * ITEM_HEIGHT, behavior: 'smooth' });
+    this.tapScroll.scrollTo(this.primaryCol?.nativeElement, value - this.primaryMin, ITEM_HEIGHT);
   }
 
   selectSecondary(value: number): void {
     this.setSecondary(value);
-    this.secondaryCol?.nativeElement.scrollTo({ top: value * ITEM_HEIGHT, behavior: 'smooth' });
+    this.tapScroll.scrollTo(this.secondaryCol?.nativeElement, value, ITEM_HEIGHT);
   }
 
   private setPrimary(value: number): void {
     if (value === this.primary()) return;
     this.primary.set(value);
+    playWheelTick();
     this.heightChange.emit(this.height());
   }
 
   private setSecondary(value: number): void {
     if (value === this.secondary()) return;
     this.secondary.set(value);
+    playWheelTick();
     this.heightChange.emit(this.height());
   }
 
