@@ -39,6 +39,12 @@ Sentry.init(
   SentryAngular.init,
 );
 
+if (!environment.production) {
+  // Dev-only safe-area overrides for testing layout without a notched device.
+  document.documentElement.style.setProperty('--ion-safe-area-top', '20px');
+  document.documentElement.style.setProperty('--ion-safe-area-bottom', '24px');
+}
+
 if (Capacitor.getPlatform() === 'web') {
   jeepSqlite(window);
 
