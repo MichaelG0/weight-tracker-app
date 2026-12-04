@@ -516,8 +516,9 @@ ion-modal.date-modal {
 
 // ── Alerts ───────────────────────────────────────────────────────────────
 
-ion-alert.sc-ion-alert-md-h,
-ion-alert.sc-ion-alert-ios-h {
+ion-alert,
+ion-alert.md,
+ion-alert.ios {
   --background: var(--alert-background);
 
   .alert-wrapper {
@@ -531,6 +532,7 @@ ion-alert.sc-ion-alert-ios-h {
       border-radius: 12px;
       background: var(--list-item-background);
       padding: 10px 12px;
+      font-size: 1rem;
     }
   }
 }
