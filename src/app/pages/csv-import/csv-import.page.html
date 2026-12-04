@@ -11,7 +11,7 @@
   <div>
     <p class="info-intro">Import weight logs from a CSV file. Exports from most weight tracker apps will work, no changes needed.</p>
 
-    <div class="info-card">
+    <ion-card class="info-card">
       <h3>Using your own file?</h3>
       <p>Include a header row with at least a date and a weight column, in any order.</p>
       <ul class="info-stats">
@@ -23,24 +23,24 @@
         <li><strong>unit</strong> (optional): <code>kg</code>, <code>lbs</code> or <code>st</code>. Blank uses your current unit.</li>
         <li><strong>notes</strong> (optional): free text.</li>
       </ul>
-    </div>
+    </ion-card>
 
-    <div class="info-card info-card-highlight">
+    <ion-card class="info-card info-card-highlight">
       <h3>Example</h3>
       <pre class="example">
 date,weight,unit,notes
 2024-05-01,82.4,kg,Morning
 2024-05-02,181.2,lbs,
 2024-05-03,82.1,,</pre>
-    </div>
+    </ion-card>
 
-    <div class="info-card">
+    <ion-card class="info-card">
       <h3>Good to know</h3>
       <div class="info-note">
         One log is kept per day: existing logs are never overwritten, and duplicates and invalid rows are skipped. A summary is shown after
         importing.
       </div>
-    </div>
+    </ion-card>
 
     <input #importInput type="file" accept=".csv,text/csv" hidden (change)="onImportFileSelected($event)" />
     <ion-button expand="block" shape="round" class="action-btn" (click)="openFilePicker()">

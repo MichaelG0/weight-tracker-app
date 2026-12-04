@@ -4,6 +4,7 @@ import {
   IonToolbar,
   IonTitle,
   IonContent,
+  IonCard,
   IonButtons,
   IonBackButton,
   IonButton,
@@ -20,7 +21,7 @@ import { parseWeightLogsCsv, decodeCsvBytes } from '../../utils/weight-log-csv.u
   selector: 'app-csv-import',
   templateUrl: 'csv-import.page.html',
   styleUrls: ['csv-import.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonButtons, IonBackButton, IonButton, IonIcon],
+  imports: [IonHeader, IonToolbar, IonTitle, IonContent, IonCard, IonButtons, IonBackButton, IonButton, IonIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CsvImportPage {
