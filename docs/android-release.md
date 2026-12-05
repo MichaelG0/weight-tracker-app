@@ -69,6 +69,12 @@ The signed APK is written to `android/app/build/outputs/apk/release/app-release.
 
 Debug builds (`assembleDebug`) are signed with the automatically generated debug keystore and don't need any of the steps above.
 
+```bash
+npm run android:debug
+```
+
+This runs `npm run build`, `npx cap sync android`, and `assembleDebug`.
+
 ## 6. Tag the release
 
 ```bash
