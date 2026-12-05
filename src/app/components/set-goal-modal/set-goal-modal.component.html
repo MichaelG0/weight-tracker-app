@@ -7,9 +7,9 @@
 <ion-content class="ion-padding">
   <form #goalForm="ngForm" (ngSubmit)="submit()">
     <div class="goal-type-chips">
-      <ion-chip [class.selected]="formData.type === 'Weight Loss'" (click)="selectGoalType('Weight Loss')">Weight Loss</ion-chip>
-      <ion-chip [class.selected]="formData.type === 'Weight Gain'" (click)="selectGoalType('Weight Gain')">Weight Gain</ion-chip>
-      <ion-chip [class.selected]="formData.type === 'Maintenance'" (click)="selectGoalType('Maintenance')">Maintenance</ion-chip>
+      <ion-chip [class.active]="formData.type === 'Weight Loss'" (click)="selectGoalType('Weight Loss')">Weight Loss</ion-chip>
+      <ion-chip [class.active]="formData.type === 'Weight Gain'" (click)="selectGoalType('Weight Gain')">Weight Gain</ion-chip>
+      <ion-chip [class.active]="formData.type === 'Maintenance'" (click)="selectGoalType('Maintenance')">Maintenance</ion-chip>
     </div>
 
     <div class="list-group-wrp">

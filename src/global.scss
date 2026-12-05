@@ -267,6 +267,41 @@ ion-segment.ios {
   }
 }
 
+// ── Ion Segment ────────────────────────────────────────────────────────
+
+body {
+  ion-chip,
+  ion-chip.md,
+  ion-chip.ios {
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    --background: var(--list-item-background);
+    --color: var(--ion-text-color-step-600);
+    padding: 8px 14px;
+    transition: all 0.2s ease;
+    filter: brightness(1.5);
+
+    &.active {
+      --background: rgba(var(--ion-color-primary-rgb), 0.22);
+      --color: var(--ion-color-primary);
+      filter: brightness(0.9);
+    }
+  }
+
+  &.ion-palette-dark {
+    ion-chip,
+    ion-chip.md,
+    ion-chip.ios {
+      filter: brightness(0.8);
+
+      &.active {
+        filter: brightness(2);
+      }
+    }
+  }
+}
+
 // ── Ion Calendar ────────────────────────────────────────────────────────
 
 ion-datetime {
