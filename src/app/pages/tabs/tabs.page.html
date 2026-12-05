@@ -9,29 +9,31 @@
     <div class="tabs-footer-backdrop__layer tabs-footer-backdrop__layer--7"></div>
   </div>
 
-  <ion-tab-bar slot="bottom">
-    <ion-tab-button tab="dashboard" href="/tabs/dashboard">
-      <ion-icon aria-hidden="true" name="pulse-outline"></ion-icon>
-      <ion-label>Dashboard</ion-label>
-    </ion-tab-button>
+  <div class="tabs-footer-container">
+    <ion-tab-bar slot="bottom">
+      <ion-tab-button tab="dashboard" href="/tabs/dashboard">
+        <ion-icon aria-hidden="true" name="pulse-outline"></ion-icon>
+        <ion-label>Dashboard</ion-label>
+      </ion-tab-button>
 
-    <ion-tab-button tab="progress" href="/tabs/progress">
-      <ion-icon aria-hidden="true" name="analytics-outline"></ion-icon>
-      <ion-label>Progress</ion-label>
-    </ion-tab-button>
+      <ion-tab-button tab="progress" href="/tabs/progress">
+        <ion-icon aria-hidden="true" name="analytics-outline"></ion-icon>
+        <ion-label>Progress</ion-label>
+      </ion-tab-button>
 
-    <ion-tab-button tab="history" href="/tabs/history">
-      <ion-icon aria-hidden="true" name="list-outline"></ion-icon>
-      <ion-label>History</ion-label>
-    </ion-tab-button>
+      <ion-tab-button tab="history" href="/tabs/history">
+        <ion-icon aria-hidden="true" name="list-outline"></ion-icon>
+        <ion-label>History</ion-label>
+      </ion-tab-button>
 
-    <ion-tab-button tab="goals" href="/tabs/goals">
-      <ion-icon aria-hidden="true" name="flag-outline"></ion-icon>
-      <ion-label>Goals</ion-label>
-    </ion-tab-button>
+      <ion-tab-button tab="goals" href="/tabs/goals">
+        <ion-icon aria-hidden="true" name="flag-outline"></ion-icon>
+        <ion-label>Goals</ion-label>
+      </ion-tab-button>
+    </ion-tab-bar>
 
-    <ion-button class="tab-add-button" shape="round" color="primary" aria-label="Log weight" (click)="openLogWeight()">
+    <ion-button class="tab-add-button" mode="ios" shape="round" color="primary" aria-label="Log weight" (click)="openLogWeight()">
       <ion-icon slot="icon-only" name="add-outline"></ion-icon>
     </ion-button>
-  </ion-tab-bar>
+  </div>
 </ion-tabs>
