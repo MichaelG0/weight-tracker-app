@@ -248,6 +248,25 @@ ion-toggle {
   --track-background-checked: var(--ion-color-primary);
 }
 
+// ── Ion Segment ────────────────────────────────────────────────────────
+
+ion-segment,
+ion-segment.ios {
+  padding: 2px;
+  background: var(--list-item-background-deep);
+  border-radius: 99px;
+
+  ion-segment-button {
+    --color: var(--ion-text-color-step-600);
+    --color-checked: var(--ion-color-primary-contrast);
+    --indicator-color: var(--ion-color-primary);
+    --indicator-box-shadow: none;
+    --border-radius: 99px;
+    padding: 3px;
+    font-weight: 800;
+  }
+}
+
 // ── Ion Calendar ────────────────────────────────────────────────────────
 
 ion-datetime {

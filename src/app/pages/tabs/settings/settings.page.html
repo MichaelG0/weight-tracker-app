@@ -11,14 +11,21 @@
   <div class="list-group-wrp">
     <section class="list-group">
       <p class="list-group-label">Appearance</p>
-      <ion-list lines="none">
-        <ion-item class="list-group-item">
-          <div class="icon-wrap" slot="start">
-            <ion-icon name="moon-outline"></ion-icon>
-          </div>
-          <ion-toggle [checked]="isDarkMode()" (ionChange)="toggleTheme($event)"> Dark Mode </ion-toggle>
-        </ion-item>
-      </ion-list>
+
+      <ion-segment mode="ios" class="theme-segment" [value]="themePreference()" (ionChange)="onThemeChange($event)">
+        <ion-segment-button value="light" layout="icon-start">
+          <ion-icon name="sunny-outline"></ion-icon>
+          <ion-label>Light</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="dark" layout="icon-start">
+          <ion-icon name="moon-outline"></ion-icon>
+          <ion-label>Dark</ion-label>
+        </ion-segment-button>
+        <ion-segment-button value="system" layout="icon-start">
+          <ion-icon name="phone-portrait-outline"></ion-icon>
+          <ion-label>System</ion-label>
+        </ion-segment-button>
+      </ion-segment>
     </section>
 
     <section class="list-group personal-details-list-group">

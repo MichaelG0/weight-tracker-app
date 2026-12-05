@@ -16,18 +16,11 @@ export class AppComponent {
   private readonly overscrollStretchService = inject(OverscrollStretchService);
 
   constructor() {
-    this.initializeTheme();
     this.overscrollStretchService.init();
 
     effect(() => {
       const isDark = this.cssThemeService.isDarkMode();
-      if (isDark) {
-        document.body.classList.add('ion-palette-dark');
-        localStorage.setItem(this.cssThemeService.getThemeKey(), 'dark');
-      } else {
-        document.body.classList.remove('ion-palette-dark');
-        localStorage.setItem(this.cssThemeService.getThemeKey(), 'light');
-      }
+      document.body.classList.toggle('ion-palette-dark', isDark);
       this.updateStatusBarStyle(isDark);
     });
   }
@@ -38,12 +31,5 @@ export class AppComponent {
     }
     // Style.Dark = light icons/text for dark backgrounds
     void StatusBar.setStyle({ style: isDark ? Style.Dark : Style.Light });
-  }
-
-  private initializeTheme() {
-    const saved = localStorage.getItem(this.cssThemeService.getThemeKey());
-    // Default to dark if not set, or use saved preference
-    const isDark = saved === null ? false : saved === 'dark';
-    this.cssThemeService.toggleTheme(isDark);
   }
 }

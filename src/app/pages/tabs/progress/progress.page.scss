@@ -159,21 +159,8 @@ ion-card.chart-card {
       flex-shrink: 0;
       padding: 9px 16px 16px;
 
-      ion-segment {
-        padding: 1px;
-        background: var(--list-item-background-deep);
-        border-radius: 99px;
-      }
-
-      ion-segment-button {
-        --color: var(--ion-text-color-step-600);
-        --color-checked: var(--ion-color-primary-contrast);
-        --indicator-color: var(--ion-color-primary);
-        --indicator-box-shadow: none;
-        --border-radius: 99px;
-        padding: 3px;
+      ion-segment ion-segment-button {
         font-size: 0.72rem;
-        font-weight: 800;
         letter-spacing: -0.015em;
       }
     }

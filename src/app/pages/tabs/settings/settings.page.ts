@@ -7,7 +7,6 @@ import {
   IonList,
   IonItem,
   IonLabel,
-  IonToggle,
   IonIcon,
   IonModal,
   IonDatetime,
@@ -16,11 +15,13 @@ import {
   IonButtons,
   IonBackButton,
   IonRouterLink,
+  IonSegment,
+  IonSegmentButton,
   AlertController,
   ModalController,
   ToastController,
 } from '@ionic/angular';
-import { CssThemeService } from '../../../services/css-theme.service';
+import { CssThemeService, ThemePreference } from '../../../services/css-theme.service';
 import { DatabaseService, UserSettings, WeightUnit, HeightUnit, ActivityLevel, Experience } from '../../../services/database.service';
 import { addIcons } from 'ionicons';
 import {
@@ -39,6 +40,8 @@ import {
   downloadOutline,
   cloudUploadOutline,
   trashOutline,
+  sunnyOutline,
+  phonePortraitOutline,
 } from 'ionicons/icons';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
@@ -66,7 +69,8 @@ import { RouterLink } from '@angular/router';
     IonList,
     IonItem,
     IonLabel,
-    IonToggle,
+    IonSegment,
+    IonSegmentButton,
     IonIcon,
     IonModal,
     IonDatetime,
@@ -89,6 +93,7 @@ export class SettingsPage {
   private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
 
+  readonly themePreference = this.themeService.themePreference;
   readonly settings = this.db.settings;
 
   readonly activityLevels: ActivityLevel[] = ['Sedentary', 'Lightly Active', 'Moderately Active', 'Very Active', 'Extra Active'];
@@ -112,15 +117,13 @@ export class SettingsPage {
       downloadOutline,
       cloudUploadOutline,
       trashOutline,
+      sunnyOutline,
+      phonePortraitOutline,
     });
   }
 
-  toggleTheme(event: any): void {
-    this.themeService.toggleTheme(event.detail.checked);
-  }
-
-  isDarkMode(): boolean {
-    return this.themeService.isDarkMode();
+  onThemeChange(event: CustomEvent): void {
+    this.themeService.setThemePreference(event.detail.value as ThemePreference);
   }
 
   private saveSettings(patch: Partial<UserSettings>): void {
