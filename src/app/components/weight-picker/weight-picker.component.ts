@@ -12,8 +12,9 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
+import { playScrollTick } from 'src/app/plugins/keyboard-haptics.plugin';
 import { DatabaseService, WeightUnit } from 'src/app/services/database.service';
-import { playWheelTick, TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
+import { TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 
 const ITEM_HEIGHT = 44;
 const LBS_PER_STONE = 14;
@@ -125,21 +126,21 @@ export class WeightPickerComponent implements OnChanges {
   private setWhole(index: number): void {
     if (index === this.whole()) return;
     this.whole.set(index);
-    playWheelTick();
+    playScrollTick();
     this.weightChange.emit(this.weight());
   }
 
   private setPounds(index: number): void {
     if (index === this.pounds()) return;
     this.pounds.set(index);
-    playWheelTick();
+    playScrollTick();
     this.weightChange.emit(this.weight());
   }
 
   private setFraction(index: number): void {
     if (index === this.fraction()) return;
     this.fraction.set(index);
-    playWheelTick();
+    playScrollTick();
     this.weightChange.emit(this.weight());
   }
 

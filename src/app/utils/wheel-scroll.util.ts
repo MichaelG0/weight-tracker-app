@@ -1,10 +1,3 @@
-import { Haptics, ImpactStyle } from '@capacitor/haptics';
-
-/** Light tick played each time a wheel moves to a new value through scrolling. */
-export function playWheelTick(): void {
-  void Haptics.impact({ style: ImpactStyle.Light });
-}
-
 /**
  * Tracks smooth scrolls started by tapping a wheel item. Those scrolls fire scroll events for every
  * row they pass through, which must neither change the value nor tick. Scroll events are ignored

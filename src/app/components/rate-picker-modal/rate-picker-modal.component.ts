@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, ElementRef, inject, Input, OnInit, signal, ViewChild } from '@angular/core';
 import { IonButton, IonButtons, IonHeader, IonTitle, IonToolbar, ModalController } from '@ionic/angular';
-import { playWheelTick, TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
+import { playScrollTick } from 'src/app/plugins/keyboard-haptics.plugin';
+import { TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 
 const ITEM_HEIGHT = 44;
 const WHOLE_MAX = 9;
@@ -73,13 +74,13 @@ export class RatePickerModalComponent implements OnInit {
   private setWhole(index: number): void {
     if (index === this.whole()) return;
     this.whole.set(index);
-    playWheelTick();
+    playScrollTick();
   }
 
   private setHundredth(index: number): void {
     if (index === this.hundredth()) return;
     this.hundredth.set(index);
-    playWheelTick();
+    playScrollTick();
   }
 
   confirm(): void {
