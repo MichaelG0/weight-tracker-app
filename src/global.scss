@@ -523,14 +523,22 @@ ion-toast {
 
 // ── Modals ─────────────────────────────────────────────────────────
 
-ion-modal.weight-picker-modal,
-ion-modal.height-picker-modal,
-ion-modal.rate-picker-modal,
-ion-modal.date-modal {
-  --width: fit-content;
-  --min-width: 250px;
-  --height: fit-content;
-  --border-radius: 16px;
+ion-modal,
+ion-modal.md,
+ion-modal.ios {
+  --border-radius: 10px;
+
+  &.fit-content-breakpoint-modal {
+    --height: fit-content;
+    --max-height: calc(100% - (var(--ion-modal-offset-top, 0px) + 10px));
+  }
+
+  &.alert-modal {
+    --width: fit-content;
+    --min-width: 250px;
+    --height: fit-content;
+    --border-radius: 16px;
+  }
 }
 
 // ── Alerts ───────────────────────────────────────────────────────────────

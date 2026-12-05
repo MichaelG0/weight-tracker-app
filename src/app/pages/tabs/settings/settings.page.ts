@@ -169,7 +169,7 @@ export class SettingsPage {
     const modal = await this.modalCtrl.create({
       component: HeightPickerModalComponent,
       componentProps: { value: this.settings()?.heightCm ?? null, unit: this.settings()?.heightUnit ?? 'cm' },
-      cssClass: 'height-picker-modal',
+      cssClass: 'alert-modal',
     });
     await modal.present();
 

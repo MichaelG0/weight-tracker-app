@@ -13,7 +13,7 @@
           <span class="detail-value" slot="end">
             {{ startDate() | formatDate: { month: 'short', day: 'numeric', year: 'numeric' } }}
           </span>
-          <ion-modal class="date-modal" trigger="delete-logs-start-trigger">
+          <ion-modal class="alert-modal" trigger="delete-logs-start-trigger">
             <ng-template>
               <ion-datetime
                 presentation="date"
@@ -32,7 +32,7 @@
           <span class="detail-value" slot="end">
             {{ endDate() | formatDate: { month: 'short', day: 'numeric', year: 'numeric' } }}
           </span>
-          <ion-modal class="date-modal" trigger="delete-logs-end-trigger">
+          <ion-modal class="alert-modal" trigger="delete-logs-end-trigger">
             <ng-template>
               <ion-datetime
                 presentation="date"

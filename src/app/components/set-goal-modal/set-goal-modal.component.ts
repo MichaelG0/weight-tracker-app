@@ -146,7 +146,7 @@ export class SetGoalModalComponent implements OnInit {
     const modal = await this.modalCtrl.create({
       component: WeightPickerModalComponent,
       componentProps: { value: this.formData[field] },
-      cssClass: 'weight-picker-modal',
+      cssClass: 'alert-modal',
     });
     await modal.present();
 
@@ -166,7 +166,7 @@ export class SetGoalModalComponent implements OnInit {
     const modal = await this.modalCtrl.create({
       component: RatePickerModalComponent,
       componentProps: { value: this.weeklyRate },
-      cssClass: 'rate-picker-modal',
+      cssClass: 'alert-modal',
     });
     await modal.present();
 
