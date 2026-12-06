@@ -121,9 +121,10 @@
   --alert-background: var(--ion-color-step-150);
   --alert-background-rgb: var(--ion-color-step-150-rgb);
 
-  --navbar-height: 52px;
+  --navbar-height: 56px;
   --navbar-padding: 3px;
-  --navbar-total-height: calc(var(--navbar-height) + var(--ion-safe-area-bottom, 0px));
+  --navbar-bottom-offset: 14px;
+  --navbar-total-height: calc(var(--navbar-height) + var(--ion-safe-area-bottom, 0px) + var(--navbar-bottom-offset, 0px) - 16px);
   --content-padding-top: 12px;
 }
 

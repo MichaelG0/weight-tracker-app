@@ -539,7 +539,7 @@ ion-toast {
   --box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 
   &::part(wrapper) {
-    margin-bottom: calc(var(--navbar-height) + 16px);
+    margin-bottom: calc(var(--navbar-height, 0px) + var(--navbar-bottom-offset, 0px));
   }
 
   &::part(message) {

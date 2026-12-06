@@ -62,30 +62,32 @@ ion-tabs {
   -webkit-backdrop-filter: blur(1px) saturate(103%) brightness(0.9) !important;
 }
 
-// ── Navbar ────────────────────────────────────────────────────────
+// ── Navbar Layout ────────────────────────────────────────────────────────
 
 :host {
   --tab-height: calc(var(--navbar-height) - var(--navbar-padding) * 2);
-  --tab-add-size: calc(var(--tab-height) + var(--navbar-padding) * 2);
+  --tab-add-size: var(--navbar-height);
   --icon-size: calc(var(--navbar-height) / 2.3);
 }
 
 .tabs-footer-container {
   position: fixed;
-  bottom: calc(16px + var(--ion-safe-area-bottom, 0px));
+  bottom: calc(var(--ion-safe-area-bottom, 0px) + var(--navbar-bottom-offset, 0px));
   left: 16px;
   right: 16px;
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   z-index: 2;
   touch-action: none;
 }
 
+// ── Tab Bar ──────────────────────────────────────────────────────────────────
+
 ion-tab-bar {
   --background: var(--ion-color-step-200);
-  --background: linear-gradient(180deg, rgba(var(--ion-color-step-200-rgb), 1) 0%, rgba(var(--ion-color-step-150-rgb), 1) 100%);
-  --border: 0;
+  --background: linear-gradient(180deg, rgba(var(--ion-color-step-100-rgb), 0.92) 0%, rgba(var(--ion-color-step-200-rgb), 0.96) 100%);
+  --border: 1px solid rgba(var(--ion-text-color-rgb), 0.07);
   flex: 1 1 auto;
   padding: var(--navbar-padding);
   height: var(--tab-height);
@@ -93,7 +95,6 @@ ion-tab-bar {
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 2px 6px rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(20px);
-  border: none;
   border-radius: 99px;
 
   // Mirrors Ionic's ion-tab-button max-width, so the highlight matches capped buttons.
@@ -103,18 +104,21 @@ ion-tab-bar {
     --tab-max-width: 168px;
   }
 
+  // Selected tab indicator
   &::before {
     content: '';
     position: absolute;
     top: var(--navbar-padding);
     bottom: var(--navbar-padding);
     left: var(--navbar-padding);
+    box-sizing: border-box;
     width: calc((100% - var(--navbar-padding) * 2) / 4);
+    border: 1px solid rgba(var(--ion-color-primary-rgb), 0.13);
     border-radius: 99px;
-    background: rgba(var(--ion-text-color-rgb), 0.15);
-    background: linear-gradient(135deg, rgba(var(--ion-text-color-rgb), 0.15) 0%, rgba(var(--ion-color-step-600-rgb), 0.15) 100%);
+    background: rgba(var(--ion-color-primary-rgb), 0.15);
+    background: linear-gradient(145deg, rgba(var(--ion-color-primary-rgb), 0.17), rgba(var(--ion-color-primary-rgb), 0.09));
     transform: translateX(calc(var(--indicator-index, 0) * 100%));
-    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
     pointer-events: none;
   }
 
@@ -131,41 +135,44 @@ ion-tab-bar {
   }
 }
 
+// ── Individual Tabs ──────────────────────────────────────────────────────────
+
 ion-tab-button {
   --background: transparent;
-  --color: var(--ion-color-medium);
+  --color: var(--ion-text-color-step-500);
   --color-selected: var(--ion-color-primary);
   --ripple-color: transparent;
   --background-hover: var(--ion-text-color);
-  --background-hover-opacity: 0.08;
+  --background-hover-opacity: 0.06;
   --background-focused: var(--ion-text-color);
-  --background-focused-opacity: 0.08;
+  --background-focused-opacity: 0.06;
   --background-activated: transparent;
   --background-activated-opacity: 0;
   max-width: var(--tab-max-width);
   border-radius: 99px;
 
   ion-icon {
-    margin-top: 4px;
+    margin-top: 3px;
     margin-bottom: 0;
     font-size: var(--icon-size);
-    transition: transform 0.2s ease;
+    transition: all 0.2s ease;
   }
 
   ion-label {
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.02em;
+    font-weight: 700;
+    letter-spacing: 0.015em;
     margin-top: 3px;
-    margin-bottom: 3px;
+    margin-bottom: 2px;
+    transition: all 0.2s ease;
   }
 
   &.tab-selected {
-    --color-selected: var(--ion-text-color);
+    --color-selected: var(--ion-color-primary);
 
     ion-icon,
     ion-label {
-      color: var(--ion-text-color);
+      color: var(--ion-color-primary);
     }
 
     ion-icon {
@@ -179,7 +186,7 @@ ion-tab-button {
 ion-button.tab-add-button {
   --padding-start: 0;
   --padding-end: 0;
-  --box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 2px 6px rgba(0, 0, 0, 0.25);
   width: var(--tab-add-size);
   height: var(--tab-add-size);
   margin: 0;
@@ -191,6 +198,6 @@ ion-button.tab-add-button {
   }
 
   ion-icon {
-    font-size: var(--icon-size);
+    font-size: calc(var(--icon-size) + 2px);
   }
 }
