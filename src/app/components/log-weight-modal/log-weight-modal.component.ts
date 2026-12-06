@@ -31,7 +31,8 @@ import { addIcons } from 'ionicons';
 import { closeOutline, checkmarkOutline } from 'ionicons/icons';
 import { take } from 'rxjs/operators';
 import { WeightPickerComponent } from 'src/app/components/weight-picker/weight-picker.component';
-import { WeightEntry, DatabaseService } from 'src/app/services/database.service';
+import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
+import { DatabaseService } from 'src/app/services/database.service';
 import { todayLocalMidnightString } from 'src/app/utils/date-converter.util';
 import { FormatDatePipe } from '../../pipes/format-date.pipe';
 

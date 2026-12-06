@@ -1,4 +1,6 @@
-import { WeightEntry, WeightEntryDB, WeightUnit } from '../services/database.service';
+import { WeightEntry } from '../models/domain/weight-entry.model';
+import { WeightEntryDB } from '../models/entities/weight-entry.entity';
+import { WeightUnit } from '../models/domain/weight-unit.model';
 import { toLocalMidnightString } from './date-converter.util';
 import { unitToKg } from './unit-conversion.util';
 

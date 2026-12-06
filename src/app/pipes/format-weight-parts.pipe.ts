@@ -1,5 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { WeightPart, WeightUnit } from '../services/database.service';
+import { WeightPart } from '../models/domain/weight-part.model';
+import { WeightUnit } from '../models/domain/weight-unit.model';
 import { formatWeight } from '../utils/unit-conversion.util';
 
 @Pipe({

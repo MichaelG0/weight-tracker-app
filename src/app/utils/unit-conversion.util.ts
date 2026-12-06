@@ -1,4 +1,8 @@
-import { WeightUnit, HeightUnit, HeightFtIn, WeightDisplay, WeightPart } from '../services/database.service';
+import { WeightUnit } from '../models/domain/weight-unit.model';
+import { HeightUnit } from '../models/domain/height-unit.model';
+import { HeightFtIn } from '../models/domain/height-ft-in.model';
+import { WeightDisplay } from '../models/domain/weight-display.model';
+import { WeightPart } from '../models/domain/weight-part.model';
 
 const DEFAULT_DECIMALS = 1;
 const STONE_DECIMALS = 2;

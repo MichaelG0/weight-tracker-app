@@ -1,4 +1,5 @@
-import type { Experience, WeightUnit } from '../services/database.service';
+import type { Experience } from '../models/domain/experience.model';
+import type { WeightUnit } from '../models/domain/weight-unit.model';
 import { unitToKg } from '../utils/unit-conversion.util';
 
 // ─── Experience thresholds (gender × experience) ─────────────────────────────

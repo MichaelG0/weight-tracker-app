@@ -27,15 +27,13 @@ import {
   STABILITY_WINDOW_DAYS,
 } from '../../../constants/trend.constants';
 import { assessRate, estimateWeeklyRate, type RateAssessment, type RateEstimate, rateLookbackDays } from 'src/app/utils/rate-estimate.util';
-import {
-  DatabaseService,
-  Goal,
-  GoalType,
-  WeightEntry,
-  WeightPart,
-  WeightUnit,
-  UserSettingsExtended,
-} from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/database.service';
+import { Goal } from 'src/app/models/domain/goal.model';
+import { GoalType } from 'src/app/models/domain/goal-type.model';
+import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
+import { UserSettingsExtended } from 'src/app/models/domain/user-settings-extended.model';
+import { WeightPart } from 'src/app/models/domain/weight-part.model';
+import { WeightUnit } from 'src/app/models/domain/weight-unit.model';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';
 import { EmptyStateComponent } from 'src/app/components/empty-state/empty-state.component';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';

@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy } from '@angular/core';
 import { Component, inject, Input, ViewChild } from '@angular/core';
 import { IonButton, IonButtons, IonFooter, IonHeader, IonTitle, IonToolbar, ModalController } from '@ionic/angular';
 import { HeightPickerComponent } from 'src/app/components/height-picker/height-picker.component';
-import { HeightUnit } from 'src/app/services/database.service';
+import { HeightUnit } from 'src/app/models/domain/height-unit.model';
 
 @Component({
   selector: 'app-height-picker-modal',

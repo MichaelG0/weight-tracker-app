@@ -22,7 +22,12 @@ import {
   ToastController,
 } from '@ionic/angular';
 import { CssThemeService, ThemePreference } from '../../../services/css-theme.service';
-import { DatabaseService, UserSettings, WeightUnit, HeightUnit, ActivityLevel, Experience } from '../../../services/database.service';
+import { DatabaseService } from '../../../services/database.service';
+import { ActivityLevel } from '../../../models/domain/activity-level.model';
+import { Experience } from '../../../models/domain/experience.model';
+import { UserSettings } from '../../../models/domain/user-settings.model';
+import { WeightUnit } from '../../../models/domain/weight-unit.model';
+import { HeightUnit } from '../../../models/domain/height-unit.model';
 import { addIcons } from 'ionicons';
 import {
   personOutline,

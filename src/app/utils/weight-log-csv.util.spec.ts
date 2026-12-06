@@ -1,4 +1,4 @@
-import { WeightEntry } from '../services/database.service';
+import { WeightEntry } from '../models/domain/weight-entry.model';
 import { decodeCsvBytes, parseWeightLogsCsv, weightLogsToCsv } from './weight-log-csv.util';
 
 describe('weight-log-csv util', () => {

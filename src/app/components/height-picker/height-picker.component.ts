@@ -11,7 +11,7 @@ import {
   SimpleChanges,
   ViewChild,
 } from '@angular/core';
-import { HeightUnit } from 'src/app/services/database.service';
+import { HeightUnit } from 'src/app/models/domain/height-unit.model';
 import { TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 import { cmToFtIn, ftInToCm } from 'src/app/utils/unit-conversion.util';
 import { playScrollTick } from 'src/app/plugins/keyboard-haptics.plugin';

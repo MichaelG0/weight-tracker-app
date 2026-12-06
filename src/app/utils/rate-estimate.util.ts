@@ -1,4 +1,4 @@
-import type { GoalType } from '../services/database.service';
+import type { GoalType } from '../models/domain/goal-type.model';
 import {
   RATE_FLAT_SE_MULTIPLIER,
   RATE_HIGH_SE_MIN_PCT,

@@ -11,7 +11,8 @@ import {
   SENIOR_DEFICIT_STEP_CAP,
   SENIOR_MAX_LOSS_RATE_PCT,
 } from '../../constants/coaching.constants';
-import type { Experience } from '../../services/database.service';
+import { DatabaseService } from 'src/app/services/database.service';
+import type { Experience } from 'src/app/models/domain/experience.model';
 
 export type ProfileInfoTopic = 'activity' | 'experience' | 'bmi' | 'trend';
 

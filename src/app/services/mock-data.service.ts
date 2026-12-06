@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { SQLiteDBConnection } from '@capacitor-community/sqlite';
 import { toLocalMidnightString } from '../utils/date-converter.util';
-import { GoalDB } from './database.service';
+import { GoalDB } from '../models/entities/goal.entity';
 
 @Injectable({ providedIn: 'root' })
 export class MockDataService {

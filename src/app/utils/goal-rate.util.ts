@@ -1,4 +1,4 @@
-import type { Goal } from 'src/app/services/database.service';
+import type { Goal } from 'src/app/models/domain/goal.model';
 
 /** Weekly rate (% of start weight) implied by a goal's weights and dates. Null when there is no rate (e.g. maintenance). */
 export function goalRatePct(goal: Pick<Goal, 'startWeight' | 'goalWeight' | 'startDateMs' | 'goalDateMs'>): number | null {

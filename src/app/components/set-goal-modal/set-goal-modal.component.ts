@@ -18,7 +18,12 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { closeOutline, refreshOutline, sparklesOutline } from 'ionicons/icons';
-import { DatabaseService, Goal, GoalDB, GoalType, UserSettingsExtended, WeightUnit } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/database.service';
+import { Goal } from 'src/app/models/domain/goal.model';
+import { GoalType } from 'src/app/models/domain/goal-type.model';
+import { GoalDB } from 'src/app/models/entities/goal.entity';
+import { UserSettingsExtended } from 'src/app/models/domain/user-settings-extended.model';
+import { WeightUnit } from 'src/app/models/domain/weight-unit.model';
 import { goalRatePct } from 'src/app/utils/goal-rate.util';
 import { PureFnPipe } from 'src/app/pipes/pure-fn.pipe';
 import { WeightPickerModalComponent } from 'src/app/components/weight-picker-modal/weight-picker-modal.component';

@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { HeightUnit } from '../services/database.service';
+import { HeightUnit } from '../models/domain/height-unit.model';
 import { formatHeight } from '../utils/unit-conversion.util';
 
 @Pipe({
