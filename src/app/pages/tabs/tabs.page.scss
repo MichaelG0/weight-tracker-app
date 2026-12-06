@@ -26,33 +26,18 @@ ion-tabs {
     }
 
     .tabs-footer-backdrop__layer--2 {
-      height: calc(var(--navbar-total-height) + 8px);
-      background: rgba(var(--ion-background-color-deep-rgb), 0.025);
-    }
-
-    .tabs-footer-backdrop__layer--3 {
       height: var(--navbar-total-height);
       background: rgba(var(--ion-background-color-deep-rgb), 0.05);
     }
 
-    .tabs-footer-backdrop__layer--4 {
-      height: calc(var(--navbar-total-height) - 8px);
-      background: rgba(var(--ion-background-color-deep-rgb), 0.075);
-    }
-
-    .tabs-footer-backdrop__layer--5 {
+    .tabs-footer-backdrop__layer--3 {
       height: calc(var(--navbar-total-height) - 16px);
       background: rgba(var(--ion-background-color-deep-rgb), 0.1);
     }
 
-    .tabs-footer-backdrop__layer--6 {
-      height: calc(var(--navbar-total-height) - 24px);
-      background: rgba(var(--ion-background-color-deep-rgb), 0.125);
-    }
-
-    .tabs-footer-backdrop__layer--7 {
+    .tabs-footer-backdrop__layer--4 {
       height: calc(var(--navbar-total-height) - 32px);
-      background: rgba(var(--ion-background-color-deep-rgb), 0.15);
+      background: rgba(var(--ion-background-color-deep-rgb), 0.3);
     }
   }
 }
