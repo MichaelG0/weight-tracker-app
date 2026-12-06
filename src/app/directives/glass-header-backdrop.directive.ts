@@ -1,18 +1,17 @@
-import { AfterViewInit, Directive, ElementRef, inject, OnDestroy, Renderer2 } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, inject, NgZone, OnDestroy, Renderer2 } from '@angular/core';
 
 @Directive({
   selector: 'ion-header[appGlassBackdrop]',
 })
 export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
-  private readonly layerHeightOffsets = [42, 36, 30, 24, 18, 12, 6, 0];
+  private readonly layerHeightOffsets = [6, -6, -8, -10];
 
   private backdropEl?: HTMLElement;
-  private layerEls: HTMLElement[] = [];
   private resizeObserver?: ResizeObserver;
-  private readonly hostRef = inject(ElementRef<HTMLElement>);
+  private lastHeight = -1;
+  private readonly hostRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly renderer = inject(Renderer2);
-
-  constructor() {}
+  private readonly ngZone = inject(NgZone);
 
   ngAfterViewInit(): void {
     const host = this.hostRef.nativeElement;
@@ -28,8 +27,7 @@ export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
     }
 
     this.mountLayers(host);
-    this.updateHeightVar();
-    this.observeHostSize();
+    this.observeSize(toolbar ?? host);
   }
 
   ngOnDestroy(): void {
@@ -40,8 +38,6 @@ export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
       this.renderer.removeChild(this.hostRef.nativeElement, this.backdropEl);
       this.backdropEl = undefined;
     }
-
-    this.layerEls = [];
   }
 
   private mountLayers(host: HTMLElement): void {
@@ -53,37 +49,47 @@ export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
     this.renderer.addClass(backdrop, 'app-glass-header-backdrop');
     this.renderer.setAttribute(backdrop, 'aria-hidden', 'true');
 
-    this.layerHeightOffsets.forEach(() => {
+    // Each layer's height is derived in CSS from --glass-header-height, so a resize costs one style write.
+    this.layerHeightOffsets.forEach(offset => {
       const layer = this.renderer.createElement('div') as HTMLElement;
       this.renderer.addClass(layer, 'app-glass-header-backdrop__layer');
+      this.renderer.setStyle(layer, '--layer-offset', `${offset}px`);
       this.renderer.appendChild(backdrop, layer);
-      this.layerEls.push(layer);
     });
 
     this.renderer.insertBefore(host, backdrop, host.firstChild);
     this.backdropEl = backdrop;
   }
 
-  private observeHostSize(): void {
+  private observeSize(target: HTMLElement): void {
     if (typeof ResizeObserver === 'undefined') {
+      this.updateHeightVar(target.offsetHeight);
       return;
     }
 
-    this.resizeObserver = new ResizeObserver(() => {
-      this.updateHeightVar();
+    // Run outside Angular so resize callbacks don't trigger change detection.
+    this.ngZone.runOutsideAngular(() => {
+      this.resizeObserver = new ResizeObserver(entries => {
+        const entry = entries[entries.length - 1];
+        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
+        this.updateHeightVar(height);
+      });
+      this.resizeObserver.observe(target);
     });
-    this.resizeObserver.observe(this.hostRef.nativeElement);
   }
 
-  private updateHeightVar(): void {
-    const host = this.hostRef.nativeElement;
-    const toolbar = host.querySelector('ion-toolbar') as HTMLElement | null;
-    const baseHeight = Math.max(44, Math.round(toolbar?.offsetHeight ?? host.offsetHeight ?? 56));
+  private updateHeightVar(height: number): void {
+    // Ionic hides inactive tab pages with display:none, which reports a 0 height; ignore it.
+    if (!height || !this.backdropEl) {
+      return;
+    }
 
-    this.layerEls.forEach((layer, index) => {
-      const offset = this.layerHeightOffsets[index] ?? 0;
-      const layerHeight = Math.max(8, baseHeight - offset);
-      this.renderer.setStyle(layer, 'height', `${layerHeight}px`);
-    });
+    const baseHeight = Math.max(44, Math.round(height));
+    if (baseHeight === this.lastHeight) {
+      return;
+    }
+
+    this.lastHeight = baseHeight;
+    this.renderer.setStyle(this.backdropEl, '--glass-header-height', `${baseHeight}px`);
   }
 }
