@@ -4,7 +4,7 @@ import { AfterViewInit, Directive, ElementRef, inject, NgZone, OnDestroy, Render
   selector: 'ion-header[appGlassBackdrop]',
 })
 export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
-  private readonly layerHeightOffsets = [6, -6, -8, -10];
+  private readonly layerHeightOffsets = [-6, -8, -10, -12];
 
   private backdropEl?: HTMLElement;
   private resizeObserver?: ResizeObserver;
