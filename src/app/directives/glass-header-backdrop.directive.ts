@@ -20,14 +20,14 @@ export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
     this.renderer.setStyle(host, 'position', 'relative');
     this.renderer.setStyle(host, 'overflow', 'visible');
 
-    const toolbar = host.querySelector('ion-toolbar');
+    const toolbar = host.querySelector('ion-toolbar') as HTMLElement | null;
     if (toolbar) {
       this.renderer.setStyle(toolbar, 'position', 'relative');
       this.renderer.setStyle(toolbar, 'z-index', '2');
     }
 
     this.mountLayers(host);
-    this.observeSize(toolbar ?? host);
+    this.observeSize(host, toolbar);
   }
 
   ngOnDestroy(): void {
@@ -61,24 +61,29 @@ export class GlassHeaderBackdropDirective implements AfterViewInit, OnDestroy {
     this.backdropEl = backdrop;
   }
 
-  private observeSize(target: HTMLElement): void {
+  private observeSize(host: HTMLElement, toolbar: HTMLElement | null): void {
+    // Measure right away so the first paint already has the real height.
+    this.updateHeightVar();
+
     if (typeof ResizeObserver === 'undefined') {
-      this.updateHeightVar(target.offsetHeight);
       return;
     }
 
     // Run outside Angular so resize callbacks don't trigger change detection.
     this.ngZone.runOutsideAngular(() => {
-      this.resizeObserver = new ResizeObserver(entries => {
-        const entry = entries[entries.length - 1];
-        const height = entry.borderBoxSize?.[0]?.blockSize ?? entry.contentRect.height;
-        this.updateHeightVar(height);
-      });
-      this.resizeObserver.observe(target);
+      this.resizeObserver = new ResizeObserver(() => this.updateHeightVar());
+      this.resizeObserver.observe(host);
+      if (toolbar) {
+        this.resizeObserver.observe(toolbar);
+      }
     });
   }
 
-  private updateHeightVar(height: number): void {
+  private updateHeightVar(): void {
+    const host = this.hostRef.nativeElement;
+    const toolbar = host.querySelector('ion-toolbar') as HTMLElement | null;
+    const height = toolbar?.offsetHeight || host.offsetHeight;
+
     // Ionic hides inactive tab pages with display:none, which reports a 0 height; ignore it.
     if (!height || !this.backdropEl) {
       return;
