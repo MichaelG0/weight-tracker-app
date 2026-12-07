@@ -23,8 +23,10 @@ import {
   RATE_STALE_AFTER_DAYS,
   RATE_OUTDATED_AFTER_DAYS,
   STABILITY_MIN_SAMPLES,
-  STABILITY_SD_THRESHOLD_KG,
   STABILITY_WINDOW_DAYS,
+  STABILITY_RATIO_MODERATE,
+  STABILITY_RATIO_STABLE,
+  STABILITY_RATIO_VERY_STABLE,
 } from '../../../constants/trend.constants';
 import { assessRate, estimateWeeklyRate, type RateAssessment, type RateEstimate, rateLookbackDays } from 'src/app/utils/rate-estimate.util';
 import { DatabaseService } from 'src/app/services/database.service';
@@ -43,6 +45,7 @@ import { LogService } from 'src/app/services/log.service';
 import { formatWeight, kgToUnit, roundWeightNum, unitToKg } from 'src/app/utils/unit-conversion.util';
 import { todayLocalMidnightMs, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { ENERGY_PER_KG_KCAL, kcalToSteps, weeklyPctToDailyKcal } from 'src/app/constants/coaching.constants';
+import { StabilityLevel } from 'src/app/models/domain/stability-level.model';
 
 interface DataQualityVm {
   label: string;
@@ -65,7 +68,7 @@ interface DashboardVm {
   progressPercent: number | null;
   expectedGoalDate: string | null;
   daysMaintained: number | null;
-  stabilityLabel: string | null;
+  stabilityLevel: StabilityLevel | null;
   goalReached: boolean;
   dataQuality: DataQualityVm | null;
   recommendation: string;
@@ -135,8 +138,7 @@ export class DashboardPage {
 
     const maintRange = userSettings?.coaching.maintRange ?? null;
     let goalReached = false;
-    let stabilityScore: number | null = null;
-    let stabilityLabel: string | null = null;
+    let stabilityLevel: StabilityLevel | null = null;
     let maintOffset: number | null = null;
     let maintPercent: number | null = null;
     let maintStreaks: MaintenanceStreaks = { daysMaintained: null, outOfRangeWeeks: 0 };
@@ -157,8 +159,7 @@ export class DashboardPage {
         // Map [maintRange, -maintRange] to [0%, 100%]
         maintPercent = Math.max(0, Math.min(100, ((maintOffset + maintRange) / (2 * maintRange)) * 100));
       }
-      stabilityScore = this.stabilityScore(entriesAfterGoalStart, weightUnit);
-      stabilityLabel = this.stabilityLabel(stabilityScore);
+      stabilityLevel = this.stabilityLevel(entriesAfterGoalStart, userSettings?.coaching.noiseFloor ?? 0);
       maintStreaks = this.maintenanceStreaks(entriesAfterGoalStart, activeGoal, maintRange);
     } else {
       goalReached = this.goalReached(rawTrend, weightUnit, activeGoal);
@@ -198,14 +199,14 @@ export class DashboardPage {
       progressPercent,
       expectedGoalDate,
       daysMaintained: maintStreaks.daysMaintained,
-      stabilityLabel,
+      stabilityLevel,
       dataQuality,
       recommendation: this.recommendation(
         rawTrend,
         rate,
         activeGoal,
         entriesAfterGoalStart,
-        stabilityScore,
+        stabilityLevel,
         userSettings,
         scheduleProjection,
         goalReached,
@@ -414,8 +415,8 @@ export class DashboardPage {
     return goalDate.toLocaleDateString(undefined, opts);
   }
 
-  private stabilityScore(entriesAfterGoalStart: WeightEntry[], unitLabel: WeightUnit): number | null {
-    if (entriesAfterGoalStart.length < 2 || !this.hasMinRecentEntriesForMetrics(entriesAfterGoalStart)) return null;
+  private stabilityLevel(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): StabilityLevel | null {
+    if (entriesAfterGoalStart.length < 2 || !this.hasMinRecentEntriesForMetrics(entriesAfterGoalStart) || noiseFloor <= 0) return null;
     const latestMs = entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs;
     const cutoffMs = latestMs - STABILITY_WINDOW_DAYS * 86400000;
     let recent = entriesAfterGoalStart.filter(e => e.dateMs >= cutoffMs);
@@ -423,20 +424,22 @@ export class DashboardPage {
       recent = entriesAfterGoalStart.slice(-STABILITY_MIN_SAMPLES);
     }
     if (recent.length < STABILITY_MIN_SAMPLES) return null;
-    const weights = recent.map(e => e.weight);
-    const mean = weights.reduce((a, b) => a + b, 0) / weights.length;
-    const variance = weights.reduce((sum, w) => sum + (w - mean) ** 2, 0) / weights.length;
-    const sd = Math.sqrt(variance);
-    const threshold = kgToUnit(STABILITY_SD_THRESHOLD_KG, unitLabel);
-    return Math.max(0, Math.min(100, 100 * (1 - sd / threshold)));
-  }
 
-  private stabilityLabel(stabilityScore: number | null): string | null {
-    if (stabilityScore == null) return null;
-    if (stabilityScore >= 90) return 'Very stable';
-    if (stabilityScore >= 75) return 'Stable';
-    if (stabilityScore >= 50) return 'Some variation';
-    return 'Fluctuating';
+    // SD around the window's own straight line, so real drift (reported by the rate logic) isn't counted as instability.
+    const n = recent.length;
+    const xs = recent.map(e => (e.dateMs - latestMs) / 86400000);
+    const ys = recent.map(e => e.weight);
+    const mx = xs.reduce((a, b) => a + b, 0) / n;
+    const my = ys.reduce((a, b) => a + b, 0) / n;
+    const sxx = xs.reduce((s, x) => s + (x - mx) ** 2, 0);
+    const slope = sxx > 0 ? xs.reduce((s, x, i) => s + (x - mx) * (ys[i] - my), 0) / sxx : 0;
+    const sse = xs.reduce((s, x, i) => s + (ys[i] - (my + slope * (x - mx))) ** 2, 0);
+    const ratio = Math.sqrt(sse / (n - 2)) / noiseFloor;
+
+    if (ratio <= STABILITY_RATIO_VERY_STABLE) return StabilityLevel.VERY_STABLE;
+    if (ratio <= STABILITY_RATIO_STABLE) return StabilityLevel.STABLE;
+    if (ratio <= STABILITY_RATIO_MODERATE) return StabilityLevel.MODERATE;
+    return StabilityLevel.FLUCTUATING;
   }
 
   // Covers all data, but driven by rate quality, the most important part of data quality.
@@ -560,7 +563,7 @@ export class DashboardPage {
     rate: RateAssessment | null,
     activeGoal: Goal | null,
     entriesAfterGoalStart: WeightEntry[],
-    stabilityScore: number | null,
+    stabilityLevel: StabilityLevel | null,
     userSettings: UserSettingsExtended | null,
     idealCurrentWeight: { projectedWeight: number; range: number } | null,
     goalReached: boolean,
@@ -852,10 +855,10 @@ export class DashboardPage {
         const movingToward = (isAbove && isLosing) || (isBelow && isGaining);
         const drifting = isGaining || isLosing;
 
-        const noData = stabilityScore == null;
-        const stable = !noData && stabilityScore >= 75;
-        const moderate = !noData && stabilityScore >= 50 && stabilityScore < 75;
-        const fluctuating = !noData && stabilityScore < 50;
+        const noData = stabilityLevel == null;
+        const stable = !noData && (stabilityLevel === StabilityLevel.STABLE || stabilityLevel === StabilityLevel.VERY_STABLE);
+        const moderate = !noData && stabilityLevel === StabilityLevel.MODERATE;
+        const fluctuating = !noData && stabilityLevel === StabilityLevel.FLUCTUATING;
         
         // --- 1. BOUNDARY BREACH (Out of Range) ---
         // Address absolute deviations first, regardless of speed

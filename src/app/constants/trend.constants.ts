@@ -39,10 +39,12 @@ export const RATE_MAX_GAP_FRACTION = 1 / 3;
 // ─── Stability ─────────────────────────────────────────────────────────────────
 
 /** Days of entries preferred for the stability score; if fewer than the minimum fall inside, the most recent STABILITY_WINDOW_DAYS entries are used instead. */
-export const STABILITY_WINDOW_DAYS = 7;
+export const STABILITY_WINDOW_DAYS = 14;
 
 /** Minimum number of entries in the window for a meaningful standard deviation. */
 export const STABILITY_MIN_SAMPLES = 4;
 
-/** Standard deviation in kg at which the stability score reaches zero. */
-export const STABILITY_SD_THRESHOLD_KG = 1.5;
+/** SD thresholds (at which the stability score reaches zero) as multiples of the person's noise floor. */
+export const STABILITY_RATIO_VERY_STABLE = 0.5;
+export const STABILITY_RATIO_STABLE = 0.9;
+export const STABILITY_RATIO_MODERATE = 1.5;

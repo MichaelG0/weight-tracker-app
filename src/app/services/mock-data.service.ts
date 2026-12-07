@@ -18,7 +18,7 @@ export class MockDataService {
       { start_weight_kg: 80, goal_weight_kg: 80, start_date: '2026-07-01', goal_date: '2026-08-09', type: 'Maintenance' },
       // { start_weight_kg: 80, goal_weight_kg: 76, start_date: '2026-08-09', goal_date: '2026-12-27', type: 'Weight Loss' },
       { start_weight_kg: 80, goal_weight_kg: 77.4, start_date: '2026-08-09', goal_date: '2026-11-07', type: 'Weight Loss' },
-      { start_weight_kg: 77.33, goal_weight_kg: 77.33, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Maintenance' },
+      { start_weight_kg: 77.33, goal_weight_kg: 77.33, start_date: '2026-11-07', goal_date: '2027-06-27', type: 'Maintenance' },
       // { start_weight_kg: 79.33, goal_weight_kg: 75.66, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Weight Loss' },
       { start_weight_kg: 76, goal_weight_kg: 80, start_date: '2027-09-05', goal_date: '2028-07-01', type: 'Weight Gain' },
     ];
@@ -109,6 +109,7 @@ export class MockDataService {
       ['2026-11-17', 77.8], ['2026-11-18', 77.7], ['2026-11-19', 77.6], ['2026-11-20', 77.2], ['2026-11-21', 77.4],
       ['2026-11-22', 77.8], ['2026-11-23', 77.6], ['2026-11-25', 78.3], ['2026-11-26', 77.5], ['2026-11-27', 77.2],
       ['2026-11-28', 77.3], ['2026-11-29', 77.4], ['2026-11-30', 77.5], ['2026-12-01', 77.7], ['2026-12-02', 77.5],
+      ['2026-12-03', 77.5], ['2026-12-04', 77.9], ['2026-12-05', 77.6], ['2026-12-06', 77.5], 
     ];
 
     // Increase iterations to generate additional randomized mock data.
