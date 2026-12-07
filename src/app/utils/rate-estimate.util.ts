@@ -3,10 +3,10 @@ import {
   RATE_FLAT_SE_MULTIPLIER,
   RATE_HIGH_SE_MIN_PCT,
   RATE_LOOKBACK_DAYS_LOSS,
-  RATE_LOOKBACK_DAYS_MAX,
   RATE_LOOKBACK_DAYS_STEADY,
   RATE_MAX_SE_PCT,
   RATE_MIN_MEANINGFUL_PCT,
+  RATE_NOISE_PRIOR_WEIGHT,
 } from '../constants/trend.constants';
 import { MS_PER_DAY } from './date-converter.util';
 
@@ -50,28 +50,25 @@ export interface RateAssessment {
 
 export type RateConfidence = 'low' | 'medium' | 'high';
 
+export interface RateAssessmentOptions {
+  flatMultiplier?: number;
+  maxSePct?: number;
+  minMeaningfulPct?: number;
+  fixedThresholdPct?: number | null;
+  resolvePct?: number | null;
+}
+
 /**
- * Lookback window: short for loss (fast signal), longer for gain/maintenance (small rates).
- * When `resolvePct` (the smallest rate that should be detectable, % BW/week) is given, the window is stretched
- * until daily logging could resolve it: SE per week = 7·σ·√12 / L^1.5 for L daily samples.
+ * Shorter lookback for loss (fast signal), longer lookback for gain/maintenance (small rates).
  */
-export function rateLookbackDays(
-  goalType: GoalType | null,
-  resolvePct: number | null = null,
-  trendWeight: number | null = null,
-  noiseFloor = 0,
-): number {
-  const base = goalType === 'Weight Gain' || goalType === 'Maintenance' ? RATE_LOOKBACK_DAYS_STEADY : RATE_LOOKBACK_DAYS_LOSS;
-  if (!resolvePct || resolvePct <= 0 || !trendWeight || trendWeight <= 0 || noiseFloor <= 0) return base;
-  const targetSe = (resolvePct / RATE_FLAT_SE_MULTIPLIER / 100) * trendWeight;
-  const days = Math.ceil(((7 * Math.sqrt(12) * noiseFloor) / targetSe) ** (2 / 3));
-  return Math.min(RATE_LOOKBACK_DAYS_MAX, Math.max(base, days));
+export function rateLookbackDays(goalType: GoalType | null): number {
+  return goalType === 'Weight Gain' || goalType === 'Maintenance' ? RATE_LOOKBACK_DAYS_STEADY : RATE_LOOKBACK_DAYS_LOSS;
 }
 
 /**
  * OLS fit of weight against time, anchored at the latest sample.
- * The residual SD is floored at `noiseFloor` so a handful of lucky points
- * cannot claim tiny uncertainty.
+ * The residual SD is softly floored: `noiseFloor` acts as a prior worth
+ * `RATE_NOISE_PRIOR_WEIGHT` observations and can still be outweighed by unusually tight data.
  */
 export function estimateWeeklyRate(samples: RateSample[], noiseFloor: number): RateEstimate | null {
   const n = samples.length;
@@ -91,7 +88,12 @@ export function estimateWeeklyRate(samples: RateSample[], noiseFloor: number): R
   const slopePerDay = sxy / sxx;
 
   const sse = xs.reduce((s, x, i) => s + (ys[i] - (meanY + slopePerDay * (x - meanX))) ** 2, 0);
-  const sigma = Math.max(Math.sqrt(sse / Math.max(n - 2, 1)), noiseFloor);
+  const dfRes = Math.max(n - 2, 0);
+  const sSample = Math.sqrt(sse / Math.max(dfRes, 1));
+  // Pool the sample variance with the floor as a prior: sigma² = (k·floor² + SSE) / (k + df)
+  const sShrunk = Math.sqrt((RATE_NOISE_PRIOR_WEIGHT * noiseFloor ** 2 + sse) / (RATE_NOISE_PRIOR_WEIGHT + dfRes));
+  // max(): never go BELOW the measured noise, so noisy users are not understated
+  const sigma = Math.max(sSample, sShrunk);
 
   let maxGapDays = 0;
   for (let i = 1; i < n; i++) maxGapDays = Math.max(maxGapDays, xs[i] - xs[i - 1]);
@@ -108,14 +110,17 @@ export function estimateWeeklyRate(samples: RateSample[], noiseFloor: number): R
 export function assessRate(
   est: RateEstimate | null,
   trendWeight: number | null,
-  flatMultiplier = RATE_FLAT_SE_MULTIPLIER,
-  maxSePct = RATE_MAX_SE_PCT,
-  minMeaningfulPct = RATE_MIN_MEANINGFUL_PCT,
-  fixedThresholdPct: number | null = null,
-  resolvePct: number | null = null,
+  options: RateAssessmentOptions = {},
 ): RateAssessment | null {
   if (!est || trendWeight == null || trendWeight <= 0) return null;
 
+  const {
+    flatMultiplier = RATE_FLAT_SE_MULTIPLIER,
+    maxSePct = RATE_MAX_SE_PCT,
+    minMeaningfulPct = RATE_MIN_MEANINGFUL_PCT,
+    fixedThresholdPct = null,
+    resolvePct = null,
+  } = options;
   const pctPerWeek = (est.rate / trendWeight) * 100;
   const sePct = (est.se / trendWeight) * 100;
   // High confidence needs the SE to resolve the goal's floor rate (resolvePct, % BW/week), but never demands less than

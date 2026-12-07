@@ -93,26 +93,17 @@ export class DashboardPage {
   private readonly activeGoalRatePct = this.databaseService.activeGoalRatePct;
   private readonly goalWeightValue = computed(() => this.activeGoal()?.goalWeight ?? null);
   private readonly maintenanceRange = computed(() => this.userSettings()?.coaching.maintRange ?? null);
-  private readonly lookbackDays = computed(() => {
-    const trend = this.rawTrend();
-    if (!trend) return 0;
-    return rateLookbackDays(this.goalType(), this.activeGoalRatePct(), trend, kgToUnit(RATE_NOISE_FLOOR_KG, this.weightUnit()));
-  });
+  private readonly lookbackDays = computed(() => rateLookbackDays(this.goalType()));
   private readonly estimatedRate = computed(() => {
     const trend = this.rawTrend();
     if (!trend) return null;
     return this.rateEstimate(this.entriesAfterGoalStart(), this.lookbackDays(), this.weightUnit());
   });
   private readonly assessedRate = computed(() =>
-    assessRate(
-      this.estimatedRate(),
-      this.rawTrend(),
-      undefined,
-      undefined,
-      undefined,
-      this.goalType() === 'Weight Loss' || this.goalType() === 'Weight Gain' ? RATE_GOAL_FLAT_PCT : null,
-      this.activeGoalRatePct(),
-    ),
+    assessRate(this.estimatedRate(), this.rawTrend(), {
+      fixedThresholdPct: this.goalType() === 'Weight Loss' || this.goalType() === 'Weight Gain' ? RATE_GOAL_FLAT_PCT : null,
+      resolvePct: this.activeGoalRatePct(),
+    }),
   );
   private readonly displayRate = computed(() => this.estimatedRate()?.rate ?? null);
   private readonly maintenanceOffsetValue = computed(() => {
@@ -620,8 +611,9 @@ export class DashboardPage {
       return 'Your weekly rate is still too uncertain to act on. Log most days for a week or two and the trend will sharpen.';
     }
 
-    const isGaining = rate.state === 'rising';
-    const isLosing = rate.state === 'falling';
+    const beyondNoise = Math.abs(rate.pctPerWeek) >= rate.sePct;
+    const isGaining = rate.state === 'rising' && (goalType !== 'Weight Loss' || beyondNoise);
+    const isLosing = rate.state === 'falling' && (goalType !== 'Weight Gain' || beyondNoise);
     // Only a rising/falling slope gets a magnitude; flat/inconclusive map to 0 so band checks can't fire.
     const bwPct = isGaining || isLosing ? Math.abs(rate.pctPerWeek) : 0;
 

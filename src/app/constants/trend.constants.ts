@@ -9,11 +9,11 @@ export const TREND_ALPHA = 0.1;
 export const RATE_LOOKBACK_DAYS_LOSS = 21;
 /** Lookback for gain/maintenance goals, whose rates are small. */
 export const RATE_LOOKBACK_DAYS_STEADY = 28;
-/** Upper limit when the lookback is stretched to resolve a very small target rate. */
-export const RATE_LOOKBACK_DAYS_MAX = 28;
 
-/** Floor for residual SD (kg) so a few lucky points can't claim tiny uncertainty. */
+/** Soft floor for residual SD (kg), used as a prior so a few lucky points can't claim tiny uncertainty. */
 export const RATE_NOISE_FLOOR_KG = 0.5;
+/** Weight of the noise-floor prior, in pseudo-observations. Higher = the floor fades out more slowly as data accumulates. */
+export const RATE_NOISE_PRIOR_WEIGHT = 8;
 /** A slope must exceed this many standard errors to count as rising/falling. */
 export const RATE_FLAT_SE_MULTIPLIER = 1.5;
 /** Loss/gain goals: a slope beyond this (% of body weight per week) counts as rising/falling, regardless of SE. */
