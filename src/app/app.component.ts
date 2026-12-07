@@ -2,8 +2,8 @@ import { Component, effect, inject, ChangeDetectionStrategy } from '@angular/cor
 import { IonApp, IonRouterOutlet } from '@ionic/angular';
 import { Capacitor } from '@capacitor/core';
 import { StatusBar, Style } from '@capacitor/status-bar';
-import { CssThemeService } from './services/css-theme.service';
-import { OverscrollStretchService } from './services/overscroll-stretch.service';
+import { CssThemeService } from './services/ui/css-theme.service';
+import { OverscrollStretchService } from './services/ui/overscroll-stretch.service';
 
 @Component({
   selector: 'app-root',

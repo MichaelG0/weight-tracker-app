@@ -9,7 +9,7 @@ import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
 import { Capacitor } from '@capacitor/core';
 import { ErrorHandler, provideAppInitializer, inject } from '@angular/core';
-import { DatabaseService } from './app/services/database.service';
+import { DatabaseService } from './app/services/db/database.service';
 import { environment } from './environments/environment';
 
 Sentry.init(

@@ -14,7 +14,7 @@ import {
 import { addIcons } from 'ionicons';
 import { cloudUploadOutline } from 'ionicons/icons';
 import { take } from 'rxjs/operators';
-import { DatabaseService } from '../../services/database.service';
+import { DatabaseService } from '../../services/db/database.service';
 import { parseWeightLogsCsv, decodeCsvBytes } from '../../utils/weight-log-csv.util';
 
 @Component({

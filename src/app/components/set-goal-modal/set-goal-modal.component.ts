@@ -18,7 +18,7 @@ import {
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import { closeOutline, refreshOutline, sparklesOutline } from 'ionicons/icons';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { Goal } from 'src/app/models/domain/goal.model';
 import { GoalType } from 'src/app/models/domain/goal-type.model';
 import { GoalDB } from 'src/app/models/entities/goal.entity';

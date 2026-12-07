@@ -14,7 +14,7 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { take } from 'rxjs';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { toDateKey } from 'src/app/utils/date-converter.util';
 import { FormatDatePipe } from 'src/app/pipes/format-date.pipe';
 

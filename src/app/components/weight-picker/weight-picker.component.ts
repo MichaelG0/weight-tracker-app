@@ -13,7 +13,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { playScrollTick } from 'src/app/plugins/keyboard-haptics.plugin';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { WeightUnit } from 'src/app/models/domain/weight-unit.model';
 import { TapScrollTracker } from 'src/app/utils/wheel-scroll.util';
 

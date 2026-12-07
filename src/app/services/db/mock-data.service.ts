@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { SQLiteDBConnection } from '@capacitor-community/sqlite';
-import { toLocalMidnightString } from '../utils/date-converter.util';
-import { GoalDB } from '../models/entities/goal.entity';
+import { toLocalMidnightString } from '../../utils/date-converter.util';
+import { GoalDB } from '../../models/entities/goal.entity';
 
 @Injectable({ providedIn: 'root' })
 export class MockDataService {
@@ -109,7 +109,7 @@ export class MockDataService {
       ['2026-11-17', 77.8], ['2026-11-18', 77.7], ['2026-11-19', 77.6], ['2026-11-20', 77.2], ['2026-11-21', 77.4],
       ['2026-11-22', 77.8], ['2026-11-23', 77.6], ['2026-11-25', 78.3], ['2026-11-26', 77.5], ['2026-11-27', 77.2],
       ['2026-11-28', 77.3], ['2026-11-29', 77.4], ['2026-11-30', 77.5], ['2026-12-01', 77.7], ['2026-12-02', 77.5],
-      ['2026-12-03', 77.5], ['2026-12-04', 77.9], ['2026-12-05', 77.6], ['2026-12-06', 77.5], 
+      ['2026-12-03', 77.5], ['2026-12-04', 77.9], ['2026-12-05', 77.6], ['2026-12-06', 77.5], ['2026-12-07', 77.3],
     ];
 
     // Increase iterations to generate additional randomized mock data.

@@ -21,8 +21,8 @@ import {
   ModalController,
   ToastController,
 } from '@ionic/angular';
-import { CssThemeService, ThemePreference } from '../../../services/css-theme.service';
-import { DatabaseService } from '../../../services/database.service';
+import { CssThemeService, ThemePreference } from '../../../services/ui/css-theme.service';
+import { DatabaseService } from '../../../services/db/database.service';
 import { ActivityLevel } from '../../../models/domain/activity-level.model';
 import { Experience } from '../../../models/domain/experience.model';
 import { UserSettings } from '../../../models/domain/user-settings.model';

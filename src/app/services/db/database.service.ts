@@ -4,12 +4,12 @@ import { Capacitor } from '@capacitor/core';
 import { BehaviorSubject, Observable, ReplaySubject, combineLatest, from, of } from 'rxjs';
 import { map, switchMap, take } from 'rxjs/operators';
 import { environment } from 'src/environments/environment';
-import { cmToFtIn, ftInToCm, unitToKg, kgToUnit } from '../utils/unit-conversion.util';
-import { dateKeyToDayNumber, toDateKey, todayLocalMidnightMs, toLocalMidnightString } from '../utils/date-converter.util';
+import { cmToFtIn, ftInToCm, unitToKg, kgToUnit } from '../../utils/unit-conversion.util';
+import { dateKeyToDayNumber, toDateKey, todayLocalMidnightMs, toLocalMidnightString } from '../../utils/date-converter.util';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MockDataService } from './mock-data.service';
-import { ageFromBirthDate } from '../utils/age-calculator.util';
-import { TREND_ALPHA } from '../constants/trend.constants';
+import { ageFromBirthDate } from '../../utils/age-calculator.util';
+import { TREND_ALPHA } from '../../constants/trend.constants';
 import {
   FEMALE_THRESHOLDS,
   MALE_THRESHOLDS,
@@ -26,19 +26,19 @@ import {
   STEADY_LOSS_FLOOR_RATIO,
   MIN_STEP_KCAL,
   weeklyPctToDailyKcal,
-} from '../constants/coaching.constants';
-import { goalRatePct } from '../utils/goal-rate.util';
-import { LogService } from './log.service';
-import { WeightEntryDB } from '../models/entities/weight-entry.entity';
-import { GoalDB } from '../models/entities/goal.entity';
-import { UserSettingsDB } from '../models/entities/user-settings.entity';
-import { WeightImportResult } from '../models/domain/weight-import-result.model';
-import { WeightEntry } from '../models/domain/weight-entry.model';
-import { Goal } from '../models/domain/goal.model';
-import { UserSettings } from '../models/domain/user-settings.model';
-import { UserSettingsExtended } from '../models/domain/user-settings-extended.model';
-import { Experience } from '../models/domain/experience.model';
-import { DROP_TABLES, MIGRATIONS } from '../database/schema';
+} from '../../constants/coaching.constants';
+import { goalRatePct } from '../../utils/goal-rate.util';
+import { LogService } from '../observability/log.service';
+import { WeightEntryDB } from '../../models/entities/weight-entry.entity';
+import { GoalDB } from '../../models/entities/goal.entity';
+import { UserSettingsDB } from '../../models/entities/user-settings.entity';
+import { WeightImportResult } from '../../models/domain/weight-import-result.model';
+import { WeightEntry } from '../../models/domain/weight-entry.model';
+import { Goal } from '../../models/domain/goal.model';
+import { UserSettings } from '../../models/domain/user-settings.model';
+import { UserSettingsExtended } from '../../models/domain/user-settings-extended.model';
+import { Experience } from '../../models/domain/experience.model';
+import { DROP_TABLES, MIGRATIONS } from '../../database/schema';
 
 @Injectable({ providedIn: 'root' })
 export class DatabaseService {

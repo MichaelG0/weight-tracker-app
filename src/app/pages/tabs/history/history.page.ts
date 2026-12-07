@@ -17,7 +17,7 @@ import {
 import { addIcons } from 'ionicons';
 import { addOutline, analyticsOutline, create, trashOutline, documentTextOutline, arrowUndoOutline } from 'ionicons/icons';
 import { take } from 'rxjs';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { AppHeaderComponent } from 'src/app/components/app-header/app-header.component';

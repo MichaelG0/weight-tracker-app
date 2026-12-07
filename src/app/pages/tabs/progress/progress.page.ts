@@ -20,8 +20,8 @@ import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal
 import { take } from 'rxjs/operators';
 import Chart from 'chart.js/auto';
 import zoomPlugin from 'chartjs-plugin-zoom';
-import { CssThemeService } from 'src/app/services/css-theme.service';
-import { DatabaseService } from 'src/app/services/database.service';
+import { CssThemeService } from 'src/app/services/ui/css-theme.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { Goal } from 'src/app/models/domain/goal.model';
 import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
 import { WeightUnit } from 'src/app/models/domain/weight-unit.model';

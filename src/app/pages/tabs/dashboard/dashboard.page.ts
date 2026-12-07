@@ -29,7 +29,7 @@ import {
   STABILITY_RATIO_VERY_STABLE,
 } from '../../../constants/trend.constants';
 import { assessRate, estimateWeeklyRate, type RateAssessment, type RateEstimate, rateLookbackDays } from 'src/app/utils/rate-estimate.util';
-import { DatabaseService } from 'src/app/services/database.service';
+import { DatabaseService } from 'src/app/services/db/database.service';
 import { Goal } from 'src/app/models/domain/goal.model';
 import { GoalType } from 'src/app/models/domain/goal-type.model';
 import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
@@ -41,12 +41,12 @@ import { EmptyStateComponent } from 'src/app/components/empty-state/empty-state.
 import { LogWeightModalComponent } from 'src/app/components/log-weight-modal/log-weight-modal.component';
 import { SetGoalModalComponent } from 'src/app/components/set-goal-modal/set-goal-modal.component';
 import { ProfileInfoModalComponent } from 'src/app/components/profile-info-modal/profile-info-modal.component';
-import { LogService } from 'src/app/services/log.service';
+import { LogService } from 'src/app/services/observability/log.service';
 import { formatWeight, kgToUnit, roundWeightNum, unitToKg } from 'src/app/utils/unit-conversion.util';
 import { todayLocalMidnightMs, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { ENERGY_PER_KG_KCAL, kcalToSteps, weeklyPctToDailyKcal } from 'src/app/constants/coaching.constants';
 import { StabilityLevel } from 'src/app/models/domain/stability-level.model';
-import { TelemetryService } from 'src/app/services/telemetry.service';
+import { TelemetryService } from 'src/app/services/observability/telemetry.service';
 
 interface DataQualityVm {
   label: string;
