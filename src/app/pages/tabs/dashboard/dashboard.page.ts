@@ -293,8 +293,13 @@ export class DashboardPage {
     return 100;
   }
 
+  private isWithinPercentage(value: number, reference: number, percentage: number): boolean {
+    if (reference === 0) return value === 0;
+    return Math.abs(value / reference) * 100 < percentage;
+  }
+
   private calculateBwPercentPerWeek(trendWeight: number | null, weeklyRate: number | null): string | null {
-    if (trendWeight == null || weeklyRate == null || Math.abs(trendWeight) < 0.01) return null;
+    if (trendWeight == null || weeklyRate == null || trendWeight === 0) return null;
     const pct = (weeklyRate / trendWeight) * 100;
     const sign = pct > 0 ? '+' : '';
     return `${sign}${pct.toFixed(2)}%`;
@@ -320,7 +325,7 @@ export class DashboardPage {
   private goalProgressRatio(goal: Goal | null, trend: number | null): number | null {
     if (!goal || trend == null || goal.type === 'Maintenance') return null;
     const total = goal.goalWeight - goal.startWeight;
-    if (Math.abs(total) < 0.01) return null;
+    if (this.isWithinPercentage(total, goal.startWeight, 0.01)) return null;
     return (trend - goal.startWeight) / total;
   }
 
@@ -343,7 +348,7 @@ export class DashboardPage {
   private calculateRemaining(trendWeight: number | null, goalWeight: number | null, unitLabel: WeightUnit): string | null {
     if (trendWeight == null || goalWeight == null) return null;
     const diff = Math.abs(goalWeight - trendWeight);
-    return formatWeight(diff < 0.01 ? 0 : diff, unitLabel).text;
+    return formatWeight(this.isWithinPercentage(diff, goalWeight, 0.01) ? 0 : diff, unitLabel).text;
   }
 
   private hasMinRecentEntriesForMetrics(entriesAfterGoalStart: WeightEntry[]): boolean {
@@ -403,9 +408,8 @@ export class DashboardPage {
     if (trendWeight == null || goalWeight == null || weeklyRate == null) return null;
     const remaining = goalWeight - trendWeight;
     this.logger.debug('Calculating expected goal date: remaining:', remaining);
-    console.log('Trend weight:', trendWeight, 'Goal weight:', goalWeight, 'Weekly rate:', weeklyRate);
     if (goalReached) return 'Reached';
-    if (Math.abs(weeklyRate) < 0.01) return 'Stalled';
+    if (this.isWithinPercentage(weeklyRate, trendWeight, 0.005)) return 'Stalled';
     if (Math.sign(remaining) !== Math.sign(weeklyRate)) return 'Off track';
 
     const weeks = Math.abs(remaining / weeklyRate);
@@ -657,7 +661,7 @@ export class DashboardPage {
 
     switch (goalType) {
       case 'Weight Loss': {
-        const nearLossGoal = goalWeight != null && goalWeight > 0 && (trendWeight - goalWeight) / goalWeight < 0.01;
+        const nearLossGoal = goalWeight != null && this.isWithinPercentage(trendWeight - goalWeight, goalWeight, 0.01);
 
         // 1. Moving Backwards
         if (isGaining) {
