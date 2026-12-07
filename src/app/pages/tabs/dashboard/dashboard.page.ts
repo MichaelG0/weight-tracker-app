@@ -178,7 +178,9 @@ export class DashboardPage {
   readonly bwPercentPerWeek = computed(() => this.calculateBwPercentPerWeek(this.rawTrend(), this.displayRate()));
   readonly energyBalance = computed(() => this.calculateEnergyBalance(this.displayRate(), this.weightUnit()));
   readonly remaining = computed(() =>
-    this.goalType() === 'Maintenance' ? null : this.calculateRemaining(this.rawTrend(), this.goalWeightValue(), this.weightUnit()),
+    this.goalType() === 'Maintenance'
+      ? null
+      : this.calculateRemaining(this.rawTrend(), this.goalWeightValue(), this.goalType(), this.weightUnit()),
   );
   readonly progressPercent = computed(() =>
     this.goalType() === 'Maintenance' ? null : this.calculateProgressPercent(this.activeGoal(), this.rawTrend()),
@@ -345,9 +347,14 @@ export class DashboardPage {
     return `${n} ${n === 1 ? 'day' : 'days'} ${days > 0 ? 'ahead' : 'behind'}`;
   }
 
-  private calculateRemaining(trendWeight: number | null, goalWeight: number | null, unitLabel: WeightUnit): string | null {
-    if (trendWeight == null || goalWeight == null) return null;
-    const diff = Math.abs(goalWeight - trendWeight);
+  private calculateRemaining(
+    trendWeight: number | null,
+    goalWeight: number | null,
+    goalType: GoalType | null,
+    unitLabel: WeightUnit,
+  ): string | null {
+    if (trendWeight == null || goalWeight == null || goalType == null) return null;
+    const diff = goalType === 'Weight Loss' ? Math.max(0, trendWeight - goalWeight) : Math.max(0, goalWeight - trendWeight);
     return formatWeight(this.isWithinPercentage(diff, goalWeight, 0.01) ? 0 : diff, unitLabel).text;
   }
 
