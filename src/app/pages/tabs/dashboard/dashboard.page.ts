@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, Signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { IonContent, IonIcon, IonCard, IonCardContent, IonBadge, IonButton, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -52,30 +52,6 @@ interface DataQualityVm {
   level: 'rough' | 'high';
 }
 
-interface DashboardVm {
-  trendDisplay: WeightPart[] | null;
-  goalWeight: string | null;
-  startWeight: number | null;
-  goalType: GoalType | null;
-  maintRange: string | null;
-  maintOffset: string | null;
-  maintPercent: number | null;
-  scheduleStatusLabel: string | null;
-  schedulePercent: number | null;
-  bwPercentPerWeek: string | null;
-  energyBalance: string | null;
-  remaining: string | null;
-  progressPercent: number | null;
-  expectedGoalDate: string | null;
-  daysMaintained: number | null;
-  stabilityLevel: StabilityLevel | null;
-  goalReached: boolean;
-  dataQuality: DataQualityVm | null;
-  recommendation: string;
-  rateLabel: string;
-  bmi: BmiVm | null;
-}
-
 interface BmiVm {
   value: string;
   category: string;
@@ -109,114 +85,138 @@ export class DashboardPage {
   private readonly modalCtrl = inject(ModalController);
   private readonly logger = inject(LogService);
 
-  readonly vm: Signal<DashboardVm> = computed(() => {
-    const latestEntry = this.databaseService.latestEntry();
-    const rawTrend = latestEntry?.trend ?? null;
-    if (!rawTrend) return {} as DashboardVm;
-
-    const userSettings = this.databaseService.extendedSettings();
-    const entriesAfterGoalStart = this.databaseService.entriesAfterGoalStart();
-    const weightUnit = this.databaseService.weightUnit();
-    const activeGoal = this.databaseService.activeGoal();
-    const activeGoalRatePct = this.databaseService.activeGoalRatePct();
-    const startWeight = activeGoal?.startWeight ?? null;
-    const goalWeight = activeGoal?.goalWeight ?? null;
-    const goalType = activeGoal?.type ?? null;
-    const lookbackDays = rateLookbackDays(goalType, activeGoalRatePct, rawTrend, kgToUnit(RATE_NOISE_FLOOR_KG, weightUnit));
-    const rateEst = this.rateEstimate(entriesAfterGoalStart, lookbackDays, weightUnit);
-    const rate = assessRate(
-      rateEst,
-      rawTrend,
-      undefined,
-      undefined,
-      undefined,
-      goalType === 'Weight Loss' || goalType === 'Weight Gain' ? RATE_GOAL_FLAT_PCT : null,
-      activeGoalRatePct,
-    );
-    const displayRate = rateEst?.rate ?? null;
-    const dataQuality = activeGoal ? this.dataQuality(entriesAfterGoalStart, rateEst, rate, lookbackDays) : null;
-
-    const maintRange = userSettings?.coaching.maintRange ?? null;
-    let goalReached = false;
-    let stabilityLevel: StabilityLevel | null = null;
-    let maintOffset: number | null = null;
-    let maintPercent: number | null = null;
-    let maintStreaks: MaintenanceStreaks = { daysMaintained: null, outOfRangeWeeks: 0 };
-    let stallWeeks = 0;
-    let remaining: string | null = null;
-    let progressPercent: number | null = null;
-    let expectedGoalDate: string | null = null;
-    let scheduleStatusLabel: string | null = null;
-    let scheduleProjection: { projectedWeight: number; range: number } | null = null;
-    let schedulePercent: number | null = null;
-    let scheduleOffset: number | null = null;
-    let scheduleDaysAhead: number | null = null;
-    let scheduleRange: number | null = null;
-
-    if (goalType === 'Maintenance') {
-      if (goalWeight !== null && maintRange !== null) {
-        maintOffset = rawTrend - goalWeight;
-        // Map [maintRange, -maintRange] to [0%, 100%]
-        maintPercent = Math.max(0, Math.min(100, ((maintOffset + maintRange) / (2 * maintRange)) * 100));
-      }
-      stabilityLevel = this.stabilityLevel(entriesAfterGoalStart, userSettings?.coaching.noiseFloor ?? 0);
-      maintStreaks = this.maintenanceStreaks(entriesAfterGoalStart, activeGoal, maintRange);
-    } else {
-      goalReached = this.goalReached(rawTrend, weightUnit, activeGoal);
-      stallWeeks = this.stallWeeks(entriesAfterGoalStart, activeGoal, userSettings);
-      remaining = this.remaining(rawTrend, goalWeight, weightUnit);
-      progressPercent = this.progressPercent(activeGoal, rawTrend);
-      expectedGoalDate = this.expectedGoalDate(rawTrend, goalWeight, displayRate, goalReached);
-      scheduleProjection = this.scheduleProjection(rawTrend, activeGoal, userSettings);
-
-      if (scheduleProjection && activeGoal) {
-        scheduleRange = scheduleProjection.range;
-        scheduleOffset = rawTrend - scheduleProjection.projectedWeight;
-        scheduleDaysAhead = this.scheduleDaysAhead(activeGoal, rawTrend);
-        scheduleStatusLabel = this.scheduleStatusLabel(scheduleDaysAhead);
-        // Percent: Behind=left(0%), On-track=center(50%), Ahead=right(100%)
-        if (scheduleRange > 0) {
-          const normalizedOffset = goalType === 'Weight Loss' ? -scheduleOffset : scheduleOffset;
-          schedulePercent = Math.max(0, Math.min(100, ((normalizedOffset + scheduleRange) / (2 * scheduleRange)) * 100));
-        }
-      }
-    }
-
-    return {
-      trendDisplay: formatWeight(rawTrend, weightUnit).parts,
-      goalWeight: goalWeight !== null ? formatWeight(goalWeight, weightUnit).text : null,
-      startWeight,
-      goalType,
-      maintRange: maintRange !== null ? formatWeight(maintRange, weightUnit).text : null,
-      maintOffset: maintOffset !== null ? formatWeight(maintOffset, weightUnit).text : null,
-      maintPercent,
-      scheduleStatusLabel,
-      schedulePercent,
-      goalReached,
-      bwPercentPerWeek: this.bwPercentPerWeek(rawTrend, displayRate),
-      energyBalance: this.energyBalance(displayRate, weightUnit),
-      remaining,
-      progressPercent,
-      expectedGoalDate,
-      daysMaintained: maintStreaks.daysMaintained,
-      stabilityLevel,
-      dataQuality,
-      recommendation: this.recommendation(
-        rawTrend,
-        rate,
-        activeGoal,
-        entriesAfterGoalStart,
-        stabilityLevel,
-        userSettings,
-        scheduleProjection,
-        goalReached,
-        stallWeeks,
-        maintStreaks.outOfRangeWeeks,
-      ),
-      rateLabel: this.rateLabel(rateEst, rate, weightUnit),
-      bmi: this.bmiView(rawTrend, weightUnit, userSettings?.heightCm ?? null),
-    };
+  private readonly rawTrend = computed(() => this.databaseService.latestEntry()?.trend ?? null);
+  private readonly userSettings = this.databaseService.extendedSettings;
+  private readonly entriesAfterGoalStart = this.databaseService.entriesAfterGoalStart;
+  private readonly weightUnit = this.databaseService.weightUnit;
+  private readonly activeGoal = this.databaseService.activeGoal;
+  private readonly activeGoalRatePct = this.databaseService.activeGoalRatePct;
+  private readonly goalWeightValue = computed(() => this.activeGoal()?.goalWeight ?? null);
+  private readonly maintenanceRange = computed(() => this.userSettings()?.coaching.maintRange ?? null);
+  private readonly lookbackDays = computed(() => {
+    const trend = this.rawTrend();
+    if (!trend) return 0;
+    return rateLookbackDays(this.goalType(), this.activeGoalRatePct(), trend, kgToUnit(RATE_NOISE_FLOOR_KG, this.weightUnit()));
   });
+  private readonly estimatedRate = computed(() => {
+    const trend = this.rawTrend();
+    if (!trend) return null;
+    return this.rateEstimate(this.entriesAfterGoalStart(), this.lookbackDays(), this.weightUnit());
+  });
+  private readonly assessedRate = computed(() =>
+    assessRate(
+      this.estimatedRate(),
+      this.rawTrend(),
+      undefined,
+      undefined,
+      undefined,
+      this.goalType() === 'Weight Loss' || this.goalType() === 'Weight Gain' ? RATE_GOAL_FLAT_PCT : null,
+      this.activeGoalRatePct(),
+    ),
+  );
+  private readonly displayRate = computed(() => this.estimatedRate()?.rate ?? null);
+  private readonly maintenanceOffsetValue = computed(() => {
+    const trend = this.rawTrend();
+    const goalWeight = this.goalWeightValue();
+    if (this.goalType() !== 'Maintenance' || !trend || goalWeight === null) return null;
+    return trend - goalWeight;
+  });
+  private readonly maintenanceStreaks = computed<MaintenanceStreaks>(() => {
+    if (this.goalType() !== 'Maintenance') return { daysMaintained: null, outOfRangeWeeks: 0 };
+    return this.calculateMaintenanceStreaks(this.entriesAfterGoalStart(), this.activeGoal(), this.maintenanceRange());
+  });
+  private readonly scheduleProjectionState = computed(() => {
+    if (this.goalType() === 'Maintenance') return null;
+    return this.calculateScheduleProjection(this.rawTrend(), this.activeGoal(), this.userSettings());
+  });
+  private readonly scheduleOffsetValue = computed(() => {
+    const trend = this.rawTrend();
+    const projection = this.scheduleProjectionState();
+    return trend !== null && projection ? trend - projection.projectedWeight : null;
+  });
+  private readonly scheduleDaysAheadValue = computed(() => {
+    const trend = this.rawTrend();
+    const goal = this.activeGoal();
+    return this.scheduleProjectionState() && trend !== null && goal ? this.calculateScheduleDaysAhead(goal, trend) : null;
+  });
+  private readonly stallWeeksValue = computed(() =>
+    this.goalType() === 'Maintenance' ? 0 : this.calculateStallWeeks(this.entriesAfterGoalStart(), this.activeGoal(), this.userSettings()),
+  );
+
+  readonly trendDisplay = computed<WeightPart[] | null>(() => {
+    const trend = this.rawTrend();
+    return trend ? formatWeight(trend, this.weightUnit()).parts : null;
+  });
+  readonly goalWeight = computed(() => {
+    const weight = this.goalWeightValue();
+    return weight !== null ? formatWeight(weight, this.weightUnit()).text : null;
+  });
+  readonly startWeight = computed(() => this.activeGoal()?.startWeight ?? null);
+  readonly goalType = computed<GoalType | null>(() => this.activeGoal()?.type ?? null);
+  readonly maintRange = computed(() => {
+    const range = this.maintenanceRange();
+    return range !== null ? formatWeight(range, this.weightUnit()).text : null;
+  });
+  readonly maintOffset = computed(() => {
+    const offset = this.maintenanceOffsetValue();
+    return offset !== null ? formatWeight(offset, this.weightUnit()).text : null;
+  });
+  readonly maintPercent = computed(() => {
+    const offset = this.maintenanceOffsetValue();
+    const range = this.maintenanceRange();
+    if (offset === null || range === null) return null;
+    return Math.max(0, Math.min(100, ((offset + range) / (2 * range)) * 100));
+  });
+  readonly scheduleStatusLabel = computed(() => this.calculateScheduleStatusLabel(this.scheduleDaysAheadValue()));
+  readonly schedulePercent = computed(() => {
+    const projection = this.scheduleProjectionState();
+    const offset = this.scheduleOffsetValue();
+    if (!projection || offset === null || projection.range <= 0) return null;
+    const normalizedOffset = this.goalType() === 'Weight Loss' ? -offset : offset;
+    return Math.max(0, Math.min(100, ((normalizedOffset + projection.range) / (2 * projection.range)) * 100));
+  });
+  readonly bwPercentPerWeek = computed(() => this.calculateBwPercentPerWeek(this.rawTrend(), this.displayRate()));
+  readonly energyBalance = computed(() => this.calculateEnergyBalance(this.displayRate(), this.weightUnit()));
+  readonly remaining = computed(() =>
+    this.goalType() === 'Maintenance' ? null : this.calculateRemaining(this.rawTrend(), this.goalWeightValue(), this.weightUnit()),
+  );
+  readonly progressPercent = computed(() =>
+    this.goalType() === 'Maintenance' ? null : this.calculateProgressPercent(this.activeGoal(), this.rawTrend()),
+  );
+  readonly expectedGoalDate = computed(() =>
+    this.goalType() === 'Maintenance'
+      ? null
+      : this.calculateExpectedGoalDate(this.rawTrend(), this.goalWeightValue(), this.displayRate(), this.goalReached()),
+  );
+  readonly daysMaintained = computed(() => this.maintenanceStreaks().daysMaintained);
+  readonly stabilityLevel = computed<StabilityLevel | null>(() =>
+    this.goalType() === 'Maintenance'
+      ? this.calculateStabilityLevel(this.entriesAfterGoalStart(), this.userSettings()?.coaching.noiseFloor ?? 0)
+      : null,
+  );
+  readonly goalReached = computed(() =>
+    this.goalType() === 'Maintenance' ? false : this.calculateGoalReached(this.rawTrend(), this.weightUnit(), this.activeGoal()),
+  );
+  readonly dataQuality = computed<DataQualityVm | null>(() => {
+    if (!this.activeGoal()) return null;
+    return this.calculateDataQuality(this.entriesAfterGoalStart(), this.estimatedRate(), this.assessedRate(), this.lookbackDays());
+  });
+  readonly recommendation = computed(() =>
+    this.calculateRecommendation(
+      this.rawTrend(),
+      this.assessedRate(),
+      this.activeGoal(),
+      this.entriesAfterGoalStart(),
+      this.stabilityLevel(),
+      this.userSettings(),
+      this.scheduleProjectionState(),
+      this.goalReached(),
+      this.stallWeeksValue(),
+      this.maintenanceStreaks().outOfRangeWeeks,
+    ),
+  );
+  readonly rateLabel = computed(() => this.calculateRateLabel(this.estimatedRate(), this.assessedRate(), this.weightUnit()));
+  readonly bmi = computed(() => this.calculateBmiView(this.rawTrend(), this.weightUnit(), this.userSettings()?.heightCm ?? null));
 
   constructor() {
     addIcons({
@@ -266,8 +266,8 @@ export class DashboardPage {
     await modal.present();
   }
 
-  private bmiView(trend: number, weightUnit: WeightUnit, heightCm: number | null): BmiVm | null {
-    if (!heightCm || heightCm <= 0) return null;
+  private calculateBmiView(trend: number | null, weightUnit: WeightUnit, heightCm: number | null): BmiVm | null {
+    if (!trend || !heightCm || heightCm <= 0) return null;
     const heightM = heightCm / 100;
     const trendKg = unitToKg(trend, weightUnit);
     const bmi = trendKg / (heightM * heightM);
@@ -293,7 +293,7 @@ export class DashboardPage {
     return 100;
   }
 
-  private bwPercentPerWeek(trendWeight: number | null, weeklyRate: number | null): string | null {
+  private calculateBwPercentPerWeek(trendWeight: number | null, weeklyRate: number | null): string | null {
     if (trendWeight == null || weeklyRate == null || Math.abs(trendWeight) < 0.01) return null;
     const pct = (weeklyRate / trendWeight) * 100;
     const sign = pct > 0 ? '+' : '';
@@ -301,7 +301,7 @@ export class DashboardPage {
   }
 
   /** Weekly rate (in user's unit) → approximate kcal/day. */
-  private energyBalance(weeklyRate: number | null, unit: WeightUnit): string | null {
+  private calculateEnergyBalance(weeklyRate: number | null, unit: WeightUnit): string | null {
     if (weeklyRate == null) return null;
     const kcalPerUnit = ENERGY_PER_KG_KCAL / kgToUnit(1, unit); // works for kg and lb
     const kcal = Math.round((weeklyRate * kcalPerUnit) / 7 / 10) * 10;
@@ -310,7 +310,7 @@ export class DashboardPage {
   }
 
   /** 0–100 progress from goal start to goal weight, based on trend. */
-  private progressPercent(goal: Goal | null, trend: number | null): number | null {
+  private calculateProgressPercent(goal: Goal | null, trend: number | null): number | null {
     const ratio = this.goalProgressRatio(goal, trend);
     if (ratio === null) return null;
     return Math.round(Math.max(0, Math.min(100, ratio * 100)));
@@ -325,7 +325,7 @@ export class DashboardPage {
   }
 
   /** Days ahead (+) or behind (−) the linear plan, based on trend weight. */
-  private scheduleDaysAhead(goal: Goal, trend: number): number | null {
+  private calculateScheduleDaysAhead(goal: Goal, trend: number): number | null {
     const ratio = this.goalProgressRatio(goal, trend);
     if (ratio === null) return null;
     const totalDays = (goal.goalDateMs - goal.startDateMs) / 86400000;
@@ -333,14 +333,14 @@ export class DashboardPage {
     return Math.round(ratio * totalDays - elapsedDays);
   }
 
-  private scheduleStatusLabel(days: number | null): string | null {
+  private calculateScheduleStatusLabel(days: number | null): string | null {
     if (days === null) return null;
     if (days === 0) return 'On track';
     const n = Math.abs(days);
     return `${n} ${n === 1 ? 'day' : 'days'} ${days > 0 ? 'ahead' : 'behind'}`;
   }
 
-  private remaining(trendWeight: number | null, goalWeight: number | null, unitLabel: WeightUnit): string | null {
+  private calculateRemaining(trendWeight: number | null, goalWeight: number | null, unitLabel: WeightUnit): string | null {
     if (trendWeight == null || goalWeight == null) return null;
     const diff = Math.abs(goalWeight - trendWeight);
     return formatWeight(diff < 0.01 ? 0 : diff, unitLabel).text;
@@ -361,7 +361,11 @@ export class DashboardPage {
     return estimateWeeklyRate(samples, kgToUnit(RATE_NOISE_FLOOR_KG, unit));
   }
 
-  private maintenanceStreaks(entriesAfterGoalStart: WeightEntry[], goal: Goal | null, maintRange: number | null): MaintenanceStreaks {
+  private calculateMaintenanceStreaks(
+    entriesAfterGoalStart: WeightEntry[],
+    goal: Goal | null,
+    maintRange: number | null,
+  ): MaintenanceStreaks {
     const streaks: MaintenanceStreaks = { daysMaintained: null, outOfRangeWeeks: 0 };
     if (!entriesAfterGoalStart.length || goal == null || maintRange == null) return streaks;
 
@@ -390,7 +394,7 @@ export class DashboardPage {
     return streaks;
   }
 
-  private expectedGoalDate(
+  private calculateExpectedGoalDate(
     trendWeight: number | null,
     goalWeight: number | null,
     weeklyRate: number | null,
@@ -399,6 +403,7 @@ export class DashboardPage {
     if (trendWeight == null || goalWeight == null || weeklyRate == null) return null;
     const remaining = goalWeight - trendWeight;
     this.logger.debug('Calculating expected goal date: remaining:', remaining);
+    console.log('Trend weight:', trendWeight, 'Goal weight:', goalWeight, 'Weekly rate:', weeklyRate);
     if (goalReached) return 'Reached';
     if (Math.abs(weeklyRate) < 0.01) return 'Stalled';
     if (Math.sign(remaining) !== Math.sign(weeklyRate)) return 'Off track';
@@ -415,7 +420,7 @@ export class DashboardPage {
     return goalDate.toLocaleDateString(undefined, opts);
   }
 
-  private stabilityLevel(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): StabilityLevel | null {
+  private calculateStabilityLevel(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): StabilityLevel | null {
     if (entriesAfterGoalStart.length < 2 || !this.hasMinRecentEntriesForMetrics(entriesAfterGoalStart) || noiseFloor <= 0) return null;
     const latestMs = entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs;
     const cutoffMs = latestMs - STABILITY_WINDOW_DAYS * 86400000;
@@ -443,7 +448,7 @@ export class DashboardPage {
   }
 
   // Covers all data, but driven by rate quality, the most important part of data quality.
-  private dataQuality(
+  private calculateDataQuality(
     entriesAfterGoalStart: WeightEntry[],
     est: RateEstimate | null,
     rate: RateAssessment | null,
@@ -458,13 +463,13 @@ export class DashboardPage {
     return rate.confidence === 'high' ? { label: 'High precision', level: 'high' } : null;
   }
 
-  private rateLabel(est: RateEstimate | null, rate: RateAssessment | null, unit: WeightUnit): string {
+  private calculateRateLabel(est: RateEstimate | null, rate: RateAssessment | null, unit: WeightUnit): string {
     if (!est || !rate) return 'Need more data';
     const sign = est.rate > 0 ? '+' : '';
     return `${sign}${formatWeight(est.rate, unit, 1).text}/week`;
   }
 
-  private goalReached(rawTrend: number | null, weightUnit: WeightUnit, activeGoal: Goal | null): boolean {
+  private calculateGoalReached(rawTrend: number | null, weightUnit: WeightUnit, activeGoal: Goal | null): boolean {
     if (!activeGoal || !rawTrend) return false;
     const trendValue = roundWeightNum(rawTrend, weightUnit);
     const ratio = this.goalProgressRatio(activeGoal, trendValue);
@@ -477,7 +482,7 @@ export class DashboardPage {
     );
   }
 
-  private scheduleProjection(
+  private calculateScheduleProjection(
     trendWeight: number | null,
     activeGoal: Goal | null,
     userSettings: UserSettingsExtended | null,
@@ -510,7 +515,11 @@ export class DashboardPage {
    * has not moved meaningfully toward the goal. A week is "stalled" when
    * the absolute trend change over that 7-day window is <= noiseFloorPct.
    */
-  private stallWeeks(entriesAfterGoalStart: WeightEntry[], activeGoal: Goal | null, userSettings: UserSettingsExtended | null): number {
+  private calculateStallWeeks(
+    entriesAfterGoalStart: WeightEntry[],
+    activeGoal: Goal | null,
+    userSettings: UserSettingsExtended | null,
+  ): number {
     if (
       !activeGoal ||
       entriesAfterGoalStart.length < 2 ||
@@ -558,7 +567,7 @@ export class DashboardPage {
     return entries.reduce((best, e) => (Math.abs(e.dateMs - targetMs) < Math.abs(best.dateMs - targetMs) ? e : best));
   }
 
-  private recommendation(
+  private calculateRecommendation(
     trendWeight: number | null,
     rate: RateAssessment | null,
     activeGoal: Goal | null,

@@ -1,7 +1,7 @@
 <app-header title="Dashboard"></app-header>
 
 <ion-content fullscreen class="tab-content">
-  @if (!vm().trendDisplay) {
+  @if (!trendDisplay()) {
     <app-empty-state
       icon="scale-outline"
       title="No weight data yet"
@@ -10,7 +10,7 @@
       actionIcon="add-outline"
       (action)="openLogWeight()"
     ></app-empty-state>
-  } @else if (vm(); as vm) {
+  } @else {
     <div class="list-group-wrp dashboard-wrp">
       <section class="list-group">
         <ion-card class="hero-card balance-card">
@@ -27,7 +27,7 @@
             </div>
             <h2>
               <!-- prettier-ignore -->
-              @if (vm.trendDisplay; as parts) {
+              @if (trendDisplay(); as parts) {
                 @for (part of parts; track part.unit) {
                   <span class="weight-part">{{ part.value }}<span class="unit">{{ part.unit }}</span></span>
                 }
@@ -36,30 +36,30 @@
                 --
               }
             </h2>
-            <ion-badge class="delta">{{ vm.rateLabel }}</ion-badge>
+            <ion-badge class="delta">{{ rateLabel() }}</ion-badge>
             <div class="progress-track" aria-hidden="true">
-              @if (vm.goalType === 'Maintenance' && vm.maintPercent !== null) {
+              @if (goalType() === 'Maintenance' && maintPercent() !== null) {
                 <div class="maint-track">
                   <div class="maint-center-mark"></div>
                   <div
                     class="maint-indicator"
-                    [style.left.%]="vm.maintPercent"
-                    [class.warn]="vm.maintPercent <= 50 - 100 / 3 || vm.maintPercent >= 50 + 100 / 3"
-                    [class.danger]="vm.maintPercent <= 0 || vm.maintPercent >= 100"
+                    [style.left.%]="maintPercent()"
+                    [class.warn]="maintPercent()! <= 50 - 100 / 3 || maintPercent()! >= 50 + 100 / 3"
+                    [class.danger]="maintPercent()! <= 0 || maintPercent()! >= 100"
                   ></div>
                   <div class="maint-bounds">
-                    <span>{{ vm.maintRange ? '-' + vm.maintRange : '' }}</span>
-                    <span>{{ vm.maintRange ? '+' + vm.maintRange : '' }}</span>
+                    <span>{{ maintRange() ? '-' + maintRange() : '' }}</span>
+                    <span>{{ maintRange() ? '+' + maintRange() : '' }}</span>
                   </div>
                 </div>
-              } @else if (vm.schedulePercent !== null) {
+              } @else if (schedulePercent() !== null) {
                 <div class="maint-track">
                   <div class="maint-center-mark"></div>
                   <div
                     class="maint-indicator"
-                    [style.left.%]="vm.schedulePercent"
-                    [class.warn]="vm.schedulePercent <= 50 - 100 / 3 || vm.schedulePercent >= 50 + 100 / 3"
-                    [class.danger]="vm.schedulePercent <= 0 || vm.schedulePercent >= 100"
+                    [style.left.%]="schedulePercent()"
+                    [class.warn]="schedulePercent()! <= 50 - 100 / 3 || schedulePercent()! >= 50 + 100 / 3"
+                    [class.danger]="schedulePercent()! <= 0 || schedulePercent()! >= 100"
                   ></div>
                   <div class="maint-bounds">
                     <span>Behind</span>
@@ -68,24 +68,24 @@
                 </div>
               }
             </div>
-            @if (vm.goalType !== null) {
+            @if (goalType() !== null) {
               <div class="meta-row">
-                @if (vm.goalReached) {
+                @if (goalReached()) {
                   <p class="set-goal-prompt">Goal reached! <span class="set-goal-link" (click)="openSetGoal()">+ Set a new target</span></p>
                 } @else {
                   <span>
-                    Goal: {{ vm.goalWeight }}
+                    Goal: {{ goalWeight() }}
                     <!-- prettier-ignore -->
-                    @if (vm.progressPercent !== null) {
-                      · {{ vm.progressPercent }}%
-                      <span class="progress-ring" aria-hidden="true" [style.--pct]="vm.progressPercent + '%'"></span>
+                    @if (progressPercent() !== null) {
+                      · {{ progressPercent() }}%
+                      <span class="progress-ring" aria-hidden="true" [style.--pct]="progressPercent() + '%'"></span>
                     }
                   </span>
                   <span>
-                    @if (vm.goalType === 'Maintenance') {
-                      {{ vm.maintOffset !== null ? (vm.maintOffset.includes('-') ? '' : '+') + vm.maintOffset : 'No data' }}
-                    } @else if (vm.scheduleStatusLabel) {
-                      {{ vm.scheduleStatusLabel }}
+                    @if (goalType() === 'Maintenance') {
+                      {{ maintOffset() !== null ? (maintOffset()!.includes('-') ? '' : '+') + maintOffset() : 'No data' }}
+                    } @else if (scheduleStatusLabel(); as statusLabel) {
+                      {{ statusLabel }}
                     }
                   </span>
                 }
@@ -111,7 +111,7 @@
         </div>
         <ion-card class="recommendation-card">
           <ion-card-content>
-            <p>{{ vm.recommendation }}</p>
+            <p>{{ recommendation() }}</p>
           </ion-card-content>
         </ion-card>
       </section>
@@ -119,52 +119,52 @@
       <section class="list-group">
         <div class="list-group-label stats-label-row">
           <span>Statistics</span>
-          @if (vm.dataQuality; as quality) {
+          @if (dataQuality(); as quality) {
             <ion-badge class="data-quality-badge" [class.data-quality-high]="quality.level === 'high'">{{ quality.label }}</ion-badge>
           }
         </div>
         <div class="stats-grid">
-          @if (vm.goalType !== 'Maintenance') {
+          @if (goalType() !== 'Maintenance') {
             <ion-card class="stat-tile">
               <ion-icon name="trending-down-outline" aria-hidden="true"></ion-icon>
               <p class="label">Weekly rate</p>
-              <h4>{{ vm.bwPercentPerWeek ?? '--' }}</h4>
+              <h4>{{ bwPercentPerWeek() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
               <p class="label">Est. energy balance</p>
-              <h4>{{ vm.energyBalance ?? '--' }}</h4>
+              <h4>{{ energyBalance() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="flag-outline" aria-hidden="true"></ion-icon>
               <p class="label">Remaining</p>
-              <h4>{{ vm.remaining ?? '--' }}</h4>
+              <h4>{{ remaining() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="calendar-outline" aria-hidden="true"></ion-icon>
               <p class="label">Expected goal</p>
-              <h4>{{ vm.expectedGoalDate ?? '--' }}</h4>
+              <h4>{{ expectedGoalDate() ?? '--' }}</h4>
             </ion-card>
           } @else {
             <ion-card class="stat-tile">
               <ion-icon name="swap-vertical-outline" aria-hidden="true"></ion-icon>
               <p class="label">Weekly drift</p>
-              <h4>{{ vm.bwPercentPerWeek ?? '--' }}</h4>
+              <h4>{{ bwPercentPerWeek() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="flame-outline" aria-hidden="true"></ion-icon>
               <p class="label">Est. energy balance</p>
-              <h4>{{ vm.energyBalance ?? '--' }}</h4>
+              <h4>{{ energyBalance() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="pulse-outline" aria-hidden="true"></ion-icon>
               <p class="label">Stability</p>
-              <h4>{{ vm.stabilityLevel ?? '--' }}</h4>
+              <h4>{{ stabilityLevel() ?? '--' }}</h4>
             </ion-card>
             <ion-card class="stat-tile">
               <ion-icon name="shield-checkmark-outline" aria-hidden="true"></ion-icon>
               <p class="label">Maintained</p>
-              <h4>{{ vm.daysMaintained !== null ? vm.daysMaintained + ' days' : '--' }}</h4>
+              <h4>{{ daysMaintained() !== null ? daysMaintained() + ' days' : '--' }}</h4>
             </ion-card>
           }
         </div>
@@ -177,7 +177,7 @@
             <ion-icon slot="icon-only" name="information-circle-outline"></ion-icon>
           </ion-button>
         </div>
-        @if (vm.bmi; as bmi) {
+        @if (bmi(); as bmi) {
           <ion-card class="bmi-card">
             <ion-card-content>
               <div class="bmi-head">
