@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { IonContent, IonIcon, IonCard, IonCardContent, IonBadge, IonButton, ModalController } from '@ionic/angular';
 import { addIcons } from 'ionicons';
 import {
@@ -46,6 +46,7 @@ import { formatWeight, kgToUnit, roundWeightNum, unitToKg } from 'src/app/utils/
 import { todayLocalMidnightMs, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { ENERGY_PER_KG_KCAL, kcalToSteps, weeklyPctToDailyKcal } from 'src/app/constants/coaching.constants';
 import { StabilityLevel } from 'src/app/models/domain/stability-level.model';
+import { TelemetryService } from 'src/app/services/telemetry.service';
 
 interface DataQualityVm {
   label: string;
@@ -84,6 +85,7 @@ export class DashboardPage {
   private readonly databaseService = inject(DatabaseService);
   private readonly modalCtrl = inject(ModalController);
   private readonly logger = inject(LogService);
+  private readonly telemetry = inject(TelemetryService);
 
   private readonly rawTrend = computed(() => this.databaseService.latestEntry()?.trend ?? null);
   private readonly userSettings = this.databaseService.extendedSettings;
@@ -182,9 +184,9 @@ export class DashboardPage {
       : this.calculateExpectedGoalDate(this.rawTrend(), this.goalWeightValue(), this.displayRate(), this.goalReached()),
   );
   readonly daysMaintained = computed(() => this.maintenanceStreaks().daysMaintained);
-  readonly stabilityLevel = computed<StabilityLevel | null>(() =>
+  readonly stability = computed<{ ratio: number; level: StabilityLevel } | null>(() =>
     this.goalType() === 'Maintenance'
-      ? this.calculateStabilityLevel(this.entriesAfterGoalStart(), this.userSettings()?.coaching.noiseFloor ?? 0)
+      ? this.calculateStability(this.entriesAfterGoalStart(), this.userSettings()?.coaching.noiseFloor ?? 0)
       : null,
   );
   readonly goalReached = computed(() =>
@@ -200,7 +202,7 @@ export class DashboardPage {
       this.assessedRate(),
       this.activeGoal(),
       this.entriesAfterGoalStart(),
-      this.stabilityLevel(),
+      this.stability()?.level ?? null,
       this.userSettings(),
       this.scheduleProjectionState(),
       this.goalReached(),
@@ -224,6 +226,13 @@ export class DashboardPage {
       sparklesOutline,
       swapVerticalOutline,
       trendingDownOutline,
+    });
+
+    effect(() => {
+      const s = this.stability();
+      const settings = this.databaseService.extendedSettings();
+      if (!s || !settings) return;
+      this.telemetry.stabilityRatio(s.ratio, s.level, unitToKg(settings.coaching.noiseFloor, settings.weightUnit));
     });
   }
 
@@ -301,7 +310,7 @@ export class DashboardPage {
   /** Weekly rate (in user's unit) → approximate kcal/day. */
   private calculateEnergyBalance(weeklyRate: number | null, unit: WeightUnit): string | null {
     if (weeklyRate == null) return null;
-    const kcalPerUnit = ENERGY_PER_KG_KCAL / kgToUnit(1, unit); // works for kg and lb
+    const kcalPerUnit = ENERGY_PER_KG_KCAL / kgToUnit(1, unit);
     const kcal = Math.round((weeklyRate * kcalPerUnit) / 7 / 10) * 10;
     if (kcal === 0) return '≈ 0 kcal/day';
     return `${kcal > 0 ? '+' : '−'}${Math.abs(kcal)} kcal/day`;
@@ -405,7 +414,6 @@ export class DashboardPage {
   ): string | null {
     if (trendWeight == null || goalWeight == null || weeklyRate == null) return null;
     const remaining = goalWeight - trendWeight;
-    this.logger.debug('Calculating expected goal date: remaining:', remaining);
     if (goalReached) return 'Reached';
     if (this.isWithinPercentage(weeklyRate, trendWeight, 0.005)) return 'Stalled';
     if (Math.sign(remaining) !== Math.sign(weeklyRate)) return 'Off track';
@@ -422,7 +430,7 @@ export class DashboardPage {
     return goalDate.toLocaleDateString(undefined, opts);
   }
 
-  private calculateStabilityLevel(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): StabilityLevel | null {
+  private calculateStability(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): { ratio: number; level: StabilityLevel } | null {
     if (entriesAfterGoalStart.length < 2 || !this.hasMinRecentEntriesForMetrics(entriesAfterGoalStart) || noiseFloor <= 0) return null;
     const latestMs = entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs;
     const cutoffMs = latestMs - STABILITY_WINDOW_DAYS * 86400000;
@@ -443,10 +451,10 @@ export class DashboardPage {
     const sse = xs.reduce((s, x, i) => s + (ys[i] - (my + slope * (x - mx))) ** 2, 0);
     const ratio = Math.sqrt(sse / (n - 2)) / noiseFloor;
 
-    if (ratio <= STABILITY_RATIO_VERY_STABLE) return StabilityLevel.VERY_STABLE;
-    if (ratio <= STABILITY_RATIO_STABLE) return StabilityLevel.STABLE;
-    if (ratio <= STABILITY_RATIO_MODERATE) return StabilityLevel.MODERATE;
-    return StabilityLevel.FLUCTUATING;
+    if (ratio <= STABILITY_RATIO_VERY_STABLE) return { ratio, level: StabilityLevel.VERY_STABLE };
+    if (ratio <= STABILITY_RATIO_STABLE) return { ratio, level: StabilityLevel.STABLE };
+    if (ratio <= STABILITY_RATIO_MODERATE) return { ratio, level: StabilityLevel.MODERATE };
+    return { ratio, level: StabilityLevel.FLUCTUATING };
   }
 
   // Covers all data, but driven by rate quality, the most important part of data quality.
