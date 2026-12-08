@@ -78,7 +78,7 @@ export class LogWeightModalComponent implements OnInit, OnDestroy {
   readonly maxDate = todayLocalMidnightString();
   @Input() readonly formData = {
     existingEntryId: null as number | null,
-    weight: this.db.latestEntry()?.weight as number | null,
+    weight: this.db.latestEntry()?.weight ?? 70,
     selectedDate: todayLocalMidnightString(),
     notes: '',
   };
