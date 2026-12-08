@@ -575,6 +575,12 @@ ion-modal.ios {
     --height: fit-content;
     --border-radius: 16px;
   }
+
+  ion-header ion-toolbar ion-title {
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: -0.02em;
+  }
 }
 
 // ── Alerts ───────────────────────────────────────────────────────────────

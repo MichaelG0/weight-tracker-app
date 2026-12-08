@@ -1,20 +1,3 @@
-@use '../../components/profile-info-modal/profile-info-modal.component';
-
-ion-header ion-toolbar {
-  --background: var(--ion-color-step-100);
-  --border-width: 0;
-
-  ion-title {
-    font-weight: 800;
-    font-size: 1.1rem;
-    letter-spacing: -0.02em;
-  }
-}
-
-ion-content {
-  background: var(--ion-color-step-100);
-}
-
 .list-group {
   padding: 0;
 }
