@@ -14,7 +14,7 @@ import {
 import { DatabaseService } from 'src/app/services/db/database.service';
 import type { Experience } from 'src/app/models/domain/experience.model';
 
-export type ProfileInfoTopic = 'activity' | 'experience' | 'bmi' | 'trend';
+export type ProfileInfoTopic = 'activity' | 'experience' | 'bmi' | 'trend' | 'privacy';
 
 interface ActivityInfo {
   name: string;

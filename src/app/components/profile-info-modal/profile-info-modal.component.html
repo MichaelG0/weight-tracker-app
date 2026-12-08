@@ -8,6 +8,8 @@
       <ion-title>What is Weight Trend?</ion-title>
     } @else if (topic === 'bmi') {
       <ion-title>Body Mass Index</ion-title>
+    } @else if (topic === 'privacy') {
+      <ion-title>Privacy Policy</ion-title>
     }
   </ion-toolbar>
 </ion-header>
@@ -139,6 +141,168 @@
       <p class="info-footnote">
         Treat this card as one rough signal, not a diagnosis. For health concerns, talk to a doctor or other qualified professional.
       </p>
+    </div>
+  }
+
+  @if (topic === 'privacy') {
+    <div class="info-section">
+      <p class="info-intro">
+        <i><strong>Last updated:</strong> December 8, 2026</i>
+      </p>
+      <p class="info-intro">
+        <strong>[TODO app name]</strong> ("the app") is a personal weight and goal tracking application. This policy explains what data the
+        app handles and how.
+      </p>
+
+      <ion-card class="info-card">
+        <h3>1. Summary</h3>
+        <p>
+          The app is local-first. Your data is stored on your own device. There is no account or sign-up, and your data is not sold or used
+          for advertising. The only data that leaves your device is crash and error reports and, if you opt in, a daily anonymous usage
+          metric (section 4). Both can be controlled in Settings → Privacy.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>2. Data we handle</h3>
+        <p>All of this is stored locally in a database on your device:</p>
+        <ul class="info-stats">
+          <li><strong>Weight logs:</strong> dates, weights and optional notes.</li>
+          <li><strong>Profile (all optional):</strong> name, sex, birth date, height, activity level and experience level.</li>
+          <li><strong>Goals and progress:</strong> target weight and related settings.</li>
+          <li><strong>Preferences:</strong> theme and units (kg/lbs/st, cm/ft-in).</li>
+        </ul>
+        <p>
+          Health-related data is sensitive. We do not collect it on our servers. It stays on your device unless you choose to export or share
+          it.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>3. How data is used</h3>
+        <p>
+          Your data is used only inside the app, to show history, charts and progress and to calculate statistics. We don't use it for
+          profiling, advertising or marketing.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>4. Crash reports and usage metrics (Sentry)</h3>
+        <p>
+          The app uses Sentry to receive error and crash reports so we can fix bugs. You control this in
+          <strong>Settings → Privacy</strong>.
+        </p>
+        <ul class="info-stats">
+          <li>
+            <strong>Crash reports</strong> are on by default and can be switched off at any time. Reports may include the error message,
+            stack trace, device model, OS version, app version and a random technical identifier.
+          </li>
+          <li>
+            <strong>Anonymous usage metrics</strong> are off by default and sent only if you switch them on (and crash reports are on). At
+            most once a day, the app sends a number summarising how stable your weight readings are, together with a coarse level label and
+            your noise-floor setting in kg. It contains no dates, notes, name or individual weight entries, and is not linked to you.
+          </li>
+          <li>
+            We configure Sentry not to send personal identifiers (<code>sendDefaultPii</code> is off). We remove debug/log breadcrumbs, which
+            could contain weight values. We also strip user email and cookies from reports. Our Sentry project is set not to store IP
+            addresses.
+          </li>
+          <li>Performance tracing is disabled.</li>
+          <li>
+            Reports are processed by Sentry (Functional Software, Inc.), hosted in [TODO US/EU region], under its own privacy policy:
+            <a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a>.
+          </li>
+          <li>
+            Reports are not intended to contain your weight logs or profile data. Because they are produced automatically, we can't guarantee
+            they never contain incidental data.
+          </li>
+          <li>
+            Legal basis (EEA/UK users): our legitimate interest in keeping the app stable for crash reports, and your consent for usage
+            metrics. Switching a setting off stops further sending. Turning crash reports back on takes effect after you restart the app.
+          </li>
+        </ul>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>5. Sharing and transfers</h3>
+        <ul class="info-stats">
+          <li>We do not sell or rent your data.</li>
+          <li>
+            The only third-party service that receives data is Sentry (section 4). Sentry may process data in the US or other countries.
+          </li>
+          <li>
+            If you use <strong>Export (CSV)</strong> or the system <strong>Share</strong> sheet, the file goes where you send it. We don't
+            see it or control it after that.
+          </li>
+          <li>
+            The app requests Android's <code>INTERNET</code> permission only to send the reports in section 4. It has no ads, analytics SDKs
+            or user tracking.
+          </li>
+        </ul>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>6. Import and export</h3>
+        <ul class="info-stats">
+          <li><strong>Export</strong> creates a CSV file of your weight logs that you can save or share.</li>
+          <li><strong>Import</strong> reads a CSV file you select. The file is processed only on your device.</li>
+        </ul>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>7. Storage, security and retention</h3>
+        <p>
+          Data stays on your device in the app's private storage, protected by your device's security (screen lock, encryption, OS
+          sandboxing). We don't add separate encryption or a password.
+        </p>
+        <p>
+          Data is kept until you delete it, either with the in-app delete options (including deleting logs by date range) or by clearing the
+          app's data or uninstalling it.
+        </p>
+        <p>
+          We cannot recover your data if you lose your device or uninstall the app, because we don't hold a copy. Use Export to make backups.
+        </p>
+        <p>Crash reports are kept by Sentry for a limited period, according to our Sentry retention settings ([TODO e.g., 90 days]).</p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>8. Your rights</h3>
+        <p>
+          Because we hold no personal data on our servers, you can access, correct, export and delete everything yourself in the app.
+          Depending on where you live (for example GDPR or UK GDPR, CCPA/CPRA), you may also have the right to access, correct, delete,
+          restrict or object to processing of your data, to data portability, and to complain to a data protection authority. To ask about
+          any crash-report data, contact us at [TODO email]. We can only identify a report if you give us details such as app version, device and
+          the time of the error.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>9. Children</h3>
+        <p>
+          The app is not directed at children under 13 (or the minimum age in your country). We do not knowingly collect personal data from
+          children. Contact us if you believe a child has provided data and we will delete it.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>10. Not medical advice</h3>
+        <p>
+          The app shows weight statistics and trends for information only. It is not a medical device and does not give medical advice.
+          Consult a healthcare professional for health decisions.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>11. Changes to this policy</h3>
+        <p>
+          We may update this policy. The "Last updated" date will change, and we will describe material changes in the app or release notes.
+        </p>
+      </ion-card>
+
+      <ion-card class="info-card">
+        <h3>12. Contact</h3>
+        <p>[TODO email]</p>
+      </ion-card>
     </div>
   }
 </ion-content>

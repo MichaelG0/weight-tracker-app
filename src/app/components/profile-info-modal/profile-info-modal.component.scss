@@ -29,6 +29,10 @@
     font-weight: 800;
     letter-spacing: -0.01em;
     color: var(--ion-text-color);
+
+    & + *:not(.info-subtitle) {
+      margin-top: 12px;
+    }
   }
 
   .info-subtitle {

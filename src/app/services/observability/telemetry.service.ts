@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import * as SentryAngular from '@sentry/angular';
 import { environment } from 'src/environments/environment';
+import { isCrashReportingEnabled, isUsageMetricsEnabled } from 'src/app/utils/telemetry-consent.util';
 
 const SENT_KEY = 'telemetry:stability-ratio-day';
 
@@ -8,6 +9,7 @@ const SENT_KEY = 'telemetry:stability-ratio-day';
 export class TelemetryService {
   stabilityRatio(ratio: number, level: string, noiseFloorKg: number): void {
     if (!environment.production) return; // Sentry is disabled outside production anyway
+    if (!isCrashReportingEnabled() || !isUsageMetricsEnabled()) return;
     const today = new Date().toISOString().slice(0, 10);
     try {
       if (localStorage.getItem(SENT_KEY) === today) return;

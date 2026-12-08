@@ -1,5 +1,13 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import * as Sentry from '@sentry/capacitor';
 import {
+  isCrashReportingEnabled,
+  isUsageMetricsEnabled,
+  setCrashReportingEnabled,
+  setUsageMetricsEnabled,
+} from 'src/app/utils/telemetry-consent.util';
+import {
+  IonToggle,
   IonHeader,
   IonToolbar,
   IonTitle,
@@ -47,6 +55,9 @@ import {
   trashOutline,
   sunnyOutline,
   phonePortraitOutline,
+  shieldCheckmarkOutline,
+  bugOutline,
+  statsChartOutline,
 } from 'ionicons/icons';
 import { Capacitor } from '@capacitor/core';
 import { Directory, Encoding, Filesystem } from '@capacitor/filesystem';
@@ -76,6 +87,7 @@ import { RouterLink } from '@angular/router';
     IonLabel,
     IonSegment,
     IonSegmentButton,
+    IonToggle,
     IonIcon,
     IonModal,
     IonDatetime,
@@ -100,7 +112,8 @@ export class SettingsPage {
 
   readonly themePreference = this.themeService.themePreference;
   readonly settings = this.db.settings;
-
+  readonly crashReports = signal(isCrashReportingEnabled());
+  readonly usageMetrics = signal(isUsageMetricsEnabled());
   readonly activityLevels: ActivityLevel[] = ['Sedentary', 'Lightly Active', 'Moderately Active', 'Very Active', 'Extra Active'];
   readonly experienceLevels: Experience[] = ['Beginner', 'Intermediate', 'Advanced'];
   readonly maxBirthDate = todayLocalMidnightString();
@@ -124,6 +137,9 @@ export class SettingsPage {
       trashOutline,
       sunnyOutline,
       phonePortraitOutline,
+      shieldCheckmarkOutline,
+      bugOutline,
+      statsChartOutline,
     });
   }
 
@@ -151,6 +167,25 @@ export class SettingsPage {
   onBirthDateChange(event: CustomEvent): void {
     const value = event.detail.value;
     this.saveSettings({ birthDate: typeof value === 'string' ? value.substring(0, 10) : '' });
+  }
+
+  onCrashReportsChange(event: CustomEvent): void {
+    const enabled = !!event.detail.checked;
+
+    if (enabled === this.crashReports()) return;
+
+    this.crashReports.set(enabled);
+    setCrashReportingEnabled(enabled);
+
+    if (!enabled) {
+      void Sentry.close();
+    }
+  }
+
+  onUsageMetricsChange(event: CustomEvent): void {
+    const enabled = !!event.detail.checked;
+    this.usageMetrics.set(enabled);
+    setUsageMetricsEnabled(enabled);
   }
 
   async editName(): Promise<void> {

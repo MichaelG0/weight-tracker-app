@@ -11,11 +11,12 @@ import { Capacitor } from '@capacitor/core';
 import { ErrorHandler, provideAppInitializer, inject } from '@angular/core';
 import { DatabaseService } from './app/services/db/database.service';
 import { environment } from './environments/environment';
+import { isCrashReportingEnabled } from './app/utils/telemetry-consent.util';
 
 Sentry.init(
   {
     dsn: environment.sentryDsn,
-    enabled: environment.production,      // no events from dev builds
+    enabled: environment.production && isCrashReportingEnabled(), // no events from dev builds or opted-out users
     environment: environment.production ? 'production' : 'development',
     integrations: [SentryAngular.captureConsoleIntegration({ levels: ['error'] })],
     release: 'my-app@1.2.3',              // must match what you use when uploading source maps
@@ -30,6 +31,7 @@ Sentry.init(
       return breadcrumb;
     },
     beforeSend(event) {
+      if (!isCrashReportingEnabled()) return null;
       // last chance to scrub anything sensitive
       delete event.user?.email;
       delete event.request?.cookies;

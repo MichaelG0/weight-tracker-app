@@ -179,5 +179,34 @@
         </ion-item>
       </ion-list>
     </section>
+
+    <section class="list-group privacy-list-group">
+      <p class="list-group-label">Privacy</p>
+      <ion-list lines="none">
+        <ion-item class="list-group-item">
+          <div class="icon-wrap" slot="start">
+            <ion-icon name="bug-outline"></ion-icon>
+          </div>
+          <ion-toggle [checked]="crashReports()" (ionChange)="onCrashReportsChange($event)">Send crash reports</ion-toggle>
+        </ion-item>
+        <ion-item class="list-group-item">
+          <div class="icon-wrap" slot="start">
+            <ion-icon name="stats-chart-outline"></ion-icon>
+          </div>
+          <ion-toggle [checked]="usageMetrics()" [disabled]="!crashReports()" (ionChange)="onUsageMetricsChange($event)">
+            Share anonymous usage metrics
+            <small class="toggle-note">
+              Help us make the app better. :) It's off unless you turn it on, and it never includes your weight data.
+            </small>
+          </ion-toggle>
+        </ion-item>
+        <ion-item class="list-group-item" button (click)="showInfo('privacy')">
+          <div class="icon-wrap" slot="start">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+          </div>
+          <ion-label>Privacy policy</ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
   </div>
 </ion-content>

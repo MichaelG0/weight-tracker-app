@@ -22,6 +22,15 @@ ion-segment.theme-segment {
   }
 }
 
+.toggle-note {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  white-space: normal;
+  color: var(--ion-text-color-step-500);
+}
+
 .chip-group {
   display: flex;
   gap: 14px;
