@@ -24,7 +24,7 @@ import { GoalType } from 'src/app/models/domain/goal-type.model';
 import { GoalDB } from 'src/app/models/entities/goal.entity';
 import { UserSettingsExtended } from 'src/app/models/domain/user-settings-extended.model';
 import { WeightUnit } from 'src/app/models/domain/weight-unit.model';
-import { goalRatePct } from 'src/app/utils/goal-rate.util';
+import { goalRatePctRounded } from 'src/app/utils/goal-rate.util';
 import { PureFnPipe } from 'src/app/pipes/pure-fn.pipe';
 import { WeightPickerModalComponent } from 'src/app/components/weight-picker-modal/weight-picker-modal.component';
 import { RatePickerModalComponent } from 'src/app/components/rate-picker-modal/rate-picker-modal.component';
@@ -92,24 +92,23 @@ export class SetGoalModalComponent implements OnInit {
       this.formData.startDate = this.goal.startDate.substring(0, 10);
       this.formData.endDate = this.goal.goalDate.substring(0, 10);
       this.formData.type = this.goal.type;
-
-      const ratePct = goalRatePct(this.goal);
-      if (ratePct != null) {
-        this.weeklyRate = parseFloat(ratePct.toFixed(2));
-      }
+      this.weeklyRate = goalRatePctRounded(this.goal) ?? this.weeklyRate;
     } else {
-      this.refreshStartDate();
-      this.refreshStartWeight();
+      this.initStartDate();
+      this.initStartWeight();
+      this.initTargetWeight();
       this.weeklyRate = this.minimumRecommendedRate(this.formData.type);
+      this.initEndDate();
     }
   }
 
-  refreshStartWeight(): void {
+  // ── Init Private Methods ───────────────────────────────────────────────────────
+
+  private initStartWeight(): void {
     this.formData.startWeight = this.db.trendOnOrBefore(this.formData.startDate) ?? 0;
-    this.onStartWeightChange();
   }
 
-  refreshStartDate(): void {
+  private initStartDate(): void {
     const today = todayLocalMidnightString();
     const todayForForm = today.substring(0, 10);
 
@@ -122,9 +121,47 @@ export class SetGoalModalComponent implements OnInit {
     const sorted = [...this.db.goals()].sort((a, b) => a.goalDate.localeCompare(b.goalDate));
     const lastEnd = sorted[sorted.length - 1].goalDate.substring(0, 10);
     this.formData.startDate = lastEnd > today ? lastEnd : todayForForm;
-
-    this.recalculateEndDate();
   }
+
+  private initTargetWeight(): void {
+    if (this.formData.startWeight && this.formData.type === 'Weight Loss') {
+      this.formData.weight = this.formData.startWeight - 6;
+    } else if (this.formData.startWeight && this.formData.type === 'Weight Gain') {
+      this.formData.weight = this.formData.startWeight + 6;
+    } else if (this.formData.type === 'Maintenance') {
+      this.formData.weight = this.formData.startWeight;
+    }
+  }
+
+  private initEndDate(): void {
+    if (this.useCustomEndDate || this.formData.type === 'Maintenance') return;
+    if (!this.weeklyRate || !this.formData.startWeight || !this.formData.weight || !this.formData.startDate) return;
+    if (this.weeklyRate <= 0) return;
+
+    const totalChange = Math.abs(this.formData.weight - this.formData.startWeight);
+    const weeklyChange = this.formData.startWeight * (this.weeklyRate / 100);
+    const weeks = totalChange / weeklyChange;
+    const days = Math.ceil(weeks * 7);
+
+    const normalizedDateStr = this.formData.startDate + 'T00:00:00'; // Must be in this format for Date constructor to treat it as local time
+    const start = new Date(normalizedDateStr);
+    start.setDate(start.getDate() + days);
+    this.formData.endDate = toLocalMidnightString(start).substring(0, 10);
+  }
+
+  // ── Refresh Buttons ───────────────────────────────────────────────────────
+
+  refreshStartWeight(): void {
+    this.initStartWeight();
+    this.onStartWeightChange();
+  }
+
+  refreshStartDate(): void {
+    this.initStartDate();
+    this.initEndDate();
+  }
+
+  // ── Input Change Handlers ───────────────────────────────────────────────────────
 
   selectGoalType(type: GoalType): void {
     this.formData.type = type;
@@ -132,20 +169,38 @@ export class SetGoalModalComponent implements OnInit {
   }
 
   private onGoalTypeChange(): void {
-    if (this.formData.type === 'Maintenance') {
-      this.formData.weight = this.formData.startWeight;
-    } else if (!this.goal) {
+    this.initTargetWeight();
+
+    if ((!this.goal || this.goal?.type === 'Maintenance') && this.formData.type !== 'Maintenance') {
       this.weeklyRate = this.minimumRecommendedRate(this.formData.type);
     }
-    this.recalculateEndDate();
+
+    this.initEndDate();
   }
 
   onStartWeightChange(): void {
     if (this.formData.type === 'Maintenance') {
       this.formData.weight = this.formData.startWeight;
     }
-    this.recalculateEndDate();
+    this.initEndDate();
   }
+
+  onStartDateChange(event: CustomEvent): void {
+    this.formData.startDate = event.detail.value;
+    this.initEndDate();
+  }
+
+  onEndDateChange(event: CustomEvent): void {
+    this.formData.endDate = event.detail.value;
+  }
+
+  onCustomEndDateToggle(): void {
+    if (!this.useCustomEndDate) {
+      this.initEndDate();
+    }
+  }
+
+  // ── Picker Modals Openers ───────────────────────────────────────────────────────
 
   async openWeightPicker(field: 'startWeight' | 'weight'): Promise<void> {
     const modal = await this.modalCtrl.create({
@@ -162,7 +217,7 @@ export class SetGoalModalComponent implements OnInit {
     if (field === 'startWeight') {
       this.onStartWeightChange();
     } else {
-      this.recalculateEndDate();
+      this.initEndDate();
     }
     this.cdr.markForCheck();
   }
@@ -179,40 +234,11 @@ export class SetGoalModalComponent implements OnInit {
     if (role !== 'confirm' || data == null) return;
 
     this.weeklyRate = data;
-    this.recalculateEndDate();
+    this.initEndDate();
     this.cdr.markForCheck();
   }
 
-  onStartDateChange(event: CustomEvent): void {
-    this.formData.startDate = event.detail.value;
-    this.recalculateEndDate();
-  }
-
-  onEndDateChange(event: CustomEvent): void {
-    this.formData.endDate = event.detail.value;
-  }
-
-  onCustomEndDateToggle(): void {
-    if (!this.useCustomEndDate) {
-      this.recalculateEndDate();
-    }
-  }
-
-  recalculateEndDate(): void {
-    if (this.useCustomEndDate || this.formData.type === 'Maintenance') return;
-    if (!this.weeklyRate || !this.formData.startWeight || !this.formData.weight || !this.formData.startDate) return;
-    if (this.weeklyRate <= 0) return;
-
-    const totalChange = Math.abs(this.formData.weight - this.formData.startWeight);
-    const weeklyChange = this.formData.startWeight * (this.weeklyRate / 100);
-    const weeks = totalChange / weeklyChange;
-    const days = Math.ceil(weeks * 7);
-
-    const normalizedDateStr = this.formData.startDate + 'T00:00:00'; // Must be in this format for Date constructor to treat it as local time
-    const start = new Date(normalizedDateStr);
-    start.setDate(start.getDate() + days);
-    this.formData.endDate = toLocalMidnightString(start).substring(0, 10);
-  }
+  // ── Submit Handler ───────────────────────────────────────────────────────
 
   submit(): void {
     if (
@@ -243,10 +269,7 @@ export class SetGoalModalComponent implements OnInit {
     };
 
     const excludeId = this.isEditing && this.goal ? this.goal.id : undefined;
-    const save$ =
-      excludeId !== undefined
-        ? this.db.updateGoal({ id: excludeId, ...result })
-        : this.db.addGoal(result);
+    const save$ = excludeId !== undefined ? this.db.updateGoal({ id: excludeId, ...result }) : this.db.addGoal(result);
 
     this.db
       .trimOverlappingGoals(this.formData.startDate, this.formData.endDate, excludeId)
