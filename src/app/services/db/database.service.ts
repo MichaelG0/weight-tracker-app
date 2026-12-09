@@ -106,7 +106,6 @@ export class DatabaseService {
     map(settings => {
       if (!settings) return null;
       const converted: UserSettings = {
-        name: settings.name,
         birthDate: settings.birth_date,
         gender: settings.gender,
         heightCm: settings.height_cm,
@@ -369,10 +368,9 @@ export class DatabaseService {
     return this.whenReady(() =>
       from(
         this.db.run(
-          `INSERT INTO user_settings (user_id, name, birth_date, gender, height_cm, weight_unit, height_unit, activity_level, experience)
-             VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?)
+          `INSERT INTO user_settings (user_id, birth_date, gender, height_cm, weight_unit, height_unit, activity_level, experience)
+             VALUES (1, ?, ?, ?, ?, ?, ?, ?)
            ON CONFLICT(user_id) DO UPDATE SET
-             name           = excluded.name,
              birth_date     = excluded.birth_date,
              gender         = excluded.gender,
              height_cm      = excluded.height_cm,
@@ -381,7 +379,6 @@ export class DatabaseService {
              activity_level = excluded.activity_level,
              experience     = excluded.experience`,
           [
-            settings.name ?? null,
             settings.birth_date ?? null,
             settings.gender ?? null,
             heightCm,

@@ -8,9 +8,9 @@ export class MockDataService {
   async seed(db: SQLiteDBConnection): Promise<void> {
     await db.run(
       `UPDATE user_settings
-          SET name = ?, birth_date = ?, experience = ?, weight_unit = ?, height_cm = ?
+          SET birth_date = ?, experience = ?, weight_unit = ?, height_cm = ?
         WHERE user_id = 1`,
-      ['Michael', '1994-08-19', 'Advanced', 'kg', 178],
+      ['1994-08-19', 'Advanced', 'kg', 178],
     );
 
     const mockGoals: Omit<GoalDB, 'id'>[] = [

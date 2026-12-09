@@ -6,7 +6,6 @@ import { WeightUnit } from '../domain/weight-unit.model';
 
 export interface UserSettingsDB {
   user_id: number;
-  name?: string;
   birth_date?: string; // YYYY-MM-DD
   gender?: string;
   height_cm?: number;

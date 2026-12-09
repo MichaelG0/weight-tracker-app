@@ -8,7 +8,6 @@ export const MIGRATIONS = `
 
   CREATE TABLE IF NOT EXISTS user_settings (
     user_id        INTEGER PRIMARY KEY,
-    name           TEXT,
     birth_date     TEXT,
     gender         TEXT,
     height_cm      REAL,

@@ -5,7 +5,6 @@ import { HeightUnit } from './height-unit.model';
 import { WeightUnit } from './weight-unit.model';
 
 export interface UserSettings {
-  name?: string;
   birthDate?: string; // YYYY-MM-DD
   gender?: string;
   heightCm?: number;

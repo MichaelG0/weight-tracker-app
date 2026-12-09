@@ -25,7 +25,6 @@ import {
   IonRouterLink,
   IonSegment,
   IonSegmentButton,
-  AlertController,
   ModalController,
   ToastController,
 } from '@ionic/angular';
@@ -38,7 +37,6 @@ import { WeightUnit } from '../../../models/domain/weight-unit.model';
 import { HeightUnit } from '../../../models/domain/height-unit.model';
 import { addIcons } from 'ionicons';
 import {
-  personOutline,
   moonOutline,
   maleFemaleOutline,
   calendarOutline,
@@ -107,7 +105,6 @@ export class SettingsPage {
   private themeService = inject(CssThemeService);
   private db = inject(DatabaseService);
   private modalCtrl = inject(ModalController);
-  private alertCtrl = inject(AlertController);
   private toastCtrl = inject(ToastController);
 
   readonly themePreference = this.themeService.themePreference;
@@ -120,7 +117,6 @@ export class SettingsPage {
 
   constructor() {
     addIcons({
-      personOutline,
       moonOutline,
       maleFemaleOutline,
       calendarOutline,
@@ -151,7 +147,6 @@ export class SettingsPage {
     const s = { ...this.settings(), ...patch };
     this.db
       .saveSettings({
-        name: s.name || undefined,
         birth_date: s.birthDate || undefined,
         gender: s.gender || undefined,
         height_cm: s.heightCm || undefined,
@@ -186,23 +181,6 @@ export class SettingsPage {
     const enabled = !!event.detail.checked;
     this.usageMetrics.set(enabled);
     setUsageMetricsEnabled(enabled);
-  }
-
-  async editName(): Promise<void> {
-    const alert = await this.alertCtrl.create({
-      header: 'Name',
-      inputs: [{ name: 'name', type: 'text', placeholder: 'Enter your name', value: this.settings()?.name ?? '' }],
-      buttons: [
-        { text: 'Cancel', role: 'cancel' },
-        {
-          text: 'Done',
-          handler: (data: { name?: string }) => {
-            this.saveSettings({ name: (data.name ?? '').trim() });
-          },
-        },
-      ],
-    });
-    await alert.present();
   }
 
   async openHeightPicker(): Promise<void> {
