@@ -1,6 +1,6 @@
 # Android Release Guide
 
-This guide covers building an Android APK or App Bundle for Weight Tracker.
+This guide covers building an Android APK or App Bundle for WeightPhase.
 
 ## 1. Set the app version
 
@@ -22,7 +22,7 @@ npx cap sync android
 ## 3. Create a signing keystore (first release only)
 
 ```bash
-keytool -genkeypair -v -keystore C:/path/outside/repo/weight-tracker-release.jks -alias weight-tracker -keyalg RSA -keysize 2048 -validity 10000
+keytool -genkeypair -v -keystore C:/path/outside/repo/weight-phase-release.jks -alias weight-phase -keyalg RSA -keysize 2048 -validity 10000
 ```
 
 Keep the keystore and its passwords outside the repository. Losing the keystore means you can't publish updates to the same app listing.
@@ -32,9 +32,9 @@ Keep the keystore and its passwords outside the repository. Losing the keystore 
 Add the passwords to `~/.gradle/gradle.properties` (not the project):
 
 ```properties
-RELEASE_STORE_FILE=C:/path/outside/repo/weight-tracker-release.jks
+RELEASE_STORE_FILE=C:/path/outside/repo/weight-phase-release.jks
 RELEASE_STORE_PASSWORD=your-store-password
-RELEASE_KEY_ALIAS=weight-tracker
+RELEASE_KEY_ALIAS=weight-phase
 RELEASE_KEY_PASSWORD=your-key-password
 ```
 

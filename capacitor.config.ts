@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.michaelguarino.weighttracker',
-  appName: 'weight-tracker',
+  appId: 'com.michaelguarino.weightphase',
+  appName: 'WeightPhase',
   webDir: 'www'
 };
 

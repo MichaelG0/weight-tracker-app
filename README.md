@@ -1,18 +1,18 @@
-# Weight Tracker
+# WeightPhase
 
 A cross-platform weight and goal tracking application built with modern Angular, Ionic and Capacitor.
 
-Weight Tracker is designed around more than simply recording scale readings. It stores weight history locally, calculates a smoothed weight trend, tracks goals and provides progress analytics to help distinguish meaningful changes from normal day-to-day fluctuations.
+WeightPhase is designed around more than simply recording scale readings. It stores weight history locally, calculates a smoothed weight trend, tracks goals and provides progress analytics to help distinguish meaningful changes from normal day-to-day fluctuations.
 
 The project also serves as an exploration of modern Angular architecture, reactive state management, local-first persistence and mobile-oriented UI development.
 
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" width="220" alt="Weight Tracker dashboard">
-  <img src="docs/screenshots/progress.png" width="220" alt="Weight Tracker progress chart">
-  <img src="docs/screenshots/history.png" width="220" alt="Weight Tracker history">
-  <img src="docs/screenshots/settings.png" width="220" alt="Weight Tracker settings">
+  <img src="docs/screenshots/dashboard.png" width="220" alt="WeightPhase dashboard">
+  <img src="docs/screenshots/progress.png" width="220" alt="WeightPhase progress chart">
+  <img src="docs/screenshots/history.png" width="220" alt="WeightPhase history">
+  <img src="docs/screenshots/settings.png" width="220" alt="WeightPhase settings">
 </p>
 
 ## Features
@@ -83,7 +83,7 @@ The goal is to keep application state predictable and reactive while minimizing 
 
 ## Local-First Data Architecture
 
-Weight Tracker stores its data locally using SQLite rather than requiring a remote backend.
+WeightPhase stores its data locally using SQLite rather than requiring a remote backend.
 
 The application maintains separate reactive collections for:
 
@@ -227,7 +227,7 @@ The project focuses on four areas:
 
 ## Disclaimer
 
-Weight Tracker is a personal software project intended for tracking and visualizing user-entered data. It is not intended to provide medical advice.
+WeightPhase is a personal software project intended for tracking and visualizing user-entered data. It is not intended to provide medical advice.
 
 ## Author
 

@@ -1,4 +1,4 @@
-package com.michaelguarino.weighttracker;
+package com.michaelguarino.weightphase;
 
 import android.os.Bundle;
 import android.view.View;
