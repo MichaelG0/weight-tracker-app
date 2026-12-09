@@ -12,6 +12,7 @@ import { DatabaseService } from './app/services/db/database.service';
 import { environment } from './environments/environment';
 import { isCrashReportingEnabled } from './app/utils/telemetry-consent.util';
 import { hideStartupSplash } from './app/utils/startup-splash.util';
+import { navigationAnimation } from './app/utils/navigation-animation.util';
 
 Sentry.init(
   {
@@ -66,7 +67,7 @@ bootstrapApplication(AppComponent, {
         logErrors: false, // turned off so errors aren't reported twice (captureException + captureConsoleIntegration)
       }),
     },
-    provideIonicAngular(),
+    provideIonicAngular({ navAnimation: navigationAnimation }),
     provideRouter(routes, withPreloading(PreloadAllModules)),
     provideAppInitializer(() => {
       const dbService = inject(DatabaseService);
