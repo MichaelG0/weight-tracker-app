@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Weight Tracker app icon</title>
+  <desc id="desc">A white upward-trending line with a circular endpoint on a teal background.</desc>
+  <rect width="1024" height="1024" fill="#33998a"/>
+  <path d="M256 704L424 520L576 584L784 352" fill="none" stroke="#fff" stroke-width="112" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="784" cy="352" r="60" fill="#fff"/>
+</svg>
