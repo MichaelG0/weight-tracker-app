@@ -4,7 +4,6 @@ import { IonicRouteStrategy, provideIonicAngular } from '@ionic/angular';
 import { defineCustomElements as jeepSqlite } from 'jeep-sqlite/loader';
 import * as Sentry from '@sentry/capacitor';
 import * as SentryAngular from '@sentry/angular';
-
 import { routes } from './app/app.routes';
 import { AppComponent } from './app/app.component';
 import { Capacitor } from '@capacitor/core';
@@ -12,6 +11,7 @@ import { ErrorHandler, provideAppInitializer, inject } from '@angular/core';
 import { DatabaseService } from './app/services/db/database.service';
 import { environment } from './environments/environment';
 import { isCrashReportingEnabled } from './app/utils/telemetry-consent.util';
+import { hideStartupSplash } from './app/utils/startup-splash.util';
 
 Sentry.init(
   {
@@ -73,4 +73,4 @@ bootstrapApplication(AppComponent, {
       return dbService.initializePlugin();
     }),
   ],
-});
+}).then(hideStartupSplash);

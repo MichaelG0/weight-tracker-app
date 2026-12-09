@@ -17,9 +17,49 @@
   <!-- add to homescreen for ios -->
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+
+  <!-- prettier-ignore -->
+  <style>
+    #startup-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f8fafc;
+      opacity: 1;
+      will-change: opacity;
+      transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @media (prefers-color-scheme: dark) {
+      #startup-splash { background: #0b1220; }
+    }
+    #startup-splash.hide { opacity: 0; pointer-events: none; }
+    .splash-logo {
+      font: 800 1.8rem 'Manrope', 'Segoe UI', sans-serif;
+      color: #33998a;
+      letter-spacing: -0.02em;
+      will-change: opacity, transform;
+      animation:
+        splash-in 0.6s ease-out both,
+        splash-pulse 1.2s ease-in-out 2.4s infinite alternate;
+    }
+    @keyframes splash-in {
+      from { opacity: 0; transform: translateY(8px) scale(0.96); }
+      to   { opacity: 1; transform: none; }
+    }
+    @keyframes splash-pulse {
+      from { opacity: 0.6; }
+      to   { opacity: 1; }
+    }
+  </style>
 </head>
 
 <body>
+  <div id="startup-splash">
+    <span class="splash-logo">WeightPhase</span>
+  </div>
   <app-root></app-root>
 </body>
 
