@@ -72,6 +72,22 @@ ion-router-outlet[aria-hidden='true'] ion-content::part(scroll) {
   overflow: hidden;
 }
 
+// ── Hide Scrollbars App Wide ────────────────────────────────────────────────────────
+
+*,
+*::before,
+*::after {
+  scrollbar-width: none !important;
+}
+
+*::-webkit-scrollbar {
+  display: none !important;
+}
+
+ion-content::part(scroll) {
+  scrollbar-width: none;
+}
+
 // ── Ion Button ────────────────────────────────────────────────────────
 
 ion-button {
