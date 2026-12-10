@@ -1,8 +1,10 @@
 import { AnimationBuilder, createAnimation, iosTransitionAnimation } from '@ionic/angular';
-import { getIonPageElement } from '@ionic/core';
+import { getIonPageElement, mdTransitionAnimation } from '@ionic/core';
 
+// prettier-ignore
 export const navigationAnimation: AnimationBuilder = (baseEl, options) => {
-  const transition = iosTransitionAnimation(baseEl, options);
+  const transition =
+    options.mode === 'ios' ? iosTransitionAnimation(baseEl, options) : mdTransitionAnimation(baseEl, options);
 
   if (!options.leavingEl) {
     return transition;
