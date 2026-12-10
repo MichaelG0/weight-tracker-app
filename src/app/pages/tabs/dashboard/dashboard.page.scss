@@ -83,33 +83,33 @@
     margin: 6px 0 14px;
 
     .maint-track {
-      background: var(--ion-background-color-shallow);
+      background: rgba(var(--ion-color-primary-rgb), 0.3);
       border-radius: 999px;
-      height: 7px;
+      height: 9px;
       position: relative;
       width: 100%;
       margin: 20px 0 9px;
 
       .maint-center-mark {
         position: absolute;
-        top: -4px;
+        top: 50%;
         left: 50%;
         width: 2px;
-        height: 15px;
+        height: 17px;
         border-radius: 2px;
         background: var(--ion-text-color-step-350);
-        transform: translateX(-50%);
+        transform: translate(-50%, -50%);
       }
 
       .maint-indicator {
         position: absolute;
-        top: -5px;
-        width: 17px;
-        height: 17px;
+        top: 50%;
+        width: 19px;
+        height: 19px;
         border-radius: 50%;
         background: var(--ion-color-primary);
         box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
-        transform: translateX(-50%);
+        transform: translate(-50%, -50%);
         transition:
           left 0.3s ease,
           background 0.3s ease;
@@ -161,7 +161,7 @@
       height: 11px;
       margin-left: 6px;
       border-radius: 50%;
-      background: conic-gradient(var(--ion-color-primary) var(--pct, 0%), var(--ion-color-step-200) 0);
+      background: conic-gradient(var(--ion-color-primary) var(--pct, 0%), rgba(var(--ion-color-primary-rgb), 0.3) 0);
     }
   }
 
