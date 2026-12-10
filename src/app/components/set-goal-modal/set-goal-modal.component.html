@@ -86,7 +86,7 @@
 
               @if (formData.type | pureFn: getRecommendedRateText : extendedSettings(); as recommendation) {
                 <div class="rate-badge">
-                  <ion-icon name="sparkles-outline"></ion-icon>
+                  <ion-icon name="bulb-outline" aria-label="hint"></ion-icon>
                   <span>{{ recommendation }}</span>
                 </div>
               }

@@ -4,6 +4,7 @@ import { IonContent, IonIcon, IonCard, IonCardContent, IonBadge, IonButton, Moda
 import { addIcons } from 'ionicons';
 import {
   addOutline,
+  bulbOutline,
   calendarOutline,
   flagOutline,
   flameOutline,
@@ -11,7 +12,6 @@ import {
   pulseOutline,
   scaleOutline,
   shieldCheckmarkOutline,
-  sparklesOutline,
   swapVerticalOutline,
   trendingDownOutline,
 } from 'ionicons/icons';
@@ -223,7 +223,7 @@ export class DashboardPage {
       pulseOutline,
       scaleOutline,
       shieldCheckmarkOutline,
-      sparklesOutline,
+      bulbOutline,
       swapVerticalOutline,
       trendingDownOutline,
     });

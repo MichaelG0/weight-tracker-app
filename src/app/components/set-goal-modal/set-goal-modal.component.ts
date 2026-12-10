@@ -17,7 +17,7 @@ import {
   ModalController,
 } from '@ionic/angular';
 import { addIcons } from 'ionicons';
-import { closeOutline, refreshOutline, sparklesOutline } from 'ionicons/icons';
+import { bulbOutline, closeOutline, refreshOutline } from 'ionicons/icons';
 import { DatabaseService } from 'src/app/services/db/database.service';
 import { Goal } from 'src/app/models/domain/goal.model';
 import { GoalType } from 'src/app/models/domain/goal-type.model';
@@ -81,7 +81,7 @@ export class SetGoalModalComponent implements OnInit {
   };
 
   constructor() {
-    addIcons({ closeOutline, refreshOutline, sparklesOutline });
+    addIcons({ closeOutline, refreshOutline, bulbOutline });
   }
 
   ngOnInit(): void {
