@@ -99,8 +99,8 @@ describe('DashboardPage', () => {
       expect(message).toContain('Weight is trending up while in a loss phase');
     });
 
-    it('does not call a sub-SE fall backwards progress during weight gain', () => {
-      const message = recommendation('Weight Gain', {
+    it('does not call a sub-SE fall backwards progress during lean gain', () => {
+      const message = recommendation('Lean Gain', {
         state: 'falling',
         pctPerWeek: -0.05,
         sePct: 0.1,
@@ -112,8 +112,8 @@ describe('DashboardPage', () => {
       expect(message).toContain('Weight is flat');
     });
 
-    it('still calls a beyond-SE fall backwards progress during weight gain', () => {
-      const message = recommendation('Weight Gain', {
+    it('still calls a beyond-SE fall backwards progress during lean gain', () => {
+      const message = recommendation('Lean Gain', {
         state: 'falling',
         pctPerWeek: -0.2,
         sePct: 0.1,

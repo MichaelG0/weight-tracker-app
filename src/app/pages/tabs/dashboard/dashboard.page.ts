@@ -103,7 +103,7 @@ export class DashboardPage {
   });
   private readonly assessedRate = computed(() =>
     assessRate(this.estimatedRate(), this.rawTrend(), {
-      fixedThresholdPct: this.goalType() === 'Weight Loss' || this.goalType() === 'Weight Gain' ? RATE_GOAL_FLAT_PCT : null,
+      fixedThresholdPct: this.goalType() === 'Weight Loss' || this.goalType() === 'Lean Gain' ? RATE_GOAL_FLAT_PCT : null,
       resolvePct: this.activeGoalRatePct(),
     }),
   );
@@ -488,7 +488,7 @@ export class DashboardPage {
     const { goalWeight, type: goalType } = activeGoal;
     return (
       goalWeight != null &&
-      ((goalType === 'Weight Loss' && trendValue <= goalWeight) || (goalType === 'Weight Gain' && trendValue >= goalWeight))
+      ((goalType === 'Weight Loss' && trendValue <= goalWeight) || (goalType === 'Lean Gain' && trendValue >= goalWeight))
     );
   }
 
@@ -543,7 +543,7 @@ export class DashboardPage {
     const fourWeeksMaxEntries = entriesAfterGoalStart.filter(e => e.dateMs > today - 4 * 7 * 86400000);
 
     const noiseFloorPct =
-      activeGoal.type === 'Weight Gain' ? userSettings.coaching.idealGainFloorPct : userSettings.coaching.idealLossFloorPct;
+      activeGoal.type === 'Lean Gain' ? userSettings.coaching.idealGainFloorPct : userSettings.coaching.idealLossFloorPct;
     const msPerWeek = 7 * 86400000;
     let weeks = 0;
 
@@ -621,7 +621,7 @@ export class DashboardPage {
 
     const beyondNoise = Math.abs(rate.pctPerWeek) >= rate.sePct;
     const isGaining = rate.state === 'rising' && (goalType !== 'Weight Loss' || beyondNoise);
-    const isLosing = rate.state === 'falling' && (goalType !== 'Weight Gain' || beyondNoise);
+    const isLosing = rate.state === 'falling' && (goalType !== 'Lean Gain' || beyondNoise);
     // Only a rising/falling slope gets a magnitude; flat/inconclusive map to 0 so band checks can't fire.
     const bwPct = isGaining || isLosing ? Math.abs(rate.pctPerWeek) : 0;
 
@@ -773,7 +773,7 @@ export class DashboardPage {
         );
       }
 
-      case 'Weight Gain': {
+      case 'Lean Gain': {
         const nearGainGoal = goalWeight != null && goalWeight > 0 && (goalWeight - trendWeight) / goalWeight < 0.005;
 
         // 1. Moving Backwards

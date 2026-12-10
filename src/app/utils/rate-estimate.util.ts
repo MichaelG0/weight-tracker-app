@@ -62,7 +62,7 @@ export interface RateAssessmentOptions {
  * Shorter lookback for loss (fast signal), longer lookback for gain/maintenance (small rates).
  */
 export function rateLookbackDays(goalType: GoalType | null): number {
-  return goalType === 'Weight Gain' || goalType === 'Maintenance' ? RATE_LOOKBACK_DAYS_STEADY : RATE_LOOKBACK_DAYS_LOSS;
+  return goalType === 'Lean Gain' || goalType === 'Maintenance' ? RATE_LOOKBACK_DAYS_STEADY : RATE_LOOKBACK_DAYS_LOSS;
 }
 
 /**

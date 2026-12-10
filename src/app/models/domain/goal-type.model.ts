@@ -1,1 +1,1 @@
-export type GoalType = 'Weight Gain' | 'Weight Loss' | 'Maintenance';
+export type GoalType = 'Lean Gain' | 'Weight Loss' | 'Maintenance';

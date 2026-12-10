@@ -20,7 +20,7 @@ The project also serves as an exploration of modern Angular architecture, reacti
 - Log, edit and delete weight entries
 - Import and export weight logs as CSV (one entry per day), shareable on mobile
 - Weight history with notes
-- Weight Loss, Weight Gain and Maintenance goals
+- Weight Loss, Lean Gain and Maintenance goals
 - Smoothed weight trend using an exponentially weighted moving average
 - Interactive progress charts
 - Daily weight and trend visualization
@@ -121,7 +121,7 @@ The dashboard derives additional information from the user's weight history and 
 - Data-quality indicators
 - Body Mass Index (BMI) from the trend weight and the height in Settings
 
-The application distinguishes between Weight Loss, Weight Gain and Maintenance goals so that calculations and feedback can adapt to the selected objective.
+The application distinguishes between Weight Loss, Lean Gain and Maintenance goals so that calculations and feedback can adapt to the selected objective.
 
 ## Interactive Charts
 

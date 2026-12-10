@@ -126,7 +126,7 @@ export class SetGoalModalComponent implements OnInit {
   private initTargetWeight(): void {
     if (this.formData.startWeight && this.formData.type === 'Weight Loss') {
       this.formData.weight = this.formData.startWeight - 6;
-    } else if (this.formData.startWeight && this.formData.type === 'Weight Gain') {
+    } else if (this.formData.startWeight && this.formData.type === 'Lean Gain') {
       this.formData.weight = this.formData.startWeight + 6;
     } else if (this.formData.type === 'Maintenance') {
       this.formData.weight = this.formData.startWeight;
@@ -292,7 +292,7 @@ export class SetGoalModalComponent implements OnInit {
 
   private minimumRecommendedRate(goalType: GoalType): number {
     const coaching = this.db.extendedSettings()?.coaching;
-    if (goalType === 'Weight Gain') return coaching?.idealGainFloorPct ?? 0.25;
+    if (goalType === 'Lean Gain') return coaching?.idealGainFloorPct ?? 0.25;
     return coaching?.idealLossFloorPct ?? 0.5;
   }
 
@@ -314,7 +314,7 @@ export class SetGoalModalComponent implements OnInit {
     if (startDate >= endDate) return false;
 
     if (type === 'Weight Loss' && weight >= startWeight) return false;
-    if (type === 'Weight Gain' && weight <= startWeight) return false;
+    if (type === 'Lean Gain' && weight <= startWeight) return false;
     if (type === 'Maintenance' && weight !== startWeight) return false;
 
     return true;
@@ -329,7 +329,7 @@ export class SetGoalModalComponent implements OnInit {
     if (goalType === 'Weight Loss') {
       low = coaching.idealLossFloorPct;
       high = coaching.maxLossRate;
-    } else if (goalType === 'Weight Gain') {
+    } else if (goalType === 'Lean Gain') {
       low = coaching.idealGainFloorPct;
       high = coaching.idealGainCeilingPct;
     } else {
@@ -344,8 +344,8 @@ export class SetGoalModalComponent implements OnInit {
     if (label === 'Weight Loss' && weight >= startWeight) {
       return 'Target weight must be lower than start weight for Weight Loss';
     }
-    if (label === 'Weight Gain' && weight <= startWeight) {
-      return 'Target weight must be higher than start weight for Weight Gain';
+    if (label === 'Lean Gain' && weight <= startWeight) {
+      return 'Target weight must be higher than start weight for Lean Gain';
     }
     return '';
   };
