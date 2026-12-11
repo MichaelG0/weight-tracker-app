@@ -13,6 +13,11 @@ import { environment } from './environments/environment';
 import { isCrashReportingEnabled } from './app/utils/telemetry-consent.util';
 import { hideStartupSplash } from './app/utils/startup-splash.util';
 import { navigationAnimation } from './app/utils/navigation-animation.util';
+import pkg from '../package.json';
+
+const [major, minor, patch] = pkg.version.split('.').map(Number);
+// dist mirrors the Android versionCode from scripts/sync-android-version.mjs
+const buildDist = String(major * 10000 + minor * 100 + patch);
 
 Sentry.init(
   {
@@ -20,8 +25,8 @@ Sentry.init(
     enabled: environment.production && isCrashReportingEnabled(), // no events from dev builds or opted-out users
     environment: environment.production ? 'production' : 'development',
     integrations: [SentryAngular.captureConsoleIntegration({ levels: ['error'] })],
-    release: 'my-app@1.2.3',              // must match what you use when uploading source maps
-    dist: '42',                           // build number, same rule
+    release: `weightphase@${pkg.version}`, // must match what you use when uploading source maps
+    dist: buildDist,                      // same rule
     sendDefaultPii: false,
     tracesSampleRate: 0,                  // performance tracing off until you want it
     beforeBreadcrumb(breadcrumb) {
