@@ -11,7 +11,9 @@
     "test": "ng test",
     "lint": "ng lint",
     "android:version": "node scripts/sync-android-version.mjs",
-    "android:debug": "npm run build && npx cap sync android && android\\gradlew.bat -p android assembleDebug"
+    "android:assembleDebug": "npm run build && npx cap sync android && android\\gradlew.bat -p android assembleDebug",
+    "android:assembleRelease": "npm run build && npx cap sync android && android\\gradlew.bat -p android assembleRelease",
+    "android:bundleRelease": "npm run build && npx cap sync android && android\\gradlew.bat -p android bundleRelease"
   },
   "private": true,
   "dependencies": {

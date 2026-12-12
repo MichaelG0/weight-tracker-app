@@ -1,35 +1,41 @@
 # Android Release Guide
 
-This guide covers building an Android APK or App Bundle for WeightPhase.
+This guide covers building a debug APK, release APK, or Android App Bundle (AAB) for WeightPhase using the npm scripts defined in `package.json`.
 
 ## 1. Set the app version
 
-Set `version` in [package.json](../package.json) (`MAJOR.MINOR.PATCH`), then copy it into the Android project:
+Update the `version` field in [`package.json`](../package.json) using the `MAJOR.MINOR.PATCH` format.
+
+Then run:
 
 ```bash
 npm run android:version
 ```
 
-This writes `versionName` and `versionCode` (`major * 10000 + minor * 100 + patch`) into `android/app/build.gradle`. Every release needs a new version, because Android rejects an update with a `versionCode` that isn't higher than the installed one.
+This synchronizes the version from `package.json` into `android/app/build.gradle`, setting:
 
-## 2. Build the web app and sync Capacitor
+- `versionName` to the package version.
+- `versionCode` using the formula `major * 10000 + minor * 100 + patch`.
 
-```bash
-npm run build
-npx cap sync android
-```
+Every release must have a higher `versionCode` than the previously published version. Android uses this value to determine whether an app update is newer.
 
-## 3. Create a signing keystore (first release only)
+## 2. Create a signing keystore (first release only)
+
+A signing keystore is required for release builds. Create one outside the repository:
 
 ```bash
 keytool -genkeypair -v -keystore C:/path/outside/repo/weightphase-upload.jks -alias weightphase-upload -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-Keep the keystore and its passwords outside the repository. Losing the keystore means you can't publish updates to the same app listing.
+Keep the keystore and its passwords secure and backed up. Losing the keystore may prevent you from publishing updates to the same app listing.
 
-## 4. Configure signing
+Debug builds do not require this keystore.
 
-Add the passwords to `~/.gradle/gradle.properties` (not the project):
+## 3. Configure release signing
+
+Add the signing credentials to your user-level Gradle properties file:
+
+`~/.gradle/gradle.properties`
 
 ```properties
 RELEASE_STORE_FILE=C:/path/outside/repo/weightphase-upload.jks
@@ -38,7 +44,9 @@ RELEASE_KEY_ALIAS=weightphase-upload
 RELEASE_KEY_PASSWORD=your-key-password
 ```
 
-Then add a `signingConfigs` block to `android/app/build.gradle` and reference it from the `release` build type:
+Do not commit this file or expose the passwords.
+
+Add the following signing configuration to `android/app/build.gradle`:
 
 ```gradle
 android {
@@ -50,6 +58,7 @@ android {
             keyPassword RELEASE_KEY_PASSWORD
         }
     }
+
     buildTypes {
         release {
             signingConfig signingConfigs.release
@@ -58,28 +67,88 @@ android {
 }
 ```
 
-## 5. Build the release
+## 4. Build the Android app
+
+The npm scripts automatically run:
+
+1. `npm run build`
+2. `npx cap sync android`
+3. The requested Gradle build task.
+
+You do not need to run these steps manually.
+
+### Debug APK
+
+Run:
 
 ```bash
-cd android
-./gradlew.bat assembleRelease
+npm run android:assembleDebug
 ```
 
-The signed APK is written to `android/app/build/outputs/apk/release/app-release.apk`. For the Play Store, build an Android App Bundle instead with `./gradlew.bat bundleRelease`, which writes `android/app/build/outputs/bundle/release/app-release.aab`.
+Output:
 
-Debug builds (`assembleDebug`) are signed with the automatically generated debug keystore and don't need any of the steps above.
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+Debug builds use the automatically generated debug keystore.
+
+### Release APK
+
+Run:
 
 ```bash
-npm run android:debug
+npm run android:assembleRelease
 ```
 
-This runs `npm run build`, `npx cap sync android`, and `assembleDebug`.
+Output:
 
-## 6. Tag the release
+`android/app/build/outputs/apk/release/app-release.apk`
+
+This creates a release APK using the configured release signing credentials.
+
+### Release Android App Bundle
+
+For Google Play Store uploads, build an Android App Bundle:
+
+```bash
+npm run android:bundleRelease
+```
+
+Output:
+
+`android/app/build/outputs/bundle/release/app-release.aab`
+
+The AAB is the recommended format for publishing through Google Play.
+
+## 5. Tag the release
+
+After building and testing the release, create and push a Git tag matching the app version:
 
 ```bash
 git tag v1.0.0
 git push origin v1.0.0
 ```
 
-The `android/` folder is committed, but `android/local.properties` and the build output are ignored by [android/.gitignore](../android/.gitignore). Never commit keystore files or passwords.
+Replace `v1.0.0` with the actual release version.
+
+## 6. Repository notes
+
+The `android/` folder is committed to the repository.
+
+The following files and directories should remain ignored:
+
+- `android/local.properties`
+- Android build output directories.
+- Keystore files and signing credentials.
+
+See [`android/.gitignore`](../android/.gitignore) for the Android-specific ignore rules.
+
+**Important:** Never commit keystore files, passwords, or other signing credentials to the repository.
+
+## Available Android npm scripts
+
+| Script | Description |
+|---|---|
+| `npm run android:version` | Synchronizes the app version with the Android project. |
+| `npm run android:assembleDebug` | Builds the web app, syncs Capacitor, and creates a debug APK. |
+| `npm run android:assembleRelease` | Builds the web app, syncs Capacitor, and creates a signed release APK. |
+| `npm run android:bundleRelease` | Builds the web app, syncs Capacitor, and creates a release AAB. |
