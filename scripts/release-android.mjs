@@ -66,6 +66,15 @@ function main() {
         ['Sync Android version', () => run('npm', ['run', 'android:version'])],
         ['Build web app', () => run('npm', ['run', 'build'])],
         ['Inject Debug IDs', () => run(sentry, ['sourcemaps', 'inject', 'www'])],
+        // Register the release so the uploaded source maps are linked to it.
+        ['Create Sentry release', () => {
+            const orgRelease = `weightphase/${release}`;
+            if (spawnSync(sentry, ['release', 'view', orgRelease], { shell: isWindows }).status === 0) {
+                console.log(`${release} already exists`);
+                return;
+            }
+            run(sentry, ['release', 'create', orgRelease, '--project', 'weightphase']);
+        }],
         ['Upload source maps', () =>
             run(sentry, ['sourcemaps', 'upload', 'www', '--org', 'weightphase', '--project', 'weightphase',
                 '--release', release, '--dist', dist, '--no-wait'])],

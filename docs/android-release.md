@@ -143,15 +143,16 @@ The script performs the following steps:
 2. **Synchronize Android version** – Updates `versionName` and `versionCode` from `package.json`.
 3. **Build the web application** – Runs `npm run build` to generate the production web assets.
 4. **Inject Debug IDs** – Uses Sentry CLI to inject Debug IDs into the generated source maps.
-5. **Upload source maps** – Uploads the matching source maps to the configured Sentry organization and project, using the generated release and distribution identifiers.
-6. **Remove source maps from web assets** – Deletes `.map` files from `www` after uploading them.
-7. **Synchronize Capacitor** – Runs `npx cap sync android` to copy the production assets into the Android project.
-8. **Remove source maps from Android assets** – Ensures `.map` files are not included in the packaged application.
-9. **Build signed AAB and APK artifacts** – Runs both Gradle tasks:
-   - `assembleRelease`
-   - `bundleRelease`
-10. **Verify the APK** – Checks that the APK exists, contains no source maps, and has a valid recognized signing structure.
-11. **Verify the App Bundle** – Checks that the AAB exists, contains no source maps, and has a JAR signature.
+5. **Create the Sentry release** – Registers `weightphase@MAJOR.MINOR.PATCH` in Sentry. If the release already exists, this step is skipped. Uploading source maps does not reliably create the release record, so this step must run first.
+6. **Upload source maps** – Uploads the matching source maps to the configured Sentry organization and project, using the generated release and distribution identifiers.
+7. **Remove source maps from web assets** – Deletes `.map` files from `www` after uploading them.
+8. **Synchronize Capacitor** – Runs `npx cap sync android` to copy the production assets into the Android project.
+9. **Remove source maps from Android assets** – Ensures `.map` files are not included in the packaged application.
+10. **Build signed AAB and APK artifacts** – Runs both Gradle tasks:
+    - `assembleRelease`
+    - `bundleRelease`
+11. **Verify the APK** – Checks that the APK exists, contains no source maps, and has a valid recognized signing structure.
+12. **Verify the App Bundle** – Checks that the AAB exists, contains no source maps, and has a JAR signature.
 
 ### Generated files
 
