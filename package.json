@@ -1,6 +1,6 @@
 {
   "name": "weight-phase",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "Ionic Framework",
   "homepage": "https://ionicframework.com/",
   "scripts": {
@@ -12,8 +12,7 @@
     "lint": "ng lint",
     "android:version": "node scripts/sync-android-version.mjs",
     "android:assembleDebug": "npm run build && npx cap sync android && android\\gradlew.bat -p android assembleDebug",
-    "android:assembleRelease": "npm run build && npx cap sync android && android\\gradlew.bat -p android assembleRelease",
-    "android:bundleRelease": "npm run build && npx cap sync android && android\\gradlew.bat -p android bundleRelease"
+    "release:android": "node scripts/release-android.mjs"
   },
   "private": true,
   "dependencies": {
