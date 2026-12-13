@@ -120,8 +120,8 @@
                 <ion-label>
                   <h3>
                     @for (part of goal.startWeight | formatWeightParts: weightUnit(); track part.unit) {
-                      <span class="weight-part">
-                        {{ part.value }}<small>{{ part.unit }}</small>
+                      <span class="weight-part"
+                        >{{ part.value }}<small>{{ part.unit }}</small>
                       </span>
                     }
 

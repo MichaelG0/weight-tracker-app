@@ -242,14 +242,18 @@ ion-list.goals-history-list {
 
   ion-label {
     h3 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 4px;
       margin: 0;
       font-size: 0.98rem;
       font-weight: 800;
       letter-spacing: -0.025em;
       font-variant-numeric: tabular-nums;
 
-      .weight-part + .weight-part {
-        margin-left: 4px;
+      .weight-part {
+        white-space: nowrap;
       }
 
       small {
@@ -269,7 +273,7 @@ ion-list.goals-history-list {
   }
 
   .weight-arrow {
-    margin: 0 5px;
+    margin: 0 1px;
     color: var(--ion-text-color-step-400);
   }
 
