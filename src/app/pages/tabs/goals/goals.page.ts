@@ -76,11 +76,12 @@ export class GoalsPage {
     const span = goal.startWeight - goal.goalWeight;
     const pct = span === 0 ? null : Math.round(Math.min(100, Math.max(0, ((goal.startWeight - current) / span) * 100)));
     const toGoRaw = current - goal.goalWeight;
+    const toGoText = formatWeight(toGoRaw, weightUnit).text;
 
     return {
       currentView: formatWeight(current, weightUnit),
       goalWeightView: formatWeight(goal.goalWeight, weightUnit),
-      toGo: formatWeight(toGoRaw, weightUnit),
+      toGo: toGoText.startsWith('-') ? toGoText.slice(1) : toGoText,
       pct,
       daysLeft: Math.max(0, Math.ceil((goal.goalDateMs - todayLocalMidnightDate().getTime()) / MS_PER_DAY)),
     };
