@@ -27,6 +27,9 @@ export const RATE_HIGH_SE_MIN_PCT = 0.1;
 /** Maintenance drift above this (% BW/week) counts as "fast". */
 export const MAINT_FAST_DRIFT_PCT = 0.5;
 
+/** Minimum number of entries required to calculate a rate. */
+export const RATE_MIN_ENTRIES = 2;
+
 /** Days since the latest entry after which the rate is considered stale. */
 export const RATE_STALE_AFTER_DAYS = 6;
 

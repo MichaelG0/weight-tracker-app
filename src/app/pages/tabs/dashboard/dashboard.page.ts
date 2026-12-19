@@ -27,6 +27,7 @@ import {
   STABILITY_RATIO_MODERATE,
   STABILITY_RATIO_STABLE,
   STABILITY_RATIO_VERY_STABLE,
+  RATE_MIN_ENTRIES,
 } from '../../../constants/trend.constants';
 import { assessRate, estimateWeeklyRate, type RateAssessment, type RateEstimate, rateLookbackDays } from 'src/app/utils/rate-estimate.util';
 import { DatabaseService } from 'src/app/services/db/database.service';
@@ -590,13 +591,21 @@ export class DashboardPage {
     maintenanceOutOfRangeWeeks: number,
   ): string {
     if (!activeGoal) {
-      return 'Set a new goal to unlock statistics and receive personalized recommendations.';
+      return 'Set a new goal to view statistics and receive personalized recommendations.';
     }
+
+    const atGoalStart = activeGoal.startDateMs > todayLocalMidnightMs() - RATE_OUTDATED_AFTER_DAYS * 86400000;
+
     if (!this.hasMinRecentEntriesForMetrics(entriesAfterGoalStart)) {
-      return 'Resume logging to unlock custom recommendations.';
+      if (!atGoalStart) {
+        return 'Your logs are outdated. Resume logging to get reliable recommendations.';
+      }
+      return `You're at the start of a new goal. Log at least ${RATE_MIN_ENTRIES} times to view statistics and recommendations.`;
     }
     if (!rate) {
-      return 'Keep logging to unlock custom recommendations.';
+      const remainingLogs = RATE_MIN_ENTRIES - entriesAfterGoalStart.length;
+      const timeWord = remainingLogs === 1 ? 'time' : 'times';
+      return `We can't calculate your weekly rate yet. Log at least ${remainingLogs} more ${timeWord} to view statistics and recommendations.`;
     }
     if (trendWeight == null || userSettings == null) {
       return 'Start logging to unlock custom recommendations.';
@@ -616,7 +625,8 @@ export class DashboardPage {
     // Loss/gain advice is built on the rate, so don't give any when the rate can't be told apart from noise.
     // Maintenance still works: range breaches use the trend offset, not the slope.
     if (goalType !== 'Maintenance' && rate.inconclusive) {
-      return 'Your weekly rate is still too uncertain to act on. Log most days for a week or two and the trend will sharpen.';
+      const isWord = atGoalStart ? 'is still' : 'is';
+      return `Your weekly rate ${isWord} too uncertain to act on. Log most days for a week or two and the trend will sharpen.`;
     }
 
     const beyondNoise = Math.abs(rate.pctPerWeek) >= rate.sePct;

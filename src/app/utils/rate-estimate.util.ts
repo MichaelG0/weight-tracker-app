@@ -5,6 +5,7 @@ import {
   RATE_LOOKBACK_DAYS_LOSS,
   RATE_LOOKBACK_DAYS_STEADY,
   RATE_MAX_SE_PCT,
+  RATE_MIN_ENTRIES,
   RATE_MIN_MEANINGFUL_PCT,
   RATE_NOISE_PRIOR_WEIGHT,
 } from '../constants/trend.constants';
@@ -72,7 +73,7 @@ export function rateLookbackDays(goalType: GoalType | null): number {
  */
 export function estimateWeeklyRate(samples: RateSample[], noiseFloor: number): RateEstimate | null {
   const n = samples.length;
-  if (n < 2) return null;
+  if (n < RATE_MIN_ENTRIES) return null;
 
   const sorted = [...samples].sort((a, b) => a.dateMs - b.dateMs);
   const latestMs = sorted[n - 1].dateMs;
