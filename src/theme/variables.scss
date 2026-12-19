@@ -161,31 +161,31 @@ body.ion-palette-dark {
   /* Surface and text tokens - Deep Violet Charcoal */
   --ion-background-color: var(--ion-color-step-100);
   --ion-background-color-rgb: var(--ion-color-step-100-rgb);
-  --ion-background-color-deep: #0c0a13;
-  --ion-background-color-deep-rgb: 12, 10, 19;
-  --ion-background-color-shallow: #1a1426;
-  --ion-background-color-shallow-rgb: 26, 20, 38;
+  --ion-background-color-deep: #120e20;
+  --ion-background-color-deep-rgb: 18, 14, 32;
+  --ion-background-color-shallow: #231c3a;
+  --ion-background-color-shallow-rgb: 35, 28, 58;
   --ion-text-color: #f4f0fc;
   --ion-text-color-rgb: 244, 240, 252;
 
-  --ion-color-step-50: #0c0a13;
-  --ion-color-step-50-rgb: 12, 10, 19;
-  --ion-color-step-100: #130f1d;
-  --ion-color-step-100-rgb: 19, 15, 29;
-  --ion-color-step-150: #1a1426;
-  --ion-color-step-150-rgb: 26, 20, 38;
-  --ion-color-step-200: #221b2f;
-  --ion-color-step-200-rgb: 34, 27, 47;
-  --ion-color-step-250: #2a2239;
-  --ion-color-step-250-rgb: 42, 34, 57;
-  --ion-color-step-300: #332945;
-  --ion-color-step-300-rgb: 51, 41, 69;
-  --ion-color-step-350: #3b3050;
-  --ion-color-step-350-rgb: 59, 48, 80;
-  --ion-color-step-400: #473a5e;
-  --ion-color-step-400-rgb: 71, 58, 94;
-  --ion-color-step-450: #53436d;
-  --ion-color-step-450-rgb: 83, 67, 109;
+  --ion-color-step-50: #120e20;
+  --ion-color-step-50-rgb: 18, 14, 32;
+  --ion-color-step-100: #181328;
+  --ion-color-step-100-rgb: 24, 19, 40;
+  --ion-color-step-150: #201a33;
+  --ion-color-step-150-rgb: 32, 26, 51;
+  --ion-color-step-200: #28213d;
+  --ion-color-step-200-rgb: 40, 33, 61;
+  --ion-color-step-250: #312848;
+  --ion-color-step-250-rgb: 49, 40, 72;
+  --ion-color-step-300: #3a3053;
+  --ion-color-step-300-rgb: 58, 48, 83;
+  --ion-color-step-350: #443860;
+  --ion-color-step-350-rgb: 68, 56, 96;
+  --ion-color-step-400: #50426e;
+  --ion-color-step-400-rgb: 80, 66, 110;
+  --ion-color-step-450: #5e4f7d;
+  --ion-color-step-450-rgb: 94, 79, 125;
   --ion-color-step-500: #665481;
   --ion-color-step-500-rgb: 102, 84, 129;
   --ion-color-step-550: #7a6796;
@@ -229,8 +229,8 @@ body.ion-palette-dark {
   --ion-text-color-step-950: #fafafa;
 
   // Custom
-  --list-item-background: rgba(var(--ion-color-step-700-rgb), 0.12);
-  --list-item-background-deep: rgba(var(--ion-color-step-700-rgb), 0.16);
+  --list-item-background: rgba(var(--ion-color-step-700-rgb), 0.08);
+  --list-item-background-deep: rgba(var(--ion-color-step-700-rgb), 0.12);
   --alert-background: var(--ion-color-step-150);
   --alert-background-rgb: var(--ion-color-step-150-rgb);
 }
