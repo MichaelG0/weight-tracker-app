@@ -104,11 +104,11 @@
       .maint-indicator {
         position: absolute;
         top: 50%;
-        width: 19px;
-        height: 19px;
+        width: 21px;
+        height: 21px;
         border-radius: 50%;
         background: var(--ion-color-primary);
-        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+        box-shadow: 0 1px 5px rgba(0, 0, 0, 0.18);
         transform: translate(-50%, -50%);
         transition:
           left 0.3s ease,
@@ -147,18 +147,23 @@
     align-items: center;
     gap: 10px;
     color: var(--ion-text-color-step-600);
-    font-size: 0.74rem;
+    font-size: 0.76rem;
     font-weight: 600;
 
     > span {
       display: inline-flex;
       align-items: center;
+
+      &.schedule-status {
+        color: var(--ion-text-color);
+        font-weight: 800;
+      }
     }
 
     .progress-ring {
       display: inline-block;
-      width: 11px;
-      height: 11px;
+      width: 12px;
+      height: 12px;
       margin-left: 6px;
       border-radius: 50%;
       background: conic-gradient(var(--ion-color-primary) var(--pct, 0%), rgba(var(--ion-color-primary-rgb), 0.3) 0);
