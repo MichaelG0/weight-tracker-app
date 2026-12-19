@@ -14,18 +14,6 @@
     <div class="goals-page">
       @if (activeSummary(); as s) {
         <section class="goals-summary-section">
-          <div class="section-heading">
-            <div>
-              <span class="section-eyebrow">YOUR FOCUS</span>
-              <h2>Active goal</h2>
-            </div>
-
-            <span class="active-pill">
-              <span class="active-dot"></span>
-              Active
-            </span>
-          </div>
-
           <ion-card class="hero-card goal-hero-card">
             <ion-card-content>
               <div class="hero-header">
@@ -90,14 +78,43 @@
             </ion-card-content>
           </ion-card>
         </section>
-      }
 
-      <section class="quick-actions">
-        <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openSetGoal()">
-          <ion-icon slot="start" name="add-outline"></ion-icon>
-          Set New Goal
-        </ion-button>
-      </section>
+        <section class="quick-actions">
+          <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openSetGoal()">
+            <ion-icon slot="start" name="add-outline"></ion-icon>
+            Set New Goal
+          </ion-button>
+        </section>
+      } @else {
+        <section class="goals-summary-section">
+          <div class="section-heading">
+            <div>
+              <span class="section-eyebrow">YOUR FOCUS</span>
+              <h2>No active goal</h2>
+            </div>
+          </div>
+
+          <ion-card class="hero-card">
+            <ion-card-content>
+              <div class="hero-header">
+                <div>
+                  <span class="hero-caption">YOUR NEXT TARGET</span>
+                  <p class="hero-description">Give your next weigh-ins a clear direction.</p>
+                </div>
+
+                <div class="hero-icon">
+                  <ion-icon name="flag-outline"></ion-icon>
+                </div>
+              </div>
+
+              <ion-button expand="block" shape="round" color="primary" class="action-btn" (click)="openSetGoal()">
+                <ion-icon slot="start" name="add-outline"></ion-icon>
+                Set New Goal
+              </ion-button>
+            </ion-card-content>
+          </ion-card>
+        </section>
+      }
 
       <section class="goals-history-section">
         <div class="goals-history-heading">
