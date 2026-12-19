@@ -1,6 +1,7 @@
 import { kcalToSteps, weeklyPctToDailyKcal } from '../constants/coaching.constants';
 import { RECOMMENDATION_MESSAGES, type RecommendationId } from '../constants/recommendation-messages.constants';
 import { MAINT_FAST_DRIFT_PCT, RATE_MIN_ENTRIES, RATE_OUTDATED_AFTER_DAYS } from '../constants/trend.constants';
+import { MS_PER_DAY } from '../constants/time.constants';
 import type { Goal } from '../models/domain/goal.model';
 import { StabilityLevel } from '../models/domain/stability-level.model';
 import type { UserSettingsExtended } from '../models/domain/user-settings-extended.model';
@@ -30,7 +31,7 @@ export function calculateRecommendation(
     return getRecommendationMessage('no-goal');
   }
 
-  const atGoalStart = activeGoal.startDateMs > todayLocalMidnightMs() - RATE_OUTDATED_AFTER_DAYS * 86400000;
+  const atGoalStart = activeGoal.startDateMs > todayLocalMidnightMs() - RATE_OUTDATED_AFTER_DAYS * MS_PER_DAY;
 
   if (!hasMinRecentEntriesForMetrics(entriesAfterGoalStart)) {
     if (!atGoalStart) {

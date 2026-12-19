@@ -22,6 +22,7 @@ import Chart from 'chart.js/auto';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { CssThemeService } from 'src/app/services/ui/css-theme.service';
 import { DatabaseService } from 'src/app/services/db/database.service';
+import { MS_PER_DAY } from 'src/app/constants/time.constants';
 import { Goal } from 'src/app/models/domain/goal.model';
 import { WeightEntry } from 'src/app/models/domain/weight-entry.model';
 import { WeightUnit } from 'src/app/models/domain/weight-unit.model';
@@ -277,10 +278,10 @@ export class ProgressPage {
     const latestEntryMs = entries.length > 0 ? entries[entries.length - 1].dateMs : 0;
     const activeOrLastPastGoalStartMs = goals.length > 0 ? goals[0].startDateMs : Infinity;
     const latestGoalEndMs = goals.length > 0 ? Math.max(...goals.map(g => g.goalDateMs)) : 0;
-    const monthMinMs = range === 'month' ? todayMs - 30 * 86400000 : Infinity;
+    const monthMinMs = range === 'month' ? todayMs - 30 * MS_PER_DAY : Infinity;
     const xMinLimitTemp = Math.min(earliestEntryMs, activeOrLastPastGoalStartMs, monthMinMs);
-    const xMinLimit = xMinLimitTemp === Infinity ? todayMs - 30 * 86400000 : xMinLimitTemp;
-    const xMaxLimit = Math.max(latestEntryMs, latestGoalEndMs, todayMs, xMinLimit + 5 * 86400000);
+    const xMinLimit = xMinLimitTemp === Infinity ? todayMs - 30 * MS_PER_DAY : xMinLimitTemp;
+    const xMaxLimit = Math.max(latestEntryMs, latestGoalEndMs, todayMs, xMinLimit + 5 * MS_PER_DAY);
 
     const config = {
       type: 'line',
@@ -413,7 +414,7 @@ export class ProgressPage {
           decimation: { enabled: true, algorithm: 'lttb' },
           zoom: {
             limits: {
-              x: { min: xMinLimit, max: xMaxLimit, minRange: 5 * 86400000 },
+              x: { min: xMinLimit, max: xMaxLimit, minRange: 5 * MS_PER_DAY },
             },
             zoom: { wheel: { enabled: true }, pinch: { enabled: true }, mode: 'x' },
             pan: { enabled: true, mode: 'x' },
@@ -566,7 +567,7 @@ export class ProgressPage {
       }
     }
 
-    let xMin = todayMs - 30 * 86400000;
+    let xMin = todayMs - 30 * MS_PER_DAY;
     let xMax = todayMs;
     const earliestMs = Math.min(...entries.map(e => e.dateMs), ...goals.map(g => g.startDateMs));
 
@@ -579,8 +580,8 @@ export class ProgressPage {
     }
 
     // Ensure the visible range is at least 5 days
-    if (xMax - xMin < 5 * 86400000) {
-      xMax = xMin + 5 * 86400000;
+    if (xMax - xMin < 5 * MS_PER_DAY) {
+      xMax = xMin + 5 * MS_PER_DAY;
     }
 
     let yMin = weights.length ? Math.min(...weights) : 60;

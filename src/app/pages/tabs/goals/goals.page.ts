@@ -27,7 +27,8 @@ import { DeckCardOptionsDirective } from 'src/app/directives/deck-card-options.d
 import { SwipeExpandHapticDirective } from 'src/app/directives/swipe-expand-haptic.directive';
 import { FormatDatePipe } from '../../../pipes/format-date.pipe';
 import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
-import { MS_PER_DAY, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
+import { MS_PER_DAY } from 'src/app/constants/time.constants';
+import { todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { formatWeight } from 'src/app/utils/unit-conversion.util';
 
 @Component({

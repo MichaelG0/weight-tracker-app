@@ -9,7 +9,7 @@ import {
   RATE_MIN_MEANINGFUL_PCT,
   RATE_NOISE_PRIOR_WEIGHT,
 } from '../constants/trend.constants';
-import { MS_PER_DAY } from './date-converter.util';
+import { MS_PER_DAY } from '../constants/time.constants';
 
 export interface RateSample {
   dateMs: number;

@@ -43,6 +43,7 @@ import { LogService } from 'src/app/services/observability/log.service';
 import { formatWeight, kgToUnit, roundWeightNum, unitToKg } from 'src/app/utils/unit-conversion.util';
 import { todayLocalMidnightMs, todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { ENERGY_PER_KG_KCAL } from 'src/app/constants/coaching.constants';
+import { MS_PER_DAY } from 'src/app/constants/time.constants';
 import { StabilityLevel } from 'src/app/models/domain/stability-level.model';
 import { TelemetryService } from 'src/app/services/observability/telemetry.service';
 import { calculateRecommendation } from 'src/app/utils/recommendation.util';
@@ -331,8 +332,8 @@ export class DashboardPage {
   private calculateScheduleDaysAhead(goal: Goal, trend: number): number | null {
     const ratio = this.goalProgressRatio(goal, trend);
     if (ratio === null) return null;
-    const totalDays = (goal.goalDateMs - goal.startDateMs) / 86400000;
-    const elapsedDays = (todayLocalMidnightMs() - goal.startDateMs) / 86400000;
+    const totalDays = (goal.goalDateMs - goal.startDateMs) / MS_PER_DAY;
+    const elapsedDays = (todayLocalMidnightMs() - goal.startDateMs) / MS_PER_DAY;
     return Math.round(ratio * totalDays - elapsedDays);
   }
 
@@ -357,7 +358,7 @@ export class DashboardPage {
   private rateEstimate(entries: WeightEntry[], lookbackDays: number, unit: WeightUnit): RateEstimate | null {
     if (entries.length < 2 || !hasMinRecentEntriesForMetrics(entries)) return null;
     const latestMs = entries[entries.length - 1].dateMs;
-    const cutoff = latestMs - lookbackDays * 86400000;
+    const cutoff = latestMs - lookbackDays * MS_PER_DAY;
     const samples = entries.filter(e => e.dateMs >= cutoff);
     return estimateWeeklyRate(samples, kgToUnit(RATE_NOISE_FLOOR_KG, unit));
   }
@@ -378,7 +379,7 @@ export class DashboardPage {
       if (Math.abs(entriesAfterGoalStart[i].trend - goal.goalWeight) <= maintRange !== latestInRange) break;
       streakStart = i;
     }
-    const streakDays = Math.max(0, Math.round((todayLocalMidnightMs() - entriesAfterGoalStart[streakStart].dateMs) / 86400000));
+    const streakDays = Math.max(0, Math.round((todayLocalMidnightMs() - entriesAfterGoalStart[streakStart].dateMs) / MS_PER_DAY));
 
     streaks.daysMaintained = latestInRange ? streakDays : 0;
 
@@ -422,7 +423,7 @@ export class DashboardPage {
   private calculateStability(entriesAfterGoalStart: WeightEntry[], noiseFloor: number): { ratio: number; level: StabilityLevel } | null {
     if (entriesAfterGoalStart.length < 2 || !hasMinRecentEntriesForMetrics(entriesAfterGoalStart) || noiseFloor <= 0) return null;
     const latestMs = entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs;
-    const cutoffMs = latestMs - STABILITY_WINDOW_DAYS * 86400000;
+    const cutoffMs = latestMs - STABILITY_WINDOW_DAYS * MS_PER_DAY;
     let recent = entriesAfterGoalStart.filter(e => e.dateMs >= cutoffMs);
     if (recent.length < STABILITY_MIN_SAMPLES) {
       recent = entriesAfterGoalStart.slice(-STABILITY_MIN_SAMPLES);
@@ -431,7 +432,7 @@ export class DashboardPage {
 
     // SD around the window's own straight line, so real drift (reported by the rate logic) isn't counted as instability.
     const n = recent.length;
-    const xs = recent.map(e => (e.dateMs - latestMs) / 86400000);
+    const xs = recent.map(e => (e.dateMs - latestMs) / MS_PER_DAY);
     const ys = recent.map(e => e.weight);
     const mx = xs.reduce((a, b) => a + b, 0) / n;
     const my = ys.reduce((a, b) => a + b, 0) / n;
@@ -454,7 +455,7 @@ export class DashboardPage {
     lookback: number,
   ): DataQualityVm | null {
     if (!est || !rate) return null;
-    const staleDays = (todayLocalMidnightMs() - entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs) / 86400000;
+    const staleDays = (todayLocalMidnightMs() - entriesAfterGoalStart[entriesAfterGoalStart.length - 1].dateMs) / MS_PER_DAY;
     const hasLargeGap = est.maxGapDays > lookback * RATE_MAX_GAP_FRACTION;
     if (rate.confidence === 'low' || staleDays > RATE_STALE_AFTER_DAYS || hasLargeGap) {
       return { label: 'Rough estimates', level: 'rough' };
@@ -497,7 +498,7 @@ export class DashboardPage {
 
     const delta = activeGoal.goalWeight - activeGoal.startWeight;
     const projectedWeight = activeGoal.startWeight + delta * (elapsed / totalDuration);
-    const totalDays = totalDuration / 86400000;
+    const totalDays = totalDuration / MS_PER_DAY;
     const {
       scheduleToleranceWeeks = 2.0,
       rangeCap = kgToUnit(2.0, userSettings.weightUnit),
@@ -529,11 +530,11 @@ export class DashboardPage {
       return 0;
 
     const today = todayLocalMidnightMs();
-    const fourWeeksMaxEntries = entriesAfterGoalStart.filter(e => e.dateMs > today - 4 * 7 * 86400000);
+    const fourWeeksMaxEntries = entriesAfterGoalStart.filter(e => e.dateMs > today - 4 * 7 * MS_PER_DAY);
 
     const noiseFloorPct =
       activeGoal.type === 'Lean Gain' ? userSettings.coaching.idealGainFloorPct : userSettings.coaching.idealLossFloorPct;
-    const msPerWeek = 7 * 86400000;
+    const msPerWeek = 7 * MS_PER_DAY;
     let weeks = 0;
 
     // Walk backward week by week starting from today
@@ -546,7 +547,7 @@ export class DashboardPage {
 
       // Stop if we can't find entries spanning at least half a week
       if (!endEntry || !startEntry || endEntry === startEntry) break;
-      if (Math.abs(endEntry.dateMs - startEntry.dateMs) < 3 * 86400000) break;
+      if (Math.abs(endEntry.dateMs - startEntry.dateMs) < 3 * MS_PER_DAY) break;
 
       const trendDelta = Math.abs(endEntry.trend - startEntry.trend);
       const thresholdAbs = (endEntry.trend * noiseFloorPct) / 100;

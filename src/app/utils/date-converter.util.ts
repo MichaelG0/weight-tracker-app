@@ -1,4 +1,4 @@
-export const MS_PER_DAY = 86_400_000;
+import { MS_PER_DAY } from '../constants/time.constants';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 

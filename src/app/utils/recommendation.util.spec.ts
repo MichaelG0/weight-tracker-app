@@ -4,6 +4,7 @@ import {
   type RecommendationId,
 } from '../constants/recommendation-messages.constants';
 import { RATE_MIN_ENTRIES, RATE_OUTDATED_AFTER_DAYS } from '../constants/trend.constants';
+import { MS_PER_DAY } from '../constants/time.constants';
 import type { Goal } from '../models/domain/goal.model';
 import { StabilityLevel } from '../models/domain/stability-level.model';
 import type { UserSettingsExtended } from '../models/domain/user-settings-extended.model';
@@ -11,7 +12,6 @@ import type { WeightEntry } from '../models/domain/weight-entry.model';
 import type { RateAssessment } from './rate-estimate.util';
 import { calculateRecommendation, getRecommendationMessage } from './recommendation.util';
 
-const DAY_MS = 86_400_000;
 const CUSTOM_ADVICE = ' Follow the custom coaching advice.';
 const NOW = Date.now();
 
@@ -86,9 +86,9 @@ function goal(type: Goal['type'], overrides: Partial<Goal> = {}): Goal {
     startWeight: 80,
     goalWeight: type === 'Weight Loss' ? 70 : type === 'Lean Gain' ? 90 : 80,
     startDate: '2026-10-01',
-    startDateMs: NOW - 30 * DAY_MS,
+    startDateMs: NOW - 30 * MS_PER_DAY,
     goalDate: '2027-03-01',
-    goalDateMs: NOW + 90 * DAY_MS,
+    goalDateMs: NOW + 90 * MS_PER_DAY,
     type,
     ...overrides,
   };
@@ -163,14 +163,14 @@ describe('calculateRecommendation', () => {
     {
       name: 'reports outdated logs',
       id: 'logs-outdated',
-      options: { entries: [entry(NOW - (RATE_OUTDATED_AFTER_DAYS + 1) * DAY_MS)] },
+      options: { entries: [entry(NOW - (RATE_OUTDATED_AFTER_DAYS + 1) * MS_PER_DAY)] },
     },
     {
       name: 'asks for enough logs at the start of a new goal',
       id: 'new-goal-start',
       options: {
-        goal: goal('Weight Loss', { startDateMs: NOW - DAY_MS }),
-        entries: [entry(NOW - (RATE_OUTDATED_AFTER_DAYS + 1) * DAY_MS)],
+        goal: goal('Weight Loss', { startDateMs: NOW - MS_PER_DAY }),
+        entries: [entry(NOW - (RATE_OUTDATED_AFTER_DAYS + 1) * MS_PER_DAY)],
       },
       params: { minEntries: RATE_MIN_ENTRIES },
     },
@@ -200,7 +200,7 @@ describe('calculateRecommendation', () => {
       name: 'waits differently for an uncertain rate on a new goal',
       id: 'rate-uncertain',
       options: {
-        goal: goal('Weight Loss', { startDateMs: NOW - DAY_MS }),
+        goal: goal('Weight Loss', { startDateMs: NOW - MS_PER_DAY }),
         rate: rate('flat', 0, 0.5, true),
       },
       params: { isWord: 'is still' },
