@@ -1,11 +1,59 @@
 import { Injectable } from '@angular/core';
 import { SQLiteDBConnection } from '@capacitor-community/sqlite';
-import { toLocalMidnightString } from '../../utils/date-converter.util';
+import { toDateKey, toLocalMidnightString } from '../../utils/date-converter.util';
 import { GoalDB } from '../../models/entities/goal.entity';
+import { GoalType } from '../../models/domain/goal-type.model';
+import { MS_PER_DAY } from 'src/app/constants/time.constants';
+
+type MockDataset = { goals: Omit<GoalDB, 'id'>[]; entries: [string, number][] };
+
+// A window of the journey timeline (inclusive dates), moved so its last entry lands on today.
+type MockDatasetConfig = {
+  type: GoalType;
+  goalWeightKg: number;
+  from: string;
+  to: string;
+  goalDurationDays: number;
+};
+
+function shiftDate(date: string, days: number): string {
+  return new Date(Date.parse(`${date}T00:00:00Z`) + days * MS_PER_DAY).toISOString().slice(0, 10);
+}
+
+function buildDataset(config: MockDatasetConfig, journey: [string, number][]): MockDataset {
+  const slice = journey.filter(([date]) => date >= config.from && date <= config.to);
+  const lastDate = slice[slice.length - 1][0];
+  const today = toDateKey(new Date());
+  const offset = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${lastDate}T00:00:00Z`)) / MS_PER_DAY);
+  const startDate = shiftDate(slice[0][0], offset);
+  return {
+    goals: [
+      {
+        start_weight_kg: slice[0][1],
+        goal_weight_kg: config.goalWeightKg,
+        start_date: startDate,
+        goal_date: shiftDate(startDate, config.goalDurationDays),
+        type: config.type,
+      },
+    ],
+    entries: slice.map(([date, weight]): [string, number] => [shiftDate(date, offset), weight]),
+  };
+}
+
+const MOCK_DATASETS = {
+  'lean-gain': { type: 'Lean Gain', goalWeightKg: 78, from: '2026-11-02', to: '2027-01-01', goalDurationDays: 60 },
+  'maintenance': { type: 'Maintenance', goalWeightKg: 80, from: '2026-06-20', to: '2026-08-11', goalDurationDays: 60 },
+  'weight-loss': { type: 'Weight Loss', goalWeightKg: 77, from: '2026-08-09', to: '2026-11-07', goalDurationDays: 100 },
+} satisfies Record<string, MockDatasetConfig>;
+
+type MockDatasetId = 'journey' | keyof typeof MOCK_DATASETS;
+
+// Dataset loaded on the next seed (non-production builds). 'journey' is the original mixed-goal timeline.
+const ACTIVE_MOCK_DATASET: MockDatasetId = 'journey';
 
 @Injectable({ providedIn: 'root' })
 export class MockDataService {
-  async seed(db: SQLiteDBConnection): Promise<void> {
+  async seed(db: SQLiteDBConnection, datasetId: MockDatasetId = ACTIVE_MOCK_DATASET): Promise<void> {
     await db.run(
       `UPDATE user_settings
           SET birth_date = ?, experience = ?, weight_unit = ?, height_cm = ?
@@ -17,21 +65,11 @@ export class MockDataService {
       { start_weight_kg: 76, goal_weight_kg: 80, start_date: '2025-09-05', goal_date: '2026-07-01', type: 'Lean Gain' },
       { start_weight_kg: 80, goal_weight_kg: 80, start_date: '2026-07-01', goal_date: '2026-08-09', type: 'Maintenance' },
       // { start_weight_kg: 80, goal_weight_kg: 76, start_date: '2026-08-09', goal_date: '2026-12-27', type: 'Weight Loss' },
-      { start_weight_kg: 80, goal_weight_kg: 77.4, start_date: '2026-08-09', goal_date: '2026-11-07', type: 'Weight Loss' },
-      { start_weight_kg: 77.33, goal_weight_kg: 77.33, start_date: '2026-11-07', goal_date: '2027-06-27', type: 'Maintenance' },
+      { start_weight_kg: 80, goal_weight_kg: 77, start_date: '2026-08-09', goal_date: '2026-11-02', type: 'Weight Loss' },
+      { start_weight_kg: 77, goal_weight_kg: 78, start_date: '2026-11-02', goal_date: '2027-01-01', type: 'Lean Gain' },
       // { start_weight_kg: 79.33, goal_weight_kg: 75.66, start_date: '2026-11-13', goal_date: '2027-06-27', type: 'Weight Loss' },
-      { start_weight_kg: 76, goal_weight_kg: 80, start_date: '2027-09-05', goal_date: '2028-07-01', type: 'Lean Gain' },
+      { start_weight_kg: 78, goal_weight_kg: 78, start_date: '2027-01-01', goal_date: '2027-02-01', type: 'Maintenance' },
     ];
-
-    for (const goal of mockGoals) {
-      await db.run(`INSERT INTO goals (start_weight_kg, goal_weight_kg, start_date, goal_date, type) VALUES (?, ?, ?, ?, ?)`, [
-        goal.start_weight_kg,
-        goal.goal_weight_kg,
-        toLocalMidnightString(goal.start_date),
-        toLocalMidnightString(goal.goal_date),
-        goal.type,
-      ]);
-    }
 
     // prettier-ignore
     const mockData: [string, number][] = [
@@ -110,7 +148,7 @@ export class MockDataService {
       ['2026-11-22', 77.8], ['2026-11-23', 77.6], ['2026-11-25', 78.3], ['2026-11-26', 77.5], ['2026-11-27', 77.2],
       ['2026-11-28', 77.3], ['2026-11-29', 77.4], ['2026-11-30', 77.5], ['2026-12-01', 77.7], ['2026-12-02', 77.5],
       ['2026-12-03', 77.5], ['2026-12-04', 77.9], ['2026-12-05', 77.6], ['2026-12-06', 77.5], ['2026-12-07', 77.3],
-      ['2026-12-08', 77.7], ['2026-12-09', 77.6],
+      ['2026-12-08', 77.7], ['2026-12-09', 77.6], ['2026-12-10', 77.5], ['2026-12-11', 78.1]
     ];
 
     // Increase iterations to generate additional randomized mock data.
@@ -124,11 +162,27 @@ export class MockDataService {
       mockData.push([formattedDate, formattedWeight]);
     }
 
-    if (!mockData.length) return;
+    const dataset: MockDataset =
+      datasetId === 'journey' ? { goals: mockGoals, entries: mockData } : buildDataset(MOCK_DATASETS[datasetId], mockData);
+    await this.insertGoalsAndEntries(db, dataset.goals, dataset.entries);
+  }
+
+  private async insertGoalsAndEntries(db: SQLiteDBConnection, goals: Omit<GoalDB, 'id'>[], entries: [string, number][]): Promise<void> {
+    for (const goal of goals) {
+      await db.run(`INSERT INTO goals (start_weight_kg, goal_weight_kg, start_date, goal_date, type) VALUES (?, ?, ?, ?, ?)`, [
+        goal.start_weight_kg,
+        goal.goal_weight_kg,
+        toLocalMidnightString(goal.start_date),
+        toLocalMidnightString(goal.goal_date),
+        goal.type,
+      ]);
+    }
+
+    if (!entries.length) return;
 
     // One transaction for all rows: per-statement awaits are much slower on the web store
     await db.executeSet(
-      mockData.map(([date, weight]) => ({
+      entries.map(([date, weight]) => ({
         statement: `INSERT INTO weight_entries (weight_kg, logged_at, notes) VALUES (?, ?, ?)`,
         values: [weight, toLocalMidnightString(date), Math.random() < 0.5 ? '' : 'Mock seed data (lean bulk)'],
       })),
