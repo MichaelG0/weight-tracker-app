@@ -494,7 +494,7 @@ export class DashboardPage {
     const today = todayLocalMidnightMs();
     const totalDuration = activeGoal.goalDateMs - activeGoal.startDateMs;
     const elapsed = today - activeGoal.startDateMs;
-    if (totalDuration <= 0 || elapsed <= 0 || elapsed >= totalDuration) return null;
+    if (totalDuration < 0 || elapsed < 0 || elapsed > totalDuration) return null;
 
     const delta = activeGoal.goalWeight - activeGoal.startWeight;
     const projectedWeight = activeGoal.startWeight + delta * (elapsed / totalDuration);
