@@ -47,7 +47,10 @@ Sentry.init(
   SentryAngular.init,
 );
 
-if (!environment.production) {
+// Android emulator user agents include the virtual device model (e.g. "sdk_gphone64_x86_64").
+const isAndroidEmulator = /sdk_gphone|Android SDK built for|emulator/i.test(navigator.userAgent);
+
+if (!environment.production && !isAndroidEmulator) {
   // Dev-only safe-area overrides for testing layout without a notched device.
   document.documentElement.style.setProperty('--ion-safe-area-top', '20px');
   document.documentElement.style.setProperty('--ion-safe-area-bottom', '24px');
