@@ -70,8 +70,7 @@ ion-tabs {
 // ── Tab Bar ──────────────────────────────────────────────────────────────────
 
 ion-tab-bar {
-  --background: var(--ion-color-step-200);
-  --background: linear-gradient(180deg, rgba(var(--ion-color-step-100-rgb), 0.92) 0%, rgba(var(--ion-color-step-200-rgb), 0.96) 100%);
+  --background: var(--list-item-background);
   --border: 1px solid rgba(var(--ion-text-color-rgb), 0.07);
   flex: 1 1 auto;
   padding: var(--navbar-padding);

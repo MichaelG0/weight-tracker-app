@@ -48,10 +48,10 @@
   /* Surface and text tokens - Clean Slate */
   --ion-background-color: var(--ion-color-step-100);
   --ion-background-color-rgb: var(--ion-color-step-100-rgb);
-  --ion-background-color-deep: #f8fafc;
-  --ion-background-color-deep-rgb: 248, 250, 252;
-  --ion-background-color-shallow: #e9f6fc;
-  --ion-background-color-shallow-rgb: 233, 246, 252;
+  --ion-background-color-deep: #f2f5f7;
+  --ion-background-color-deep-rgb: 242, 245, 247;
+  --ion-background-color-shallow: #e7eef3;
+  --ion-background-color-shallow-rgb: 231, 238, 243;
   --ion-text-color: #0f172a;
   --ion-text-color-rgb: 15, 23, 42;
 
@@ -116,10 +116,13 @@
   --ion-text-color-step-950: #0a0a0a;
 
   // Custom
-  --list-item-background: rgba(var(--ion-color-step-500-rgb), 0.08);
-  --list-item-background-deep: rgba(var(--ion-color-step-500-rgb), 0.12);
-  --alert-background: var(--ion-color-step-150);
-  --alert-background-rgb: var(--ion-color-step-150-rgb);
+  --list-item-background: #ffffff;
+  --list-item-background-deep: rgba(var(--ion-color-step-300-rgb), 0.12);
+  --alert-background: var(--ion-color-step-100);
+  --alert-background-rgb: var(--ion-color-step-100-rgb);
+  --chip-background: var(--list-item-background);
+  --chip-background-deep: var(--list-item-background-deep);
+  --chip-background-active: rgba(var(--ion-color-primary-rgb), 0.22);
 
   --navbar-height: 56px;
   --navbar-padding: 3px;
@@ -233,4 +236,7 @@ body.ion-palette-dark {
   --list-item-background-deep: rgba(var(--ion-color-step-700-rgb), 0.12);
   --alert-background: var(--ion-color-step-150);
   --alert-background-rgb: var(--ion-color-step-150-rgb);
+  --chip-background: var(--list-item-background);
+  --chip-background-deep: var(--list-item-background-deep);
+  --chip-background-active: rgba(var(--ion-color-primary-rgb), 0.22);
 }

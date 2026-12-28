@@ -204,9 +204,7 @@ ion-card {
 // ── Hero Card ────────────────────────────────────────────────────────
 
 ion-card.hero-card {
-  --background:
-    linear-gradient(145deg, rgba(var(--ion-color-primary-rgb), 0.11), rgba(var(--ion-color-primary-rgb), 0.025) 75%),
-    var(--list-item-background);
+  --background: var(--list-item-background);
   border-radius: 24px;
   border: 1px solid rgba(var(--ion-color-primary-rgb), 0.13);
 
@@ -252,6 +250,14 @@ ion-card.hero-card {
   }
 }
 
+body.ion-palette-dark {
+  ion-card.hero-card {
+    --background:
+      linear-gradient(145deg, rgba(var(--ion-color-primary-rgb), 0.11), rgba(var(--ion-color-primary-rgb), 0.025) 75%),
+      var(--list-item-background);
+  }
+}
+
 // ── Ion Input ────────────────────────────────────────────────────────
 
 .sc-ion-input-md-h,
@@ -264,9 +270,10 @@ ion-select.md {
 
 ion-toggle {
   --handle-background: var(--ion-color-primary);
-  --handle-background-checked: var(--ion-color-primary-contrast);
+  --handle-background-checked: var(--ion-color-step-100);
   --track-background: var(--list-item-background-deep);
   --track-background-checked: var(--ion-color-primary);
+  padding-right: 2px; // avoid shadow clipping
 }
 
 // ── Ion Segment ────────────────────────────────────────────────────────
@@ -274,7 +281,7 @@ ion-toggle {
 ion-segment,
 ion-segment.ios {
   padding: 2px;
-  background: var(--list-item-background-deep);
+  background: var(--list-item-background);
   border-radius: 99px;
 
   ion-segment-button {
@@ -288,7 +295,7 @@ ion-segment.ios {
   }
 }
 
-// ── Ion Segment ────────────────────────────────────────────────────────
+// ── Ion Chip ────────────────────────────────────────────────────────
 
 body {
   ion-chip,
@@ -297,16 +304,27 @@ body {
     justify-content: center;
     font-weight: 700;
     font-size: 0.85rem;
-    --background: var(--list-item-background);
-    --color: var(--ion-text-color-step-600);
+    --background: var(--chip-background);
+    --color: var(--ion-color-medium);
     padding: 8px 14px;
     transition: all 0.2s ease;
-    filter: brightness(1.5);
 
     &.active {
-      --background: rgba(var(--ion-color-primary-rgb), 0.22);
+      --background: var(--chip-background-active);
       --color: var(--ion-color-primary);
-      filter: brightness(0.9);
+    }
+  }
+
+  ion-card,
+  ion-list {
+    ion-chip,
+    ion-chip.md,
+    ion-chip.ios {
+      --background: var(--chip-background-deep);
+
+      &.active {
+        --background: var(--chip-background-active);
+      }
     }
   }
 
@@ -314,10 +332,21 @@ body {
     ion-chip,
     ion-chip.md,
     ion-chip.ios {
-      filter: brightness(0.8);
-
       &.active {
         filter: brightness(2);
+      }
+    }
+
+    ion-card,
+    ion-list {
+      ion-chip,
+      ion-chip.md,
+      ion-chip.ios {
+        --background: var(--chip-background);
+
+        &.active {
+          --background: var(--chip-background-active);
+        }
       }
     }
   }
