@@ -188,6 +188,7 @@
     color: var(--ion-text-color-step-600);
     font-size: 0.76rem;
     font-weight: 800;
+    box-shadow: var(--shadow);
   }
 }
 
@@ -197,11 +198,13 @@ ion-list.goals-history-list {
   gap: 9px;
   margin: 0;
   padding: 0;
-  overflow: visible;
+  contain: none;
   background: transparent;
   border-radius: 0;
+  box-shadow: none;
 
   ion-item-sliding {
+    overflow: visible;
     border-radius: 18px;
   }
 }
@@ -210,6 +213,7 @@ ion-list.goals-history-list {
   --background: var(--list-item-background);
   --min-height: 76px;
   margin: 0;
+  box-shadow: var(--shadow);
 
   .goal-item-icon {
     display: flex;

@@ -68,7 +68,9 @@
 
   &.info-card-highlight {
     background: linear-gradient(135deg, rgba(var(--ion-color-secondary-rgb), 0.16), rgba(var(--ion-color-secondary-rgb), 0.04));
-    box-shadow: inset 0 0 0 1px rgba(var(--ion-color-secondary-rgb), 0.25);
+    box-shadow:
+      var(--shadow),
+      inset 0 0 0 1px rgba(var(--ion-color-secondary-rgb), 0.25);
 
     h3 {
       color: var(--ion-color-secondary);

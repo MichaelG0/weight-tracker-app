@@ -25,8 +25,6 @@ $visible-items: 5;
   position: relative;
   height: calc(#{$item-height} * #{$visible-items});
   width: 120px;
-  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
-  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
 }
 
 .wheel-highlight {
@@ -38,6 +36,7 @@ $visible-items: 5;
   transform: translateY(-50%);
   border-radius: 12px;
   background: var(--list-item-background);
+  box-shadow: var(--shadow);
   pointer-events: none;
 }
 
@@ -45,6 +44,8 @@ $visible-items: 5;
   position: relative;
   height: 100%;
   overflow-y: auto;
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
   scroll-snap-type: y mandatory;
   overscroll-behavior: contain;
   scrollbar-width: none;
