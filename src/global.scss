@@ -614,6 +614,7 @@ ion-toast {
   }
 
   &::part(button) {
+    color: var(--button-color);
     font-weight: 800;
     text-transform: uppercase;
     font-size: 0.85rem;
