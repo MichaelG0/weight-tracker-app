@@ -117,11 +117,11 @@
 
   // Custom
   --list-item-background: #ffffff;
-  --list-item-background-deep: rgba(var(--ion-color-step-300-rgb), 0.12);
+  --list-item-background-deep: rgba(var(--ion-color-step-400-rgb), 0.12);
   --alert-background: var(--ion-color-step-100);
   --alert-background-rgb: var(--ion-color-step-100-rgb);
   --chip-background: var(--list-item-background);
-  --chip-background-deep: var(--list-item-background-deep);
+  --chip-background-deep: rgba(var(--ion-color-step-300-rgb), 0.12);
   --chip-background-active: rgba(var(--ion-color-primary-rgb), 0.22);
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 
