@@ -60,8 +60,11 @@ export class WeightPickerComponent implements OnChanges {
   private readonly tapScroll = new TapScrollTracker();
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (!changes['value']) return;
-    const next = Math.round((this.value || this.defaultWeight) * this.totalScale);
+    const change = changes['value'];
+    if (!change) return;
+    const source = change.firstChange ? this.value || this.defaultWeight : this.value;
+    if (!source) return;
+    const next = Math.round(source * this.totalScale);
     if (next === this.scaled()) return;
     if (this.isStone) {
       const tenthsOfPound = next % this.totalScale;
