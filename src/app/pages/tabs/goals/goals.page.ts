@@ -30,6 +30,7 @@ import { FormatWeightPartsPipe } from '../../../pipes/format-weight-parts.pipe';
 import { MS_PER_DAY } from 'src/app/constants/time.constants';
 import { todayLocalMidnightDate } from 'src/app/utils/date-converter.util';
 import { formatWeight } from 'src/app/utils/unit-conversion.util';
+import { PureFnPipe } from '../../../pipes/pure-fn.pipe';
 
 @Component({
   selector: 'app-goals',
@@ -54,7 +55,8 @@ import { formatWeight } from 'src/app/utils/unit-conversion.util';
     FormatWeightPartsPipe,
     AppHeaderComponent,
     EmptyStateComponent,
-  ],
+    PureFnPipe
+],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class GoalsPage {
@@ -87,13 +89,6 @@ export class GoalsPage {
       daysLeft: Math.max(0, Math.ceil((goal.goalDateMs - todayLocalMidnightDate().getTime()) / MS_PER_DAY)),
     };
   });
-
-  goalStatus(goal: Goal): 'upcoming' | 'active' | 'completed' {
-    const today = todayLocalMidnightDate().getTime();
-    if (goal.startDateMs > today) return 'upcoming';
-    if (goal.goalDateMs < today) return 'completed';
-    return 'active';
-  }
 
   constructor() {
     addIcons({ addOutline, flagOutline, trashOutline, arrowUndoOutline, calendarOutline });
@@ -141,4 +136,15 @@ export class GoalsPage {
 
     await toast.present();
   }
+
+  // ── Piped Methods ───────────────────────────────────────────────────────
+
+  goalStatus = (goal: Goal): 'upcoming' | 'active' | 'completed' | '' => {
+    if (goal === this.db.activeGoal()) return 'active';
+
+    const today = todayLocalMidnightDate().getTime();
+
+    if (goal.startDateMs > today) return 'upcoming';
+    else return 'completed';
+  };
 }

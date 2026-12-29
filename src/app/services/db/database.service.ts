@@ -158,7 +158,9 @@ export class DatabaseService {
     const goals = this.goals();
     if (!goals.length) return null;
     const today = todayLocalMidnightMs();
-    return goals.find(g => g.goalDateMs >= today && g.startDateMs <= today) ?? null;
+    const active = goals.filter(g => g.goalDateMs >= today && g.startDateMs <= today);
+    if (!active.length) return null;
+    return active.reduce((latest, g) => (g.startDateMs > latest.startDateMs ? g : latest));
   });
   readonly activeGoalRatePct: Signal<number | null> = computed(() => {
     const goal = this.activeGoal();

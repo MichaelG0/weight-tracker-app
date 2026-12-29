@@ -151,8 +151,9 @@
                   </p>
                 </ion-label>
 
-                <span slot="end" class="goal-status" [class.is-active]="goalStatus(goal) === 'active'">
-                  {{ goalStatus(goal) }}
+                @let status = goal | pureFn : goalStatus;
+                <span slot="end" class="goal-status" [class.is-active]="status === 'active'">
+                  {{ status }}
                 </span>
               </ion-item>
 
